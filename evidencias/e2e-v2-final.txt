@@ -1,0 +1,4 @@
+# E2E v2 final (2026-12-03): npx playwright test, proyectos escritorio y tablet, contra el build con las correcciones de /code-review y /simplify
+Running 30 tests using 1 worker
+  30 passed (5.6m)
+exit=0

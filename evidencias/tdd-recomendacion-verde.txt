@@ -1,0 +1,8 @@
+✔ RF-23 · un escenario orbital con evidencia suficiente habilita una RECOMENDACIÓN con fuentes, supuestos, aplicabilidad e incertidumbre (24.1159ms)
+✔ RF-23 · con umbrales exigentes o en la Luna PYROS retiene la recomendación y dice qué falta (1.3738ms)
+✔ RF-23 · los umbrales inválidos se rechazan (2.4816ms)
+✔ RF-22 · la estimación de riesgo está separada de la similitud y no se calcula sin los datos necesarios (0.4691ms)
+✔ RF-24 · el informe incluye preguntas, respuestas, citas, verificación, versiones, límites y escapa el HTML (4.4675ms)
+ℹ tests 5
+ℹ pass 5
+ℹ fail 0

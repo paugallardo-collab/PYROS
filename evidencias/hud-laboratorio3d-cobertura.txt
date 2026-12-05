@@ -1,0 +1,1085 @@
+
+> pyros-microgravity-lab@1.0.0 test:coverage
+> node scripts/tests.mjs --coverage
+
+TAP version 13
+# Subtest: Contrato Store · MemoryStore · salud, usuarios y upsert por google_sub
+ok 1 - Contrato Store · MemoryStore · salud, usuarios y upsert por google_sub
+  ---
+  duration_ms: 88.8031
+  type: 'test'
+  ...
+# Subtest: Contrato Store · MemoryStore · sesiones con caducidad y borrado
+ok 2 - Contrato Store · MemoryStore · sesiones con caducidad y borrado
+  ---
+  duration_ms: 2.3709
+  type: 'test'
+  ...
+# Subtest: Contrato Store · MemoryStore · elementos: crear, actualizar, filtrar, aislar y borrar
+ok 3 - Contrato Store · MemoryStore · elementos: crear, actualizar, filtrar, aislar y borrar
+  ---
+  duration_ms: 72.4273
+  type: 'test'
+  ...
+# Subtest: Contrato Store · MemoryStore · borrar la cuenta elimina sesiones y elementos en cascada
+ok 4 - Contrato Store · MemoryStore · borrar la cuenta elimina sesiones y elementos en cascada
+  ---
+  duration_ms: 2.7123
+  type: 'test'
+  ...
+# Subtest: Contrato Store · MemoryStore · cuota, ajustes y uso diario
+ok 5 - Contrato Store · MemoryStore · cuota, ajustes y uso diario
+  ---
+  duration_ms: 3.7924
+  type: 'test'
+  ...
+# Subtest: Contrato Store · PostgresStore (PGlite) · salud, usuarios y upsert por google_sub
+ok 6 - Contrato Store · PostgresStore (PGlite) · salud, usuarios y upsert por google_sub
+  ---
+  duration_ms: 16325.895
+  type: 'test'
+  ...
+# Subtest: Contrato Store · PostgresStore (PGlite) · sesiones con caducidad y borrado
+ok 7 - Contrato Store · PostgresStore (PGlite) · sesiones con caducidad y borrado
+  ---
+  duration_ms: 11176.1178
+  type: 'test'
+  ...
+# Subtest: Contrato Store · PostgresStore (PGlite) · elementos: crear, actualizar, filtrar, aislar y borrar
+ok 8 - Contrato Store · PostgresStore (PGlite) · elementos: crear, actualizar, filtrar, aislar y borrar
+  ---
+  duration_ms: 18207.6967
+  type: 'test'
+  ...
+# Subtest: Contrato Store · PostgresStore (PGlite) · borrar la cuenta elimina sesiones y elementos en cascada
+ok 9 - Contrato Store · PostgresStore (PGlite) · borrar la cuenta elimina sesiones y elementos en cascada
+  ---
+  duration_ms: 10168.6293
+  type: 'test'
+  ...
+# Subtest: Contrato Store · PostgresStore (PGlite) · cuota, ajustes y uso diario
+ok 10 - Contrato Store · PostgresStore (PGlite) · cuota, ajustes y uso diario
+  ---
+  duration_ms: 4734.6776
+  type: 'test'
+  ...
+# Subtest: MCP por stdio descubre herramientas, devuelve evidencia de FLEX y rechaza otros identificadores
+ok 11 - MCP por stdio descubre herramientas, devuelve evidencia de FLEX y rechaza otros identificadores
+  ---
+  duration_ms: 3049.2491
+  type: 'test'
+  ...
+# Subtest: RF-19 · la estadística descriptiva se reproduce a mano y excluye ausentes sin imputar
+ok 12 - RF-19 · la estadística descriptiva se reproduce a mano y excluye ausentes sin imputar
+  ---
+  duration_ms: 8.0602
+  type: 'test'
+  ...
+# Subtest: RF-19 · sin datos o con un solo valor no se inventa dispersión
+ok 13 - RF-19 · sin datos o con un solo valor no se inventa dispersión
+  ---
+  duration_ms: 2.9648
+  type: 'test'
+  ...
+# Subtest: RF-19 · la tendencia lineal recupera una recta exacta con R² = 1
+ok 14 - RF-19 · la tendencia lineal recupera una recta exacta con R² = 1
+  ---
+  duration_ms: 7.5164
+  type: 'test'
+  ...
+# Subtest: RF-19 · la tendencia se niega con n insuficiente, x constante o pares incompletos
+ok 15 - RF-19 · la tendencia se niega con n insuficiente, x constante o pares incompletos
+  ---
+  duration_ms: 1.2392
+  type: 'test'
+  ...
+# Subtest: RF-19 · las conversiones registradas se aplican y las desconocidas se rechazan
+ok 16 - RF-19 · las conversiones registradas se aplican y las desconocidas se rechazan
+  ---
+  duration_ms: 2.1341
+  type: 'test'
+  ...
+# Subtest: RF-19 · una columna de la tabla FLEX se describe con su unidad original y su procedencia
+ok 17 - RF-19 · una columna de la tabla FLEX se describe con su unidad original y su procedencia
+  ---
+  duration_ms: 2.356
+  type: 'test'
+  ...
+# Subtest: RNF-11 · cada imagen lleva versión exacta y el Dockerfile usa la misma base de Node en sus dos etapas
+ok 18 - RNF-11 · cada imagen lleva versión exacta y el Dockerfile usa la misma base de Node en sus dos etapas
+  ---
+  duration_ms: 7.5532
+  type: 'test'
+  ...
+# Subtest: RNF-11 · la instalación sale del lockfile, la ejecución no lleva dependencias de desarrollo y corre sin privilegios
+ok 19 - RNF-11 · la instalación sale del lockfile, la ejecución no lleva dependencias de desarrollo y corre sin privilegios
+  ---
+  duration_ms: 1.2574
+  type: 'test'
+  ...
+# Subtest: RNF-11 · solo la API publica un puerto, en loopback, con contenedor de solo lectura y sin capacidades
+ok 20 - RNF-11 · solo la API publica un puerto, en loopback, con contenedor de solo lectura y sin capacidades
+  ---
+  duration_ms: 2.1867
+  type: 'test'
+  ...
+# Subtest: RNF-11 · los secretos obligatorios detienen compose y cada variable de compose figura en el archivo de ejemplo
+ok 21 - RNF-11 · los secretos obligatorios detienen compose y cada variable de compose figura en el archivo de ejemplo
+  ---
+  duration_ms: 2.0185
+  type: 'test'
+  ...
+# Subtest: RNF-11 · la guía recomienda secretos sin caracteres reservados de URL, porque la contraseña va dentro de DATABASE_URL
+ok 22 - RNF-11 · la guía recomienda secretos sin caracteres reservados de URL, porque la contraseña va dentro de DATABASE_URL
+  ---
+  duration_ms: 0.5407
+  type: 'test'
+  ...
+# Subtest: RF-20/RF-21 · en modo evidencia las 20 preguntas etiquetadas responden o se abstienen como se esperaba
+ok 23 - RF-20/RF-21 · en modo evidencia las 20 preguntas etiquetadas responden o se abstienen como se esperaba
+  ---
+  duration_ms: 3272.4046
+  type: 'test'
+  ...
+# Subtest: RF-21 · los números se extraen ignorando identificadores, DOI y fechas de ensayo
+ok 24 - RF-21 · los números se extraen ignorando identificadores, DOI y fechas de ensayo
+  ---
+  duration_ms: 21.8495
+  type: 'test'
+  ...
+# Subtest: RF-21 · una afirmación con un número que no está en la fuente citada se rechaza con motivo
+ok 25 - RF-21 · una afirmación con un número que no está en la fuente citada se rechaza con motivo
+  ---
+  duration_ms: 3.7646
+  type: 'test'
+  ...
+# Subtest: RF-21 · una cita a una evidencia no recuperada, lenguaje de riesgo o extrapolación a la Luna se rechazan
+ok 26 - RF-21 · una cita a una evidencia no recuperada, lenguaje de riesgo o extrapolación a la Luna se rechazan
+  ---
+  duration_ms: 1.2344
+  type: 'test'
+  ...
+# Subtest: RF-20 · la recuperación encuentra la corrida y la variable y declara lo que falta
+ok 27 - RF-20 · la recuperación encuentra la corrida y la variable y declara lo que falta
+  ---
+  duration_ms: 2441.0197
+  type: 'test'
+  ...
+# Subtest: RF-20 · «¿Cuánto duró FLEX-005?» y sus paráfrasis priorizan MED:FLEX-005:burnTime frente al resumen RES:
+ok 28 - RF-20 · «¿Cuánto duró FLEX-005?» y sus paráfrasis priorizan MED:FLEX-005:burnTime frente al resumen RES:
+  ---
+  duration_ms: 448.5168
+  type: 'test'
+  ...
+# Subtest: RF-20 · la memoria de la sesión resuelve «¿y su presión?» con la corrida anterior
+ok 29 - RF-20 · la memoria de la sesión resuelve «¿y su presión?» con la corrida anterior
+  ---
+  duration_ms: 4.5396
+  type: 'test'
+  ...
+# Subtest: RF-20 · sin modelo responde en modo evidencia con citas y etiqueta de origen
+ok 30 - RF-20 · sin modelo responde en modo evidencia con citas y etiqueta de origen
+  ---
+  duration_ms: 3.0079
+  type: 'test'
+  ...
+# Subtest: RF-21 · el generador honesto pasa y el verificador independiente sube la confianza
+ok 31 - RF-21 · el generador honesto pasa y el verificador independiente sube la confianza
+  ---
+  duration_ms: 12.8294
+  type: 'test'
+  ...
+# Subtest: RF-21 · un generador que inventa un valor queda retenido aunque su propio voto diga que es correcto
+ok 32 - RF-21 · un generador que inventa un valor queda retenido aunque su propio voto diga que es correcto
+  ---
+  duration_ms: 4.7451
+  type: 'test'
+  ...
+# Subtest: RF-21 · con el verificador del mismo modelo la confianza nunca es alta
+ok 33 - RF-21 · con el verificador del mismo modelo la confianza nunca es alta
+  ---
+  duration_ms: 10.7613
+  type: 'test'
+  ...
+# Subtest: RF-21 · un proveedor caído o con JSON inválido degrada a modo evidencia, sin inventar
+ok 34 - RF-21 · un proveedor caído o con JSON inválido degrada a modo evidencia, sin inventar
+  ---
+  duration_ms: 29.525
+  type: 'test'
+  ...
+# Subtest: RF-22 · las preguntas de riesgo o de Luna/Marte se abstienen y dicen qué dato falta
+ok 35 - RF-22 · las preguntas de riesgo o de Luna/Marte se abstienen y dicen qué dato falta
+  ---
+  duration_ms: 20.4433
+  type: 'test'
+  ...
+# Subtest: RF-18/RF-20 · la estadística de una tabla PSI ingerida se cita como cálculo reproducible
+ok 36 - RF-18/RF-20 · la estadística de una tabla PSI ingerida se cita como cálculo reproducible
+  ---
+  duration_ms: 5.1043
+  type: 'test'
+  ...
+# Subtest: Verificación cruzada · FLEX-005 del catálogo coincide con la fila 30CAL03 de la tabla pública de PSI-69
+ok 37 - Verificación cruzada · FLEX-005 del catálogo coincide con la fila 30CAL03 de la tabla pública de PSI-69
+  ---
+  duration_ms: 5.5208
+  type: 'test'
+  ...
+# Subtest: RF-15 · MCP lista escenarios con la procedencia de cada parámetro
+ok 38 - RF-15 · MCP lista escenarios con la procedencia de cada parámetro
+  ---
+  duration_ms: 2756.4075
+  type: 'test'
+  ...
+# Subtest: RF-15 · MCP calcula el ranking determinista con límite de resultados y lo rotula como similitud
+ok 39 - RF-15 · MCP calcula el ranking determinista con límite de resultados y lo rotula como similitud
+  ---
+  duration_ms: 2234.7077
+  type: 'test'
+  ...
+# Subtest: RF-15 · MCP rechaza entradas inválidas con errores tipados y no inventa resultados
+ok 40 - RF-15 · MCP rechaza entradas inválidas con errores tipados y no inventa resultados
+  ---
+  duration_ms: 2292.532
+  type: 'test'
+  ...
+# Subtest: RF-17 · el inventario cubre los 12 programas del reto y cada investigación pertenece a su programa
+ok 41 - RF-17 · el inventario cubre los 12 programas del reto y cada investigación pertenece a su programa
+  ---
+  duration_ms: 8.8321
+  type: 'test'
+  ...
+# Subtest: RF-17 · el esquema rechaza una investigación huérfana o un programa sin investigaciones
+ok 42 - RF-17 · el esquema rechaza una investigación huérfana o un programa sin investigaciones
+  ---
+  duration_ms: 15.5315
+  type: 'test'
+  ...
+# Subtest: RF-17 · los tamaños declarados se convierten en base binaria, como los muestra PSI
+ok 43 - RF-17 · los tamaños declarados se convierten en base binaria, como los muestra PSI
+  ---
+  duration_ms: 1.1366
+  type: 'test'
+  ...
+# Subtest: RF-17 · sin archivos ingeridos ningún programa figura como integrado
+ok 44 - RF-17 · sin archivos ingeridos ningún programa figura como integrado
+  ---
+  duration_ms: 2.6646
+  type: 'test'
+  ...
+# Subtest: RF-17 · integrar solo la tabla de FLEX deja el programa como parcial, no como completo
+ok 45 - RF-17 · integrar solo la tabla de FLEX deja el programa como parcial, no como completo
+  ---
+  duration_ms: 1.7477
+  type: 'test'
+  ...
+# Subtest: RF-18 · la cabecera conserva nombre y unidad original en sus tres formas
+ok 46 - RF-18 · la cabecera conserva nombre y unidad original en sus tres formas
+  ---
+  duration_ms: 1.5198
+  type: 'test'
+  ...
+# Subtest: RF-18 · la tabla de FLEX se analiza con unidades, tipos y la celda vacía como null
+ok 47 - RF-18 · la tabla de FLEX se analiza con unidades, tipos y la celda vacía como null
+  ---
+  duration_ms: 33.3112
+  type: 'test'
+  ...
+# Subtest: RF-18 · BOM, CRLF, comillas y filas irregulares se registran sin inventar valores
+ok 48 - RF-18 · BOM, CRLF, comillas y filas irregulares se registran sin inventar valores
+  ---
+  duration_ms: 1.3222
+  type: 'test'
+  ...
+# Subtest: RF-18 · el formato se detecta por la firma del archivo, no solo por la extensión
+ok 49 - RF-18 · el formato se detecta por la firma del archivo, no solo por la extensión
+  ---
+  duration_ms: 12.7459
+  type: 'test'
+  ...
+# Subtest: RF-18 · la ingesta registra SHA-256, tamaño, procesador y la discrepancia de filas esperadas
+ok 50 - RF-18 · la ingesta registra SHA-256, tamaño, procesador y la discrepancia de filas esperadas
+  ---
+  duration_ms: 10.6486
+  type: 'test'
+  ...
+# Subtest: RF-23 · un escenario orbital con evidencia suficiente habilita una RECOMENDACIÓN con fuentes, supuestos, aplicabilidad e incertidumbre
+ok 51 - RF-23 · un escenario orbital con evidencia suficiente habilita una RECOMENDACIÓN con fuentes, supuestos, aplicabilidad e incertidumbre
+  ---
+  duration_ms: 16.5343
+  type: 'test'
+  ...
+# Subtest: RF-23 · con umbrales exigentes o en la Luna PYROS retiene la recomendación y dice qué falta
+ok 52 - RF-23 · con umbrales exigentes o en la Luna PYROS retiene la recomendación y dice qué falta
+  ---
+  duration_ms: 2.3673
+  type: 'test'
+  ...
+# Subtest: RF-23 · los umbrales inválidos se rechazan
+ok 53 - RF-23 · los umbrales inválidos se rechazan
+  ---
+  duration_ms: 6.6828
+  type: 'test'
+  ...
+# Subtest: RF-22 · la estimación de riesgo está separada de la similitud y no se calcula sin los datos necesarios
+ok 54 - RF-22 · la estimación de riesgo está separada de la similitud y no se calcula sin los datos necesarios
+  ---
+  duration_ms: 1.4707
+  type: 'test'
+  ...
+# Subtest: RF-24 · el informe incluye preguntas, respuestas, citas, verificación, versiones, límites y escapa el HTML
+ok 55 - RF-24 · el informe incluye preguntas, respuestas, citas, verificación, versiones, límites y escapa el HTML
+  ---
+  duration_ms: 5.7987
+  type: 'test'
+  ...
+# Subtest: RNF-09 · /api/health informa almacén, IA en modo evidencia y versión, con encabezados de seguridad
+ok 56 - RNF-09 · /api/health informa almacén, IA en modo evidencia y versión, con encabezados de seguridad
+  ---
+  duration_ms: 265.2597
+  type: 'test'
+  ...
+# Subtest: RF-26 · /api/config expone el cliente de Google y la cuota anónima sin el sujeto con hash de IP
+ok 57 - RF-26 · /api/config expone el cliente de Google y la cuota anónima sin el sujeto con hash de IP
+  ---
+  duration_ms: 86.1899
+  type: 'test'
+  ...
+# Subtest: RNF-08 · CSRF: un POST sin x-pyros-csrf o con Origin ajeno o ausente devuelve 403
+ok 58 - RNF-08 · CSRF: un POST sin x-pyros-csrf o con Origin ajeno o ausente devuelve 403
+  ---
+  duration_ms: 780.7914
+  type: 'test'
+  ...
+# Subtest: RNF-08 · cuerpo: 415 si no es JSON, 400 si el JSON es inválido o no cumple el esquema, 413 si supera el límite
+ok 59 - RNF-08 · cuerpo: 415 si no es JSON, 400 si el JSON es inválido o no cumple el esquema, 413 si supera el límite
+  ---
+  duration_ms: 128.6903
+  type: 'test'
+  ...
+# Subtest: RF-20 · /api/ia/preguntar entiende «¿Cuánto duró FLEX-005?» enviado en UTF-8 o en Latin-1 (PowerShell 5.1)
+ok 60 - RF-20 · /api/ia/preguntar entiende «¿Cuánto duró FLEX-005?» enviado en UTF-8 o en Latin-1 (PowerShell 5.1)
+  ---
+  duration_ms: 130.1031
+  type: 'test'
+  ...
+# Subtest: RNF-08 · límite de tasa: la solicitud 121 en el mismo minuto recibe 429
+ok 61 - RNF-08 · límite de tasa: la solicitud 121 en el mismo minuto recibe 429
+  ---
+  duration_ms: 1642.4252
+  type: 'test'
+  ...
+# Subtest: RF-26 · inicio de sesión con Google: cookie HttpOnly SameSite=Strict, /api/yo y cierre de sesión
+ok 62 - RF-26 · inicio de sesión con Google: cookie HttpOnly SameSite=Strict, /api/yo y cierre de sesión
+  ---
+  duration_ms: 132.0277
+  type: 'test'
+  ...
+# Subtest: RF-26 · se rechazan tokens con otra audiencia, otro emisor, caducados o con correo sin verificar
+ok 63 - RF-26 · se rechazan tokens con otra audiencia, otro emisor, caducados o con correo sin verificar
+  ---
+  duration_ms: 353.3131
+  type: 'test'
+  ...
+# Subtest: RF-26 · sin GOOGLE_CLIENT_ID el inicio de sesión responde 503
+ok 64 - RF-26 · sin GOOGLE_CLIENT_ID el inicio de sesión responde 503
+  ---
+  duration_ms: 35.2913
+  type: 'test'
+  ...
+# Subtest: RF-27 · guardar elementos exige sesión y consentimiento; CRUD por usuario
+ok 65 - RF-27 · guardar elementos exige sesión y consentimiento; CRUD por usuario
+  ---
+  duration_ms: 416.9612
+  type: 'test'
+  ...
+# Subtest: RF-27 · un id inexistente no crea un elemento nuevo y un elemento sin data se rechaza
+ok 66 - RF-27 · un id inexistente no crea un elemento nuevo y un elemento sin data se rechaza
+  ---
+  duration_ms: 152.7321
+  type: 'test'
+  ...
+# Subtest: RF-27 · máximo 500 elementos por usuario: el 501 devuelve 409, pero se puede actualizar uno existente
+ok 67 - RF-27 · máximo 500 elementos por usuario: el 501 devuelve 409, pero se puede actualizar uno existente
+  ---
+  duration_ms: 356.5013
+  type: 'test'
+  ...
+# Subtest: RF-27 · exportar devuelve un adjunto con los datos y borrar la cuenta elimina usuario, sesión y elementos
+ok 68 - RF-27 · exportar devuelve un adjunto con los datos y borrar la cuenta elimina usuario, sesión y elementos
+  ---
+  duration_ms: 190.1218
+  type: 'test'
+  ...
+# Subtest: RF-27 · /api/admin/* responde 401 sin sesión, 403 a un usuario y 200 a un correo de ADMIN_EMAILS
+ok 69 - RF-27 · /api/admin/* responde 401 sin sesión, 403 a un usuario y 200 a un correo de ADMIN_EMAILS
+  ---
+  duration_ms: 181.6557
+  type: 'test'
+  ...
+# Subtest: RF-27 · cuota diaria de IA: al agotarse devuelve 429 con resetAt y la cuota de usuario es aparte
+ok 70 - RF-27 · cuota diaria de IA: al agotarse devuelve 429 con resetAt y la cuota de usuario es aparte
+  ---
+  duration_ms: 201.3951
+  type: 'test'
+  ...
+# Subtest: RF-23 · /api/escenarios/recomendacion devuelve ranking, recomendación y riesgo «no disponible»
+ok 71 - RF-23 · /api/escenarios/recomendacion devuelve ranking, recomendación y riesgo «no disponible»
+  ---
+  duration_ms: 118.549
+  type: 'test'
+  ...
+# Subtest: RNF-07 · el servidor de la demo envía CSP y cabeceras de seguridad en cada respuesta
+ok 72 - RNF-07 · el servidor de la demo envía CSP y cabeceras de seguridad en cada respuesta
+  ---
+  duration_ms: 388.8151
+  type: 'test'
+  ...
+# Subtest: RNF-07 · el servidor rechaza escapar de dist/, otros métodos y rutas inexistentes
+ok 73 - RNF-07 · el servidor rechaza escapar de dist/, otros métodos y rutas inexistentes
+  ---
+  duration_ms: 133.1999
+  type: 'test'
+  ...
+# Subtest: RF-08 · el comparador lee el catálogo v2 y obtiene exactamente los registros v1
+ok 74 - RF-08 · el comparador lee el catálogo v2 y obtiene exactamente los registros v1
+  ---
+  duration_ms: 17.2489
+  type: 'test'
+  ...
+# Subtest: RF-08 · cada corrida conserva su campaña y la plataforma de su investigación
+ok 75 - RF-08 · cada corrida conserva su campaña y la plataforma de su investigación
+  ---
+  duration_ms: 1.3813
+  type: 'test'
+  ...
+# Subtest: RNF-08 · el cliente envía CSRF y JSON solo en métodos que modifican, con cookies del mismo origen
+ok 76 - RNF-08 · el cliente envía CSRF y JSON solo en métodos que modifican, con cookies del mismo origen
+  ---
+  duration_ms: 163.7178
+  type: 'test'
+  ...
+# Subtest: RF-27 · un 429 de cuota se convierte en ApiError con el estado de cuota; otros errores conservan el mensaje del servidor
+ok 77 - RF-27 · un 429 de cuota se convierte en ApiError con el estado de cuota; otros errores conservan el mensaje del servidor
+  ---
+  duration_ms: 6.7147
+  type: 'test'
+  ...
+# Subtest: RF-26 · el cliente no acepta identificadores de elementos con forma inesperada
+ok 78 - RF-26 · el cliente no acepta identificadores de elementos con forma inesperada
+  ---
+  duration_ms: 1.0669
+  type: 'test'
+  ...
+# Subtest: Sin servidor · probeServer devuelve offline ante 404 estático, HTML, error de red o JSON sin versión
+ok 79 - Sin servidor · probeServer devuelve offline ante 404 estático, HTML, error de red o JSON sin versión
+  ---
+  duration_ms: 8.2564
+  type: 'test'
+  ...
+# Subtest: RF-20 · el historial que se envía alterna usuario/asistente, conserva las entidades y se limita a 12 mensajes
+ok 80 - RF-20 · el historial que se envía alterna usuario/asistente, conserva las entidades y se limita a 12 mensajes
+  ---
+  duration_ms: 2.429
+  type: 'test'
+  ...
+# Subtest: RF-27 · el texto de cuota dice cuántas quedan y, si se agotó, cuándo se reinicia (hora UTC)
+ok 81 - RF-27 · el texto de cuota dice cuántas quedan y, si se agotó, cuándo se reinicia (hora UTC)
+  ---
+  duration_ms: 0.7089
+  type: 'test'
+  ...
+# Subtest: RF-24 · el nombre del informe es seguro y lleva la fecha
+ok 82 - RF-24 · el nombre del informe es seguro y lleva la fecha
+  ---
+  duration_ms: 2779.9348
+  type: 'test'
+  ...
+# Subtest: RF-01 · recuperar cada corrida, su unidad y su fuente publicada
+ok 83 - RF-01 · recuperar cada corrida, su unidad y su fuente publicada
+  ---
+  duration_ms: 95.8215
+  type: 'test'
+  ...
+# Subtest: RF-01 · distinguir el diámetro de una gota de la longitud de una llama
+ok 84 - RF-01 · distinguir el diámetro de una gota de la longitud de una llama
+  ---
+  duration_ms: 10.8227
+  type: 'test'
+  ...
+# Subtest: RF-14 · el recuperador local acierta el conjunto etiquetado: abstención, citas y valores
+ok 85 - RF-14 · el recuperador local acierta el conjunto etiquetado: abstención, citas y valores
+  ---
+  duration_ms: 54.7484
+  type: 'test'
+  ...
+# Subtest: RF-09 · sin filtros aparecen todas las corridas; los filtros categóricos combinan
+ok 86 - RF-09 · sin filtros aparecen todas las corridas; los filtros categóricos combinan
+  ---
+  duration_ms: 24.0346
+  type: 'test'
+  ...
+# Subtest: RF-09 · los rangos usan valores normalizados (kPa, %, m/s) y respetan los faltantes
+ok 87 - RF-09 · los rangos usan valores normalizados (kPa, %, m/s) y respetan los faltantes
+  ---
+  duration_ms: 2.8435
+  type: 'test'
+  ...
+# Subtest: RF-09 · comparar tres corridas marca igualdades, diferencias y faltantes con unidad original
+ok 88 - RF-09 · comparar tres corridas marca igualdades, diferencias y faltantes con unidad original
+  ---
+  duration_ms: 3.7957
+  type: 'test'
+  ...
+# Subtest: RF-09 · presión en mmHg y kPa se compara por su valor normalizado sin perder la unidad original
+ok 89 - RF-09 · presión en mmHg y kPa se compara por su valor normalizado sin perder la unidad original
+  ---
+  duration_ms: 1.4978
+  type: 'test'
+  ...
+# Subtest: RF-09 · los avisos explican por qué el conjunto no es un experimento controlado
+ok 90 - RF-09 · los avisos explican por qué el conjunto no es un experimento controlado
+  ---
+  duration_ms: 1.8485
+  type: 'test'
+  ...
+# Subtest: RF-09 · la comparación exige de 2 a MAX_COMPARE corridas distintas y conocidas
+ok 91 - RF-09 · la comparación exige de 2 a MAX_COMPARE corridas distintas y conocidas
+  ---
+  duration_ms: 9.6959
+  type: 'test'
+  ...
+# Subtest: RF-09 · un rango abierto por un lado funciona y uno con texto no numérico se rechaza
+ok 92 - RF-09 · un rango abierto por un lado funciona y uno con texto no numérico se rechaza
+  ---
+  duration_ms: 1.8038
+  type: 'test'
+  ...
+# Subtest: el proveedor local solo reordena citas conocidas y conserva el resto
+ok 93 - el proveedor local solo reordena citas conocidas y conserva el resto
+  ---
+  duration_ms: 170.1855
+  type: 'test'
+  ...
+# Subtest: una referencia inventada por el proveedor nunca llega al resultado
+ok 94 - una referencia inventada por el proveedor nunca llega al resultado
+  ---
+  duration_ms: 3.8563
+  type: 'test'
+  ...
+# Subtest: RF-14 · la petición trata pregunta y fragmentos como datos y respeta los límites
+ok 95 - RF-14 · la petición trata pregunta y fragmentos como datos y respeta los límites
+  ---
+  duration_ms: 3.3256
+  type: 'test'
+  ...
+# Subtest: RF-14 · texto inyectado en la respuesta del modelo se ignora: solo pasan identificadores conocidos
+ok 96 - RF-14 · texto inyectado en la respuesta del modelo se ignora: solo pasan identificadores conocidos
+  ---
+  duration_ms: 2.7381
+  type: 'test'
+  ...
+# Subtest: RF-14 · errores del proveedor no dejan pasar nada: HTTP fallido, JSON roto, lista vacía y cancelación
+ok 97 - RF-14 · errores del proveedor no dejan pasar nada: HTTP fallido, JSON roto, lista vacía y cancelación
+  ---
+  duration_ms: 6.8818
+  type: 'test'
+  ...
+# Subtest: RF-10 · los escenarios versionados resuelven sus fuentes y declaran cada supuesto
+ok 98 - RF-10 · los escenarios versionados resuelven sus fuentes y declaran cada supuesto
+  ---
+  duration_ms: 15.5504
+  type: 'test'
+  ...
+# Subtest: RF-12 · misma entrada, mismo orden y mismo desglose
+ok 99 - RF-12 · misma entrada, mismo orden y mismo desglose
+  ---
+  duration_ms: 16.1424
+  type: 'test'
+  ...
+# Subtest: RF-12 · una variable ausente no se imputa: reduce la cobertura y queda marcada
+ok 100 - RF-12 · una variable ausente no se imputa: reduce la cobertura y queda marcada
+  ---
+  duration_ms: 1.1249
+  type: 'test'
+  ...
+# Subtest: RF-12 · el desglose usa los valores normalizados publicados y sus unidades
+ok 101 - RF-12 · el desglose usa los valores normalizados publicados y sus unidades
+  ---
+  duration_ms: 2.3407
+  type: 'test'
+  ...
+# Subtest: RF-12 · un peso cero elimina la variable del cálculo; pesos inválidos se rechazan
+ok 102 - RF-12 · un peso cero elimina la variable del cálculo; pesos inválidos se rechazan
+  ---
+  duration_ms: 2.8427
+  type: 'test'
+  ...
+# Subtest: RF-12 · sin datos de gravedad parcial, Luna y Marte no se extrapolan desde microgravedad
+ok 103 - RF-12 · sin datos de gravedad parcial, Luna y Marte no se extrapolan desde microgravedad
+  ---
+  duration_ms: 1.9602
+  type: 'test'
+  ...
+# Subtest: RF-12 · la similitud está acotada en [0, 1], nunca es NaN y el resultado se rotula como RANKING
+ok 104 - RF-12 · la similitud está acotada en [0, 1], nunca es NaN y el resultado se rotula como RANKING
+  ---
+  duration_ms: 3.6451
+  type: 'test'
+  ...
+# Subtest: una variable ausente queda sin comparar, aunque haya una medición en A
+ok 105 - una variable ausente queda sin comparar, aunque haya una medición en A
+  ---
+  duration_ms: 25.9329
+  type: 'test'
+  ...
+# Subtest: unidades incompatibles impiden interpretar los números como una diferencia
+ok 106 - unidades incompatibles impiden interpretar los números como una diferencia
+  ---
+  duration_ms: 0.6525
+  type: 'test'
+  ...
+# Subtest: la recuperación local devuelve la presión de ambas corridas con sus dos fragmentos
+ok 107 - la recuperación local devuelve la presión de ambas corridas con sus dos fragmentos
+  ---
+  duration_ms: 17.116
+  type: 'test'
+  ...
+# Subtest: una pregunta sobre temperatura no hereda el valor de la presión
+ok 108 - una pregunta sobre temperatura no hereda el valor de la presión
+  ---
+  duration_ms: 15.4658
+  type: 'test'
+  ...
+# Subtest: una palabra compartida no convierte una hipótesis, un consejo ni otra corrida en una respuesta
+ok 109 - una palabra compartida no convierte una hipótesis, un consejo ni otra corrida en una respuesta
+  ---
+  duration_ms: 1.9713
+  type: 'test'
+  ...
+# Subtest: la comparación con materiales y aparatos diferentes explica esa limitación aun cuando todas las presiones coincidan
+ok 110 - la comparación con materiales y aparatos diferentes explica esa limitación aun cuando todas las presiones coincidan
+  ---
+  duration_ms: 1.5391
+  type: 'test'
+  ...
+# Subtest: RF-08 · el catálogo v2 cumple el esquema versionado
+ok 111 - RF-08 · el catálogo v2 cumple el esquema versionado
+  ---
+  duration_ms: 170.4473
+  type: 'test'
+  ...
+# Subtest: RF-08 · la migración no pierde ni altera ninguna medición del catálogo v1
+ok 112 - RF-08 · la migración no pierde ni altera ninguna medición del catálogo v1
+  ---
+  duration_ms: 17.9397
+  type: 'test'
+  ...
+# Subtest: RF-08 · cada dato científico resuelve su fuente con organización, año y página
+ok 113 - RF-08 · cada dato científico resuelve su fuente con organización, año y página
+  ---
+  duration_ms: 14.5245
+  type: 'test'
+  ...
+# Subtest: RF-08 · cada valor normalizado se reproduce desde el original con su fórmula
+ok 114 - RF-08 · cada valor normalizado se reproduce desde el original con su fórmula
+  ---
+  duration_ms: 10.3739
+  type: 'test'
+  ...
+# Subtest: RF-08 · el esquema rechaza referencias rotas, IDs duplicados y normalizaciones sin dato
+ok 115 - RF-08 · el esquema rechaza referencias rotas, IDs duplicados y normalizaciones sin dato
+  ---
+  duration_ms: 13.9644
+  type: 'test'
+  ...
+# Subtest: RF-10 · un parámetro de escenario sin fuente debe declararse SUPUESTO DE ESCENARIO
+ok 116 - RF-10 · un parámetro de escenario sin fuente debe declararse SUPUESTO DE ESCENARIO
+  ---
+  duration_ms: 7.6014
+  type: 'test'
+  ...
+# Subtest: RF-13 · una sesión guarda corridas, filtros, nota y citas con fecha y clave estables
+ok 117 - RF-13 · una sesión guarda corridas, filtros, nota y citas con fecha y clave estables
+  ---
+  duration_ms: 8.4773
+  type: 'test'
+  ...
+# Subtest: RF-13 · se rechazan corridas o citas inexistentes y notas demasiado largas
+ok 118 - RF-13 · se rechazan corridas o citas inexistentes y notas demasiado largas
+  ---
+  duration_ms: 2.5102
+  type: 'test'
+  ...
+# Subtest: RF-13 · al leer del navegador se valida la sesión y se descartan datos dañados
+ok 119 - RF-13 · al leer del navegador se valida la sesión y se descartan datos dañados
+  ---
+  duration_ms: 1.2985
+  type: 'test'
+  ...
+# Subtest: RF-13 · la exportación JSON incluye cada cita con su fuente completa
+ok 120 - RF-13 · la exportación JSON incluye cada cita con su fuente completa
+  ---
+  duration_ms: 6.3177
+  type: 'test'
+  ...
+# Subtest: RF-28 · los tokens viven en un solo archivo y el tema oscuro conserva la identidad grafito de v1
+ok 121 - RF-28 · los tokens viven en un solo archivo y el tema oscuro conserva la identidad grafito de v1
+  ---
+  duration_ms: 13.825
+  type: 'test'
+  ...
+# Subtest: RF-28 · ninguna hoja de estilos de la app declara colores fuera de tokens.css
+ok 122 - RF-28 · ninguna hoja de estilos de la app declara colores fuera de tokens.css
+  ---
+  duration_ms: 22.1002
+  type: 'test'
+  ...
+# Subtest: RF-28 · contraste AA en ambos temas y en las pantallas de instrumento
+ok 123 - RF-28 · contraste AA en ambos temas y en las pantallas de instrumento
+  ---
+  duration_ms: 5.1612
+  type: 'test'
+  ...
+# Subtest: RF-28 · preferencia de tema: sistema por defecto, datos corruptos se ignoran y el selector recorre los tres estados
+ok 124 - RF-28 · preferencia de tema: sistema por defecto, datos corruptos se ignoran y el selector recorre los tres estados
+  ---
+  duration_ms: 1.0854
+  type: 'test'
+  ...
+# Subtest: RF-29 · Pyro ofrece una burbuja por contexto y no la repite una vez vista
+ok 125 - RF-29 · Pyro ofrece una burbuja por contexto y no la repite una vez vista
+  ---
+  duration_ms: 1.9461
+  type: 'test'
+  ...
+# Subtest: RF-29 · preferencias de Pyro: voz apagada por defecto y lectura validada del navegador
+ok 126 - RF-29 · preferencias de Pyro: voz apagada por defecto y lectura validada del navegador
+  ---
+  duration_ms: 2.7435
+  type: 'test'
+  ...
+# Subtest: RF-29 · la voz usa la síntesis del navegador solo si el usuario la activa
+ok 127 - RF-29 · la voz usa la síntesis del navegador solo si el usuario la activa
+  ---
+  duration_ms: 1.3921
+  type: 'test'
+  ...
+# Subtest: ViewModel de comparación: asignar un ID a A conserva B o intercambia si coincide
+ok 128 - ViewModel de comparación: asignar un ID a A conserva B o intercambia si coincide
+  ---
+  duration_ms: 7.0928
+  type: 'test'
+  ...
+# Subtest: ViewModel de comparación: guardar un par existente lo mueve al inicio sin duplicarlo
+ok 129 - ViewModel de comparación: guardar un par existente lo mueve al inicio sin duplicarlo
+  ---
+  duration_ms: 1.1603
+  type: 'test'
+  ...
+# Subtest: ViewModel del catálogo: filtra por combustible, tipo, oxígeno y texto sin tildes
+ok 130 - ViewModel del catálogo: filtra por combustible, tipo, oxígeno y texto sin tildes
+  ---
+  duration_ms: 5.8626
+  type: 'test'
+  ...
+# Subtest: ViewModel del científico: ordena citas según el ranking y conserva las no mencionadas al final
+ok 131 - ViewModel del científico: ordena citas según el ranking y conserva las no mencionadas al final
+  ---
+  duration_ms: 1.2752
+  type: 'test'
+  ...
+# Subtest: ViewModel de simulación: la sesión guardada se valida antes de restaurarla
+ok 132 - ViewModel de simulación: la sesión guardada se valida antes de restaurarla
+  ---
+  duration_ms: 3.8465
+  type: 'test'
+  ...
+# Subtest: ViewModel de escenarios: editar un valor con fuente lo convierte en SUPUESTO DE ESCENARIO
+ok 133 - ViewModel de escenarios: editar un valor con fuente lo convierte en SUPUESTO DE ESCENARIO
+  ---
+  duration_ms: 1.5814
+  type: 'test'
+  ...
+# Subtest: PreToolUse bloquea leer, editar o usar en Bash un archivo .env (código 2 y motivo en stderr)
+ok 134 - PreToolUse bloquea leer, editar o usar en Bash un archivo .env (código 2 y motivo en stderr)
+  ---
+  duration_ms: 2995.2987
+  type: 'test'
+  ...
+# Subtest: PreToolUse permite .env.example y archivos normales (código 0)
+ok 135 - PreToolUse permite .env.example y archivos normales (código 0)
+  ---
+  duration_ms: 1096.2279
+  type: 'test'
+  ...
+# Subtest: PreToolUse falla cerrado ante una entrada que no es JSON
+ok 136 - PreToolUse falla cerrado ante una entrada que no es JSON
+  ---
+  duration_ms: 253.3301
+  type: 'test'
+  ...
+# Subtest: PostToolUse devuelve decision=block con los errores de ESLint del archivo editado
+ok 137 - PostToolUse devuelve decision=block con los errores de ESLint del archivo editado
+  ---
+  duration_ms: 12186.3723
+  type: 'test'
+  ...
+# Subtest: PostToolUse ignora archivos que ESLint no analiza o que están fuera del proyecto
+ok 138 - PostToolUse ignora archivos que ESLint no analiza o que están fuera del proyecto
+  ---
+  duration_ms: 9001.6862
+  type: 'test'
+  ...
+# Subtest: Contrato del motor: cada entrada tiene rango, unidad y explicación en un único lugar
+ok 139 - Contrato del motor: cada entrada tiene rango, unidad y explicación en un único lugar
+  ---
+  duration_ms: 13.8834
+  type: 'test'
+  ...
+# Subtest: Barrido de esquinas del dominio: sin NaN, sin desbordes y con medidas coherentes
+ok 140 - Barrido de esquinas del dominio: sin NaN, sin desbordes y con medidas coherentes
+  ---
+  duration_ms: 12122.4474
+  type: 'test'
+  ...
+# Subtest: Reloj extremo: el instante máximo seguro no produce NaN ni cambia el tamaño del campo
+ok 141 - Reloj extremo: el instante máximo seguro no produce NaN ni cambia el tamaño del campo
+  ---
+  duration_ms: 59.7486
+  type: 'test'
+  ...
+# Subtest: Determinismo en todo el dominio: la misma entrada reproduce el mismo campo byte a byte
+ok 142 - Determinismo en todo el dominio: la misma entrada reproduce el mismo campo byte a byte
+  ---
+  duration_ms: 287.0852
+  type: 'test'
+  ...
+# Subtest: RF-25 · los tres modos se nombran tal como exige la especificación
+ok 143 - RF-25 · los tres modos se nombran tal como exige la especificación
+  ---
+  duration_ms: 13.5816
+  type: 'test'
+  ...
+# Subtest: RF-25 · una corrida publicada se ve en modo datos, en órbita, con valores normalizados y su fuente
+ok 144 - RF-25 · una corrida publicada se ve en modo datos, en órbita, con valores normalizados y su fuente
+  ---
+  duration_ms: 2.5026
+  type: 'test'
+  ...
+# Subtest: RF-25 · las plantillas de escenario son exploratorias y la gravedad del cuerpo sale de la plantilla con su fuente
+ok 145 - RF-25 · las plantillas de escenario son exploratorias y la gravedad del cuerpo sale de la plantilla con su fuente
+  ---
+  duration_ms: 1.2149
+  type: 'test'
+  ...
+# Subtest: RF-25 · editar un parámetro de una corrida la convierte en escenario exploratorio y valida rangos
+ok 146 - RF-25 · editar un parámetro de una corrida la convierte en escenario exploratorio y valida rangos
+  ---
+  duration_ms: 3.8957
+  type: 'test'
+  ...
+# Subtest: RF-25 · los vectores de gravedad y flujo llevan magnitud con unidades y crecen de forma monótona
+ok 147 - RF-25 · los vectores de gravedad y flujo llevan magnitud con unidades y crecen de forma monótona
+  ---
+  duration_ms: 184.7453
+  type: 'test'
+  ...
+# Subtest: RF-25 · los sensores se ubican como esquema rotulado SUPUESTO porque las fuentes no reportan su posición
+ok 148 - RF-25 · los sensores se ubican como esquema rotulado SUPUESTO porque las fuentes no reportan su posición
+  ---
+  duration_ms: 0.9973
+  type: 'test'
+  ...
+# Subtest: RF-25 · el tejido se dibuja a escala real (1 unidad = 10 cm) o con un tamaño genérico declarado
+ok 149 - RF-25 · el tejido se dibuja a escala real (1 unidad = 10 cm) o con un tamaño genérico declarado
+  ---
+  duration_ms: 1.131
+  type: 'test'
+  ...
+# Subtest: RF-25 · las condiciones para el motor educativo se recortan a su contrato y sin flujo se usa 0 declarado
+ok 150 - RF-25 · las condiciones para el motor educativo se recortan a su contrato y sin flujo se usa 0 declarado
+  ---
+  duration_ms: 0.9092
+  type: 'test'
+  ...
+# Subtest: RF-30 · la gota de FLEX se consume con la ley d² y los datos publicados hasta su diámetro de extinción
+ok 151 - RF-30 · la gota de FLEX se consume con la ley d² y los datos publicados hasta su diámetro de extinción
+  ---
+  duration_ms: 7.9425
+  type: 'test'
+  ...
+# Subtest: RF-30 · el reloj de combustión recorre la quema, mantiene la extinción un momento y vuelve a encender
+ok 152 - RF-30 · el reloj de combustión recorre la quema, mantiene la extinción un momento y vuelve a encender
+  ---
+  duration_ms: 2.1695
+  type: 'test'
+  ...
+# Subtest: RF-30 · el tamaño de la llama es publicado en Saffire y SUPUESTO en la gota y la mecha
+ok 153 - RF-30 · el tamaño de la llama es publicado en Saffire y SUPUESTO en la gota y la mecha
+  ---
+  duration_ms: 80.9832
+  type: 'test'
+  ...
+# Subtest: RF-30 · el volumen se escala para que la zona luminosa del motor mida lo indicado y la fuente quede sobre la muestra
+ok 154 - RF-30 · el volumen se escala para que la zona luminosa del motor mida lo indicado y la fuente quede sobre la muestra
+  ---
+  duration_ms: 1.2146
+  type: 'test'
+  ...
+# Subtest: RF-30 · el color de la llama depende del combustible y crece con la emisión del motor
+ok 155 - RF-30 · el color de la llama depende del combustible y crece con la emisión del motor
+  ---
+  duration_ms: 3.676
+  type: 'test'
+  ...
+# Subtest: RF-30 · el laboratorio incluye cámara, soporte, encendedor, cámaras y sensores, todo rotulado como esquema
+ok 156 - RF-30 · el laboratorio incluye cámara, soporte, encendedor, cámaras y sensores, todo rotulado como esquema
+  ---
+  duration_ms: 2.1061
+  type: 'test'
+  ...
+# Subtest: RF-31 · la cámara de vídeo está fuera del recipiente, frente a la ventana, y apunta a la muestra
+ok 157 - RF-31 · la cámara de vídeo está fuera del recipiente, frente a la ventana, y apunta a la muestra
+  ---
+  duration_ms: 2.8062
+  type: 'test'
+  ...
+# Subtest: RF-31 · «Cámara de vídeo» sale del objetivo de la cámara dibujada y se distingue de la vista del recipiente
+ok 158 - RF-31 · «Cámara de vídeo» sale del objetivo de la cámara dibujada y se distingue de la vista del recipiente
+  ---
+  duration_ms: 2.5095
+  type: 'test'
+  ...
+# Subtest: Dos cámaras idénticas reproducen exactamente el campo y el reloj
+ok 159 - Dos cámaras idénticas reproducen exactamente el campo y el reloj
+  ---
+  duration_ms: 83.4494
+  type: 'test'
+  ...
+# Subtest: La sección difusiva resulta aproximadamente circular y la terrestre más alargada (medido desde la emisión)
+ok 160 - La sección difusiva resulta aproximadamente circular y la terrestre más alargada (medido desde la emisión)
+  ---
+  duration_ms: 38.9359
+  type: 'test'
+  ...
+# Subtest: La altura de llama crece con la gravedad: Luna < Marte < Tierra
+ok 161 - La altura de llama crece con la gravedad: Luna < Marte < Tierra
+  ---
+  duration_ms: 123.5663
+  type: 'test'
+  ...
+# Subtest: Sin flujo lateral ni flotación el campo es simétrico; con flujo se desplaza aguas abajo
+ok 162 - Sin flujo lateral ni flotación el campo es simétrico; con flujo se desplaza aguas abajo
+  ---
+  duration_ms: 57.4481
+  type: 'test'
+  ...
+# Subtest: Con 0 % de O₂ no hay llama en ningún entorno
+ok 163 - Con 0 % de O₂ no hay llama en ningún entorno
+  ---
+  duration_ms: 12.0856
+  type: 'test'
+  ...
+# Subtest: El umbral educativo de O₂ separa extinción y combustión
+ok 164 - El umbral educativo de O₂ separa extinción y combustión
+  ---
+  duration_ms: 45.6761
+  type: 'test'
+  ...
+# Subtest: El rango de O₂ admite 0–40 % y rechaza valores fuera
+ok 165 - El rango de O₂ admite 0–40 % y rechaza valores fuera
+  ---
+  duration_ms: 40.3914
+  type: 'test'
+  ...
+# Subtest: Las condiciones comunes cambian el campo de emisión calculado
+ok 166 - Las condiciones comunes cambian el campo de emisión calculado
+  ---
+  duration_ms: 150.4834
+  type: 'test'
+  ...
+# Subtest: Modelo acotado: datos corruptos y reloj inválido se rechazan
+ok 167 - Modelo acotado: datos corruptos y reloj inválido se rechazan
+  ---
+  duration_ms: 1.036
+  type: 'test'
+  ...
+# Subtest: Reiniciar reproduce el instante inicial; el impulso se desarrolla con el tiempo
+ok 168 - Reiniciar reproduce el instante inicial; el impulso se desarrolla con el tiempo
+  ---
+  duration_ms: 21.9719
+  type: 'test'
+  ...
+# Subtest: La máscara medida cabe en el sensor en los cuatro escenarios nominales
+ok 169 - La máscara medida cabe en el sensor en los cuatro escenarios nominales
+  ---
+  duration_ms: 140.1605
+  type: 'test'
+  ...
+1..169
+# tests 169
+# suites 0
+# pass 169
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 63370.6001
+# start of coverage report
+# ---------------------------------------------------------------------------------------
+# file                   | line % | branch % | funcs % | uncovered lines
+# ---------------------------------------------------------------------------------------
+# src                    |        |          |         | 
+#  data                  |        |          |         | 
+#   adapter.ts           | 100.00 |    78.57 |  100.00 | 
+#   evaluation.ts        | 100.00 |    84.62 |  100.00 | 
+#   explore.ts           |  98.96 |    92.86 |  100.00 | 85
+#   ollama.ts            | 100.00 |    94.44 |  100.00 | 
+#   psi                  |        |          |         | 
+#    ingest.ts           | 100.00 |    84.88 |  100.00 | 
+#    inventory.ts        | 100.00 |    82.50 |   94.12 | 
+#   ranking.ts           | 100.00 |    91.67 |  100.00 | 
+#   schema.ts            | 100.00 |    87.23 |   95.45 | 
+#   sessions.ts          | 100.00 |    93.33 |  100.00 | 
+#  frontend              |        |          |         | 
+#   api.ts               | 100.00 |   100.00 |   44.00 | 
+#   research.ts          |  99.27 |    93.59 |  100.00 | 136
+#   viewmodels           |        |          |         | 
+#    catalog.logic.ts    | 100.00 |   100.00 |   80.00 | 
+#    chat.logic.ts       | 100.00 |   100.00 |  100.00 | 
+#    comparison.logic.ts | 100.00 |   100.00 |  100.00 | 
+#    pyro.logic.ts       | 100.00 |    93.55 |  100.00 | 
+#    ranking.logic.ts    | 100.00 |   100.00 |  100.00 | 
+#    scientist.logic.ts  | 100.00 |   100.00 |  100.00 | 
+#    simulation.logic.ts | 100.00 |   100.00 |  100.00 | 
+#    theme.logic.ts      | 100.00 |   100.00 |  100.00 | 
+#  mcp-server            |        |          |         | 
+#   server.mjs           | 100.00 |   100.00 |  100.00 | 
+#  science               |        |          |         | 
+#   stats.ts             | 100.00 |    91.07 |   86.21 | 
+#  server                |        |          |         | 
+#   ai                   |        |          |         | 
+#    evaluate.ts         | 100.00 |    96.43 |  100.00 | 
+#    knowledge.ts        | 100.00 |    87.93 |  100.00 | 
+#    pipeline.ts         | 100.00 |    88.89 |   93.75 | 
+#    recommend.ts        | 100.00 |    93.94 |  100.00 | 
+#    retrieve.ts         | 100.00 |   100.00 |  100.00 | 
+#    risk.ts             | 100.00 |   100.00 |  100.00 | 
+#    verify.ts           | 100.00 |    97.96 |  100.00 | 
+#   app.ts               |  90.85 |    82.42 |   84.62 | 146-149 151-160 250-260 275-276
+#   auth.ts              |  97.14 |    72.22 |   83.33 | 34
+#   config.ts            | 100.00 |    57.14 |  100.00 | 
+#   report.ts            | 100.00 |    84.62 |   88.89 | 
+#   store                |        |          |         | 
+#    memory.ts           | 100.00 |   100.00 |  100.00 | 
+#    postgres.ts         | 100.00 |    92.00 |  100.00 | 
+#    types.ts            | 100.00 |   100.00 |  100.00 | 
+#  sim-engine            |        |          |         | 
+#   lab3d.logic.ts       | 100.00 |    87.50 |  100.00 | 
+#   model.ts             | 100.00 |    96.88 |  100.00 | 
+#   scene3d.logic.ts     | 100.00 |    88.52 |  100.00 | 
+# ---------------------------------------------------------------------------------------
+# all files              |  98.95 |    90.54 |   94.75 | 
+# ---------------------------------------------------------------------------------------
+# end of coverage report

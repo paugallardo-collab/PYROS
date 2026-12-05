@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>PYROS v2 · Continuidad de la sesión (2026-12-02)</title>
+<style>
+@page{size:A4;margin:16mm 15mm}
+body{font:10.5pt/1.5 "Segoe UI",system-ui,sans-serif;color:#1d2430}
+h1{color:#b4471b;font-size:20pt;margin:0 0 4pt}
+h2{color:#b4471b;font-size:13.5pt;border-bottom:2px solid #f0c9b4;padding-bottom:2pt;margin-top:16pt}
+h3{font-size:11pt;margin:10pt 0 3pt}
+.lead{color:#4b5563}
+.box{border:1px solid #f0c9b4;background:#fdf6f1;border-radius:6px;padding:8pt 10pt;margin:8pt 0}
+.warn{border-color:#e8c46a;background:#fffaeb}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:6pt 0}
+th,td{border:1px solid #d7dbe0;padding:3pt 5pt;text-align:left;vertical-align:top}
+th{background:#f3f4f6}
+code{font-family:Consolas,monospace;font-size:8.8pt;background:#f3f4f6;padding:0 2pt;border-radius:3px}
+pre{font-family:Consolas,monospace;font-size:8.3pt;background:#f6f7f9;border:1px solid #d7dbe0;border-radius:5px;padding:7pt;white-space:pre-wrap}
+.ok{color:#166534;font-weight:600}.no{color:#9a3412;font-weight:600}
+li{margin:1.5pt 0}
+</style></head><body>
+
+<h1>PYROS v2 · Continuidad de la sesión</h1>
+<p class="lead">Documento generado el 2026-12-02 (UTC−5), al final de una sesión con Claude Code, para retomar en una sesión nueva el «Prompt maestro de producto y desarrollo». Equipo: Paula Gallardo y Sebastián Rosero · USFQ 2026-10.</p>
+
+<div class="box"><b>Estado en una línea:</b> la rama <code>feat/producto-v2</code> está publicada en <code>paugallardo-collab/PYROS</code> con 6 commits. Incluye la especificación v2, el inventario PSI, la ingesta, el motor científico, la IA verificada y el servidor HTTP. Las <b>106 pruebas pasan</b>; el lint y los tipos están limpios. <b>Falta</b> la interfaz v2 (3D, cuentas, tema, Pyro), las pruebas de la API HTTP, ingerir los datos PSI reales, la documentación operativa y los costes. No hay PR abierto ni merge.</div>
+
+<h2>1. Dónde está el trabajo</h2>
+<ul>
+<li><b>Carpeta de trabajo:</b> <code>C:\Users\USER\Desktop\PYROS-v2</code>. Es un <i>git worktree</i> del repositorio oficial <code>Desktop\PYROS-oficial</code>, rama <code>feat/producto-v2</code>, creada desde <code>main</code> (<code>a4b9920</code>). El upstream es <code>origin/feat/producto-v2</code>.</li>
+<li><b>Trabajo ajeno sin guardar:</b> <code>Desktop\PYROS-oficial</code>, en la rama <code>feat/ai-shared-service</code>, tiene 11 archivos modificados y <code>PyrosMascot.tsx</code> nuevo. Son de otra persona o sesión, editados el 2026-12-02 a las 19:55. <b>No se tocaron</b>, por decisión del usuario.</li>
+<li>La sesión original se abrió en <code>Desktop\PYROS</code> (<code>SebastianRKN/PYROS</code>), el repositorio antiguo, que solo tiene el análisis y la gobernanza.</li>
+</ul>
+
+<h2>2. Decisiones tomadas por el usuario</h2>
+<table><tr><th>Tema</th><th>Decisión</th></tr>
+<tr><td>Trabajo sin guardar en PYROS-oficial</td><td>Worktree aparte desde <code>main</code>; no tocar ese trabajo.</td></tr>
+<tr><td>Conflicto entre el prompt y AGENTS.md o los ADR</td><td>Manda el prompt. Los ADR nuevos (0007–0010) reemplazan a los ADR 0002 y 0005 (este, en la parte de Three.js). Se avanza sin parar en decisiones reversibles; el usuario revisa los PR.</td></tr>
+<tr><td>Datos PSI</td><td>«Tú descargas, yo ingiero»: el equipo descarga y el agente construye la ingesta (ver sección 4, porque PSI no exige registro).</td></tr>
+<tr><td>Backend</td><td>Node/TypeScript con PostgreSQL. No se despliega ni se crean cuentas: se entregan Docker Compose y una guía.</td></tr>
+</table>
+
+<h2>3. Qué se hizo (commits en <code>feat/producto-v2</code>)</h2>
+<table><tr><th>Commit</th><th>Contenido</th></tr>
+<tr><td><code>1d5d6af</code></td><td><b>Especificación v2:</b> RF-17 a RF-29 y RNF-08 a RNF-10 en <code>spec/spec.md</code>, 15 escenarios BDD nuevos en <code>spec/scenarios.feature</code> (34 en total) y ADR 0007–0010. Los ADR 0002 y 0005 quedan marcados como reemplazados.</td></tr>
+<tr><td><code>6d05e9e</code></td><td><b>Dependencias:</b> <code>pg</code> 8.23.1, <code>jose</code> 6.2.19 y <code>three</code> 0.187.0; en desarrollo, <code>@electric-sql/pglite</code> 0.6.1, <code>@types/pg</code> y <code>@types/three</code>. Se verificaron en el registro npm (versión, fecha, licencia MIT/Apache) y <code>npm audit</code> da 0 vulnerabilidades.</td></tr>
+<tr><td><code>1adb502</code></td><td><b>Inventario e ingesta (RF-17, RF-18):</b>
+  <ul>
+  <li><code>data/psi/inventario.json</code>: 12 programas, 19 investigaciones PSI, cada una con DOI, licencia, plataforma, fechas, tamaño declarado, filas de su tabla y extracto del objetivo.</li>
+  <li>Código: <code>src/data/psi/inventory.ts</code> (esquema Zod y cobertura verificable) y <code>src/data/psi/ingest.ts</code> (SHA-256, detección de formato por firma, CSV/TSV con unidades, sin imputar).</li>
+  <li>Script: <code>scripts/psi/ingestar.ts</code>, que se ejecuta con <code>npm run psi:ingest</code>. <code>data/psi/raw/</code> queda ignorado por Git.</li>
+  <li>Fixture real con las 5 filas visibles de FLEX (PSI-69).</li>
+  </ul></td></tr>
+<tr><td><code>4e05bd8</code></td><td><b>Motor científico (RF-19):</b> <code>src/science/stats.ts</code> calcula estadística descriptiva (cuantiles tipo 7), tendencia lineal con R², rechazo con n &lt; 3 y aviso de extrapolación, y conversiones citadas.</td></tr>
+<tr><td><code>2d8ecbb</code></td><td><b>IA (RF-20 a RF-24)</b>, en <code>src/server/ai/</code>:
+  <ul>
+  <li><code>knowledge.ts</code>: evidencias atómicas con ID y procedencia.</li>
+  <li><code>retrieve.ts</code>: recuperación léxica con memoria de sesión; fuera de dominio quedan riesgo, Luna/Marte e hipótesis.</li>
+  <li><code>provider.ts</code>: proveedores Ollama y compatibles con OpenAI, sin API comercial.</li>
+  <li><code>verify.ts</code>: citas existentes, números reproducibles, lenguaje y dominio, y un verificador separado como señal (si es el mismo modelo, no cuenta).</li>
+  <li><code>pipeline.ts</code>: abstención «no hay evidencia suficiente» y modo evidencia si falla el modelo.</li>
+  <li><code>recommend.ts</code>: RECOMENDACIÓN por umbrales configurables.</li>
+  <li><code>risk.ts</code>: el riesgo se marca «no disponible» y se listan los datos que faltan.</li>
+  <li><code>src/server/report.ts</code>: informe en Markdown y HTML, con el HTML escapado.</li>
+  </ul></td></tr>
+<tr><td><code>19dbc6e</code></td><td><b>Servidor (RF-26, RF-27, RNF-08, RNF-09)</b>, en <code>src/server/</code>:
+  <ul>
+  <li><code>app.ts</code>: rutas <code>/api/*</code>, CSP compatible con Google Identity Services, CSRF (<code>x-pyros-csrf: 1</code> y <code>Origin</code>), límite de cuerpo y de tasa, cuota diaria, admin, métricas, logs JSON sin datos personales y servicio de <code>dist/</code>.</li>
+  <li><code>auth.ts</code>: ID token de Google verificado con <code>jose</code> y cookie de sesión HttpOnly + SameSite=Strict (en la base de datos solo se guarda su hash).</li>
+  <li>Almacén en <code>store/</code>: memoria o PostgreSQL. <code>config.ts</code> lee la configuración del entorno; <code>main.ts</code> arranca con <code>npm run server</code>.</li>
+  <li>Prueba de humo real: <code>/api/health</code> respondió 200, una petición sin CSRF dio 403 y una pregunta se contestó en modo evidencia.</li>
+  </ul></td></tr>
+</table>
+<p>Rutas: <code>GET /api/health</code>, <code>GET /api/config</code>, <code>GET /api/psi/inventario</code>, <code>GET /api/psi/tablas/:PSI</code>, <code>POST /api/ciencia/tendencia</code>, <code>POST /api/ia/preguntar</code>, <code>POST /api/escenarios/recomendacion</code>, <code>POST /api/auth/google</code>, <code>POST /api/auth/salir</code>, <code>GET|DELETE /api/yo</code>, <code>POST /api/yo/consentimiento</code>, <code>GET /api/yo/exportar</code>, <code>GET|POST /api/yo/elementos</code>, <code>DELETE /api/yo/elementos/:id</code>, <code>GET|PUT /api/admin/ajustes</code> y <code>GET /api/admin/metricas</code>.</p>
+
+<h3>Verificación real al cerrar</h3>
+<ul>
+<li><span class="ok">npm test: 106/106</span>. Son las 72 pruebas de v1 más 34 nuevas: inventario/ingesta 10, ciencia 6, IA 13, recomendación/informe 5.</li>
+<li>ESLint y <code>tsc --noEmit</code> limpios.</li>
+<li>Evidencia TDD en <code>evidencias/</code>: <code>tdd-psi-*</code>, <code>tdd-ciencia-*</code>, <code>tdd-ia-*</code> y <code>tdd-recomendacion-*</code>, con la salida roja y la verde.</li>
+<li><b>Verificación cruzada:</b> la corrida FLEX-005 del catálogo coincide en 5 valores con la fila <code>30CAL03</code> de la tabla pública de PSI-69. Está cubierta por una prueba.</li>
+<li><span class="no">Sin pruebas todavía:</span> rutas HTTP de <code>app.ts</code>, <code>PostgresStore</code> (debe probarse con PGlite) y <code>auth.ts</code> (con un JWKS local). No se ejecutaron los E2E ni la cobertura con umbral sobre el código nuevo.</li>
+</ul>
+
+<h2>4. Datos PSI: lo que se averiguó</h2>
+<div class="box warn">
+<ul>
+<li><b>Corrección:</b> PSI <b>no exige registro</b> para descargar. El agente lo supuso al preguntar y era falso. Todas las investigaciones tienen licencia <b>CC0-1.0</b> (PSI-10 no la muestra) y DOI <code>10.60555/…</code>.</li>
+<li>La descarga por script desde la API interna de PSI (<code>/geode-py/ws/…</code>) fue <b>bloqueada por la política de permisos</b> de Claude Code, y el agente no la eludió. Por eso <b>no hay ningún archivo PSI ingerido</b>: todos los programas figuran como «pendiente».</li>
+</ul></div>
+<table><tr><th>Programa</th><th>Investigaciones PSI</th><th>Filas de la tabla experimental</th><th>Tamaño declarado</th></tr>
+<tr><td>ACME</td><td>PSI-10, 20, 21, 22, 23, 159</td><td>208 · 19 · 33 · 33 · — · 1016</td><td>de 0,7 a 2 TB cada una</td></tr>
+<tr><td>BASS / BASS-II</td><td>PSI-26 / PSI-25</td><td>123 / 130</td><td>152 GB / 256 GB</td></tr>
+<tr><td>FLEX / FLEX-2</td><td>PSI-69 / PSI-68</td><td>275 / 9</td><td>860 GB / 1,11 TB</td></tr>
+<tr><td>CFI</td><td>PSI-39</td><td>88</td><td>670 GB</td></tr>
+<tr><td>SPICE / SLICE</td><td>PSI-107 / PSI-106</td><td>470 / 13</td><td>6,5 GB / 68 GB</td></tr>
+<tr><td>SAME / SAME-R</td><td>PSI-102 / PSI-101</td><td>9 / 110</td><td>627 MB / 5,9 GB</td></tr>
+<tr><td>Saffire</td><td>PSI-98, 99, 100 (I–III; IV–VI no están en PSI)</td><td>5 · 16 · 3</td><td>11–33 GB</td></tr>
+<tr><td>DAFT</td><td>PSI-47</td><td>3</td><td>40 MB</td></tr>
+</table>
+<p><b>Acción para el equipo.</b> Para cada investigación:</p>
+<ol>
+<li>Abre <code>https://psi.nasa.gov/physci/repo/data/investigations/PSI-N</code> y, en «Data files and documents», descarga la carpeta <b>Experimental table</b> (un CSV de pocos KB). Si quieres más, descarga también los TXT pequeños de «Raw Data», los PDF de documentos y el ZIP de metadatos.</li>
+<li>Guarda los archivos en <code>Desktop\PYROS-v2\data\psi\raw\PSI-N\</code>.</li>
+<li>Ejecuta <code>npm run psi:ingest</code>. Genera <code>data/psi/manifest.json</code> y <code>data/psi/tablas/PSI-N.json</code>, que sí se versionan.</li>
+</ol>
+<p>Los vídeos y datos crudos de GB o TB no caben en Git y se inventarían como «pendiente».</p>
+
+<h2>5. Errores del agente en esta sesión (añadir a <code>docs/bitacora_ia.md</code>, casos 17–22)</h2>
+<table><tr><th>#</th><th>Error</th><th>Detección y corrección</th></tr>
+<tr><td>17</td><td>Supuso que PSI exigía registro y lo planteó como hecho en una pregunta al usuario.</td><td>Al navegar PSI se vio que es acceso abierto (CC0). Se corrigió en el chat y en este documento.</td></tr>
+<tr><td>18</td><td>Dijo «20 investigaciones»; son 19.</td><td>El conteo del script. Corregido.</td></tr>
+<tr><td>19</td><td>La herramienta de edición convirtió el escape <code>\uFEFF</code> en un BOM literal dentro de <code>ingest.ts</code>.</td><td>El hook pre-commit (ESLint <code>no-irregular-whitespace</code>) bloqueó el commit. Se usó <code>charCodeAt(0) === 0xfeff</code>.</td></tr>
+<tr><td>20</td><td>La recuperación tomaba «FLEX-006» también como el programa FLEX (PSI-69), porque el guion contaba como separador.</td><td>2 pruebas en rojo (<code>actual: ['FLEX-006','PSI-69']</code>). Se ajustó el límite de palabra.</td></tr>
+<tr><td>21</td><td>Usó <i>parameter properties</i> de TypeScript, que <code>--experimental-strip-types</code> no admite. Las pruebas pasaban porque no importaban <code>app.ts</code>.</td><td>El servidor falló al arrancar en la prueba de humo. Se cambiaron por campos explícitos en <code>app.ts</code>, <code>provider.ts</code> y <code>postgres.ts</code>. Lección: faltan pruebas de la API.</td></tr>
+<tr><td>22</td><td>Intentó descargar con <code>curl</code> desde la API interna de PSI.</td><td>Bloqueado por el clasificador de permisos. No se eludió; se pasó a lectura en el navegador y a la descarga por parte del equipo.</td></tr>
+</table>
+
+<h2>6. Pendientes, en orden recomendado</h2>
+<ol>
+<li><b>Pruebas de la API</b> (<code>test/backend/servidor-api.test.ts</code>):
+  <ul>
+  <li>salud, CSRF, 413/415/400 y límite de tasa;</li>
+  <li>sesión con un JWKS local de <code>jose</code> (<code>generateKeyPair</code> + <code>createLocalJWKSet</code>);</li>
+  <li>consentimiento, elementos, exportar y borrar;</li>
+  <li>admin frente a usuario, cuota 429 con <code>resetAt</code> y recomendación.</li>
+  </ul>
+  Además, una prueba del contrato de almacén sobre <code>MemoryStore</code> y <code>PostgresStore</code> (PGlite).</li>
+<li><b>Bugs y mejoras de la IA:</b>
+  <ul>
+  <li>«¿Cuánto duró FLEX-005?» devolvió primero el resumen en vez de <code>burnTime</code>. Hay que revisar el alias «cuanto duro» y el orden de las evidencias.</li>
+  <li>Evaluar con el modelo real <code>llama3.2:3b</code> (ya instalado en Ollama local) sobre las 18 preguntas etiquetadas más otras nuevas. Hay que medir latencia, aciertos, abstenciones y citas, y guardarlo en <code>evidencias/</code>.</li>
+  </ul></li>
+<li><b>Frontend v2:</b>
+  <ul>
+  <li>cliente de la API y ViewModels (<code>useSession</code>, <code>useScientistChat</code>);</li>
+  <li>AI Scientist conversacional con un panel de verificación (confianza, comprobaciones, verificador, versiones) y descarga del informe;</li>
+  <li>vista «Datos PSI» con la cobertura;</li>
+  <li>vista de escenarios con recomendación y riesgo «no disponible»;</li>
+  <li>cuenta (Google, consentimiento, guardar, exportar, borrar) y panel de admin (cuota y umbrales).</li>
+  </ul>
+  En modo sin servidor se conserva el funcionamiento de v1.</li>
+<li><b>Laboratorio 3D</b> (<code>src/sim-engine/Scene3D.tsx</code> con <code>three</code>, cargado con <code>import()</code> diferido):
+  <ul>
+  <li>Tierra, órbita, Luna y Marte;</li>
+  <li>hábitat o vehículo, cámara, sensores, vector g, flujo y escala con unidades;</li>
+  <li>etiqueta de modo (datos / exploratorio / «simulación validada: no disponible»);</li>
+  <li>gráficas de la tabla PSI cuando exista;</li>
+  <li>respaldo sin WebGL.</li>
+  </ul></li>
+<li><b>Diseño:</b>
+  <ul>
+  <li>tokens en un solo archivo con proporción 60-30-10, temas claro y oscuro según <code>prefers-color-scheme</code> y selector manual, contraste AA (ampliar <code>scripts/auditar-contraste.mjs</code>);</li>
+  <li>Pyro, llama astronauta plana: burbujas contextuales que no se repiten y se pueden descartar, voz con <code>speechSynthesis</code> apagada por defecto, y controles para silenciar, reducir movimiento y ocultar.</li>
+  </ul>
+  Antes de diseñar, leer las skills disponibles: <code>impeccable:impeccable</code>, <code>taste-skill:design-taste-frontend</code> y las de <code>emil:*</code> (<code>emil-design-eng</code>, <code>animate</code>). Todas están instaladas.</li>
+<li><b>Operación:</b>
+  <ul>
+  <li><code>docker-compose.yml</code> con postgres, api y ollama; <code>Dockerfile</code>;</li>
+  <li><code>.env.example</code> con PORT, HOST, PUBLIC_ORIGIN, DATABASE_URL, GOOGLE_CLIENT_ID, ADMIN_EMAILS, QUOTA_SALT, LLM_* y VERIFIER_*, sin valores reales.</li>
+  </ul></li>
+<li><b>Documentos:</b>
+  <ul>
+  <li><code>docs/costes.md</code>: hosting, base de datos, almacenamiento e inferencia ≤ USD 30/mes, con precios verificados y fechados;</li>
+  <li><code>docs/arquitectura.md</code>, <code>docs/operacion.md</code> y <code>docs/despliegue.md</code>;</li>
+  <li><code>docs/inventario-datos.md</code> y límites científicos;</li>
+  <li>trazabilidad RF-17 a RF-29 en <code>spec/spec.md</code>, README y bitácora (casos 17–22).</li>
+  </ul></li>
+<li><b>CI y entrega:</b>
+  <ul>
+  <li>E2E actualizados, <code>npm run test:coverage</code> con umbral y <code>npm run build</code> (medir el tamaño del chunk 3D);</li>
+  <li><code>/code-review</code> y <code>/simplify</code>;</li>
+  <li>verificación en el navegador, push y PR contra <code>main</code> con plantilla y revisora sugerida: Paula. No hacer merge.</li>
+  </ul></li>
+</ol>
+<p><b>Requisitos externos (los hace el equipo).</b> Crear el cliente OAuth de Google y fijar <code>GOOGLE_CLIENT_ID</code>. Elegir y contratar un VPS si se despliega. El agente no crea cuentas ni despliega.</p>
+
+<h2>7. Prompt para continuar en una sesión nueva</h2>
+<p>Abre Claude Code con la carpeta <code>C:\Users\USER\Desktop\PYROS-v2</code>. Pega este texto y, a continuación, el «PROMPT MAESTRO DE PRODUCTO Y DESARROLLO» original completo:</p>
+<pre>Continúa PYROS v2 en esta carpeta (worktree de paugallardo-collab/PYROS, rama feat/producto-v2, ya publicada).
+Lee primero AGENTS.md, spec/spec.md (RF-17 a RF-29, RNF-08 a RNF-10), docs/adr/0007-0010 y docs/continuidad-v2.html.
+Decisiones ya tomadas (no volver a preguntar):
+- Manda el prompt maestro; los ADR 0007-0010 reemplazan al 0002 y a la parte de Three.js del 0005.
+  Avanza sin pedir aprobación en decisiones reversibles.
+- Backend Node/TS + PostgreSQL (pg; PGlite en pruebas); IA con Ollama/llama.cpp propio, sin API comercial.
+- Datos PSI: el equipo descarga los CSV en data/psi/raw/PSI-N/ y se ejecuta npm run psi:ingest.
+  No descargues con scripts desde la API interna de PSI.
+- No toques Desktop\PYROS-oficial (trabajo ajeno sin guardar en feat/ai-shared-service).
+- Commits Conventional, sin trailers de IA. Push solo a feat/producto-v2. Sin merge ni force-push.
+Estado: 106/106 pruebas, lint y tipos limpios, servidor arranca (npm run server).
+Sigue la lista de pendientes de la sección 6 de docs/continuidad-v2.html en ese orden, con TDD
+(salida roja y verde real en evidencias/). Registra en docs/bitacora_ia.md los casos de error 17-22
+descritos en ese documento y los nuevos.
+Al terminar, entrega el reporte final de la sección 7 del prompt maestro.</pre>
+</body></html>

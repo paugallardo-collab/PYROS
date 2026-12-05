@@ -1,0 +1,9 @@
+# Rojo (2026-12-03): la prueba de RNF-11 sobre los archivos de 91f625c (antes de corregir la guía y el ejemplo).
+ok 1 - RNF-11 · cada imagen lleva versión exacta y el Dockerfile usa la misma base de Node en sus dos etapas
+ok 2 - RNF-11 · la instalación sale del lockfile, la ejecución no lleva dependencias de desarrollo y corre sin privilegios
+ok 3 - RNF-11 · solo la API publica un puerto, en loopback, con contenedor de solo lectura y sin capacidades
+not ok 4 - RNF-11 · los secretos obligatorios detienen compose y cada variable de compose figura en el archivo de ejemplo
+  error: 'LLM_PROVIDER=none en el ejemplo anula el valor de compose (ollama)'
+not ok 5 - RNF-11 · la guía recomienda secretos sin caracteres reservados de URL, porque la contraseña va dentro de DATABASE_URL
+# pass 3
+# fail 2

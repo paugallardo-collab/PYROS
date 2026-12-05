@@ -1,0 +1,212 @@
+# Rojo 1 · pruebas de la API HTTP (antes de corregir)
+# Comando: node --experimental-strip-types --test test/backend/servidor-api.test.ts
+# Fecha: 2026-12-03T02:22:45Z · Node v26.13.1 · commit base 093c6ee
+
+✔ RNF-09 · /api/health informa almacén, IA en modo evidencia y versión, con encabezados de seguridad (65.9498ms)
+✔ RF-26 · /api/config expone el cliente de Google y la cuota anónima sin el sujeto con hash de IP (17.3874ms)
+✔ RNF-08 · CSRF: un POST sin x-pyros-csrf o con Origin ajeno o ausente devuelve 403 (135.7411ms)
+✔ RNF-08 · cuerpo: 415 si no es JSON, 400 si el JSON es inválido o no cumple el esquema, 413 si supera el límite (16.7227ms)
+✔ RNF-08 · límite de tasa: la solicitud 121 en el mismo minuto recibe 429 (115.6109ms)
+✖ RF-26 · inicio de sesión con Google: cookie HttpOnly SameSite=Strict, /api/yo y cierre de sesión (16.0537ms)
+✔ RF-26 · se rechazan tokens con otra audiencia, otro emisor, caducados o con correo sin verificar (15.8152ms)
+✔ RF-26 · sin GOOGLE_CLIENT_ID el inicio de sesión responde 503 (6.8398ms)
+✖ RF-27 · guardar elementos exige sesión y consentimiento; CRUD por usuario (7.3353ms)
+✖ RF-27 · un id inexistente no crea un elemento nuevo y un elemento sin data se rechaza (8.8703ms)
+✖ RF-27 · máximo 500 elementos por usuario: el 501 devuelve 409, pero se puede actualizar uno existente (5.7572ms)
+✖ RF-27 · exportar devuelve un adjunto con los datos y borrar la cuenta elimina usuario, sesión y elementos (8.2433ms)
+✖ RF-27 · /api/admin/* responde 401 sin sesión, 403 a un usuario y 200 a un correo de ADMIN_EMAILS (9.8225ms)
+✖ RF-27 · cuota diaria de IA: al agotarse devuelve 429 con resetAt y la cuota de usuario es aparte (19.6282ms)
+✔ RF-23 · /api/escenarios/recomendacion devuelve ranking, recomendación y riesgo «no disponible» (22.397ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 8
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 990.9167
+
+✖ failing tests:
+
+test at test\backend\servidor-api.test.ts:144:1
+✖ RF-26 · inicio de sesión con Google: cookie HttpOnly SameSite=Strict, /api/yo y cierre de sesión (16.0537ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo verificar la identidad con Google."}
+  
+  401 !== 200
+  
+      at login (file:///C:/Users/USER/Desktop/PYROS-v2/test/backend/servidor-api.test.ts:77:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/USER/Desktop/PYROS-v2/test/backend/servidor-api.test.ts:146:13)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 401,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\backend\servidor-api.test.ts:180:1
+✖ RF-27 · guardar elementos exige sesión y consentimiento; CRUD por usuario (7.3353ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo verificar la identidad con Google."}
+  
+  401 !== 200
+  
+      at login (file:///C:/Users/USER/Desktop/PYROS-v2/test/backend/servidor-api.test.ts:77:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/USER/Desktop/PYROS-v2/test/backend/servidor-api.test.ts:184:13)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 401,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\backend\servidor-api.test.ts:214:1
+✖ RF-27 · un id inexistente no crea un elemento nuevo y un elemento sin data se rechaza (8.8703ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo verificar la identidad con Google."}
+  
+  401 !== 200
+  
+      at login (file:///C:/Users/USER/Desktop/PYROS-v2/test/backend/servidor-api.test.ts:77:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async withConsent (file:///C:/Users/USER/Desktop/PYROS-v2/test/backend/servidor-api.test.ts:84:13)
+      at async TestContext.<anonymous> (file:///C:/Users/USER/Desktop/PYROS-v2/test/backend/servidor-api.test.ts:216:13)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 401,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\backend\servidor-api.test.ts:224:1
+✖ RF-27 · máximo 500 elementos por usuario: el 501 devuelve 409, pero se puede actualizar uno existente (5.7572ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo verificar la identidad con Google."}
+  
+  401 !== 200
+  
+      at login (file:///C:/Users/USER/Desktop/PYROS-v2/test/backend/servidor-api.test.ts:77:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async withConsent (file:///C:/Users/USER/Desktop/PYROS-v2/test/backend/servidor-api.test.ts:84:13)
+      at async TestContext.<anonymous> (file:///C:/Users/USER/Desktop/PYROS-v2/test/backend/servidor-api.test.ts:226:13)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 401,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\backend\servidor-api.test.ts:234:1
+✖ RF-27 · exportar devuelve un adjunto con los datos y borrar la cuenta elimina usuario, sesión y elementos (8.2433ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo verificar la identidad con Google."}
+  
+  401 !== 200
+  
+      at login (file:///C:/Users/USER/Desktop/PYROS-v2/test/backend/servidor-api.test.ts:77:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async withConsent (file:///C:/Users/USER/Desktop/PYROS-v2/test/backend/servidor-api.test.ts:84:13)
+      at async TestContext.<anonymous> (file:///C:/Users/USER/Desktop/PYROS-v2/test/backend/servidor-api.test.ts:236:13)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 401,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\backend\servidor-api.test.ts:253:1
+✖ RF-27 · /api/admin/* responde 401 sin sesión, 403 a un usuario y 200 a un correo de ADMIN_EMAILS (9.8225ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo verificar la identidad con Google."}
+  
+  401 !== 200
+  
+      at login (file:///C:/Users/USER/Desktop/PYROS-v2/test/backend/servidor-api.test.ts:77:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/USER/Desktop/PYROS-v2/test/backend/servidor-api.test.ts:256:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 401,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\backend\servidor-api.test.ts:276:1
+✖ RF-27 · cuota diaria de IA: al agotarse devuelve 429 con resetAt y la cuota de usuario es aparte (19.6282ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo verificar la identidad con Google."}
+  
+  401 !== 200
+  
+      at login (file:///C:/Users/USER/Desktop/PYROS-v2/test/backend/servidor-api.test.ts:77:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/USER/Desktop/PYROS-v2/test/backend/servidor-api.test.ts:288:13)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 401,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+# Rojo 2 · tras pasar el reloj del servicio a verifyGoogleIdToken (queda 1 fallo: id inexistente y data ausente)
+# Fecha: 2026-12-03T02:23:11Z
+
+✔ RNF-09 · /api/health informa almacén, IA en modo evidencia y versión, con encabezados de seguridad (58.3822ms)
+✔ RF-26 · /api/config expone el cliente de Google y la cuota anónima sin el sujeto con hash de IP (22.4933ms)
+✔ RNF-08 · CSRF: un POST sin x-pyros-csrf o con Origin ajeno o ausente devuelve 403 (140.1101ms)
+✔ RNF-08 · cuerpo: 415 si no es JSON, 400 si el JSON es inválido o no cumple el esquema, 413 si supera el límite (15.4594ms)
+✔ RNF-08 · límite de tasa: la solicitud 121 en el mismo minuto recibe 429 (127.2442ms)
+✔ RF-26 · inicio de sesión con Google: cookie HttpOnly SameSite=Strict, /api/yo y cierre de sesión (16.8262ms)
+✔ RF-26 · se rechazan tokens con otra audiencia, otro emisor, caducados o con correo sin verificar (17.1173ms)
+✔ RF-26 · sin GOOGLE_CLIENT_ID el inicio de sesión responde 503 (7.8766ms)
+✔ RF-27 · guardar elementos exige sesión y consentimiento; CRUD por usuario (38.9933ms)
+✖ RF-27 · un id inexistente no crea un elemento nuevo y un elemento sin data se rechaza (12.9784ms)
+✔ RF-27 · máximo 500 elementos por usuario: el 501 devuelve 409, pero se puede actualizar uno existente (50.3988ms)
+✔ RF-27 · exportar devuelve un adjunto con los datos y borrar la cuenta elimina usuario, sesión y elementos (20.7163ms)
+✔ RF-27 · /api/admin/* responde 401 sin sesión, 403 a un usuario y 200 a un correo de ADMIN_EMAILS (29.975ms)
+✔ RF-27 · cuota diaria de IA: al agotarse devuelve 429 con resetAt y la cuota de usuario es aparte (21.9813ms)
+✔ RF-23 · /api/escenarios/recomendacion devuelve ranking, recomendación y riesgo «no disponible» (13.8247ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 14
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1167.176
+
+✖ failing tests:
+
+test at test\backend\servidor-api.test.ts:214:1
+✖ RF-27 · un id inexistente no crea un elemento nuevo y un elemento sin data se rechaza (12.9784ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 404
+  
+      at TestContext.<anonymous> (file:///C:/Users/USER/Desktop/PYROS-v2/test/backend/servidor-api.test.ts:218:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

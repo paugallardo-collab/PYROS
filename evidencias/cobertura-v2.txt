@@ -1,0 +1,16 @@
+# Cobertura v2 (2026-12-03, rama feat/producto-v2, árbol con las correcciones de /code-review y /simplify)
+# Umbrales de scripts/tests.mjs: 90 % líneas, 80 % ramas, 85 % funciones
+# tests 161
+# pass 161
+# fail 0
+# ---------------------------------------------------------------------------------------
+# all files              |  98.89 |    90.60 |   94.56 | 
+# ---------------------------------------------------------------------------------------
+
+# npm run build (Vite 7)
+dist/assets/engine.worker-B4FN9YYJ.js    1.90 kB
+dist/assets/index-BUsl1A-j.css          38.76 kB │ gzip:   9.53 kB
+dist/assets/PsiDataView-dXbl_n6K.js     24.02 kB │ gzip:   7.25 kB
+dist/assets/index-9lesjsU9.js          438.97 kB │ gzip: 135.41 kB
+dist/assets/Scene3D-B9OHPUWV.js        569.00 kB │ gzip: 142.77 kB
+✓ built in 8.64s

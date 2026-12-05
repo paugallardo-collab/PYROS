@@ -1,0 +1,11 @@
+ℹ todo 0
+ℹ duration_ms 352.008
+
+✖ failing tests:
+
+test at test\backend\psi-inventario.test.ts:1:1
+✖ test\backend\psi-inventario.test.ts (323.5199ms)
+  'test failed'
+    throw new ERR_MODULE_NOT_FOUND(
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\USER\Desktop\PYROS-v2\src\data\psi\inventory.ts' imported from C:\Users\USER\Desktop\PYROS-v2\test\backend\psi-inventario.test.ts
+  code: 'ERR_MODULE_NOT_FOUND',

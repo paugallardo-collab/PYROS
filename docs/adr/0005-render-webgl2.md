@@ -1,6 +1,6 @@
 # ADR 0005 · WebGL 2 como vía principal; Three.js/R3F y WebGPU no se adoptan por ahora
 
-- **Estado:** propuesto (2026-12-01).
+- **Estado:** propuesto (2026-12-01). La parte de Three.js queda reemplazada por el [ADR 0008](0008-escena-3d-three.md) (2026-12-02); WebGL 2 y Canvas 2D siguen vigentes para las cámaras 2D.
 - **Contexto:** la auditoría de la Fase 3 encontró que el renderizador pedía un contexto `webgl` (WebGL 1), aunque el prompt de producto fija WebGL 2 como vía principal y Canvas 2D como respaldo. También pide evaluar Three.js/React Three Fiber y WebGPU con un prototipo antes de adoptarlos.
 - **Decisión:**
   - `src/sim-engine/painters.ts` pide primero `webgl2` y cae a `webgl`, con el mismo shader GLSL ES 1.0, que WebGL 2 acepta. Si no hay WebGL, usa Canvas 2D. El E2E sin WebGL y los 20 recorridos siguen pasando.

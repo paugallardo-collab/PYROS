@@ -1,0 +1,30 @@
+PYROS v2 · pendiente 4 · laboratorio 3D (RF-25, ADR 0008)
+Fecha: 2026-12-03. Rama feat/producto-v2. Ejecución automatizada salvo donde se indica «inspección del agente».
+
+1. Build (npx vite build, Vite 7)
+   dist/assets/index-*.js        431,71 kB │ gzip 132,73 kB   (fragmento principal; no incluye Three.js)
+   dist/assets/Scene3D-*.js      568,90 kB │ gzip 142,67 kB   (diferido con import(): solo se descarga al abrir «Laboratorio 3D»)
+   dist/assets/PsiDataView-*.js   24,02 kB │ gzip   7,25 kB
+   dist/assets/index-*.css        32,83 kB │ gzip   8,28 kB
+   Vite avisa de que Scene3D supera 500 kB sin comprimir. Se acepta porque es diferido (ADR 0008); no se cambió chunkSizeWarningLimit.
+
+2. Pruebas
+   node --test (npm test): 148/148, incluidas las 7 de test/sim-engine/escena3d.test.ts (rojo y verde en tdd-escena3d-*.txt)
+   tsc --noEmit: 0 errores · npm run lint: 0 problemas
+   Playwright (escritorio + tablet): 26/26, con dos nuevas por proyecto:
+     - RF-25 · el laboratorio 3D declara su modo, cambia a la Luna como escenario exploratorio y cita la gravedad
+     - RF-25 · sin WebGL el laboratorio 3D muestra la tabla de parámetros y el aviso de respaldo
+
+3. Navegador (inspección del agente, panel integrado, servidor v2 en 127.0.0.1:8787 sirviendo dist/)
+   - Simulación → «Laboratorio 3D»: modo «Visualización de datos experimentales» y «Simulación física validada: no disponible»; sin errores de consola.
+   - Defecto 1 encontrado: la llama no se veía. El vidrio transparente de la cámara escribía profundidad y se dibujaba antes que el plano de la llama.
+     Corrección: depthWrite:false en el vidrio y renderOrder 1 en la llama. Tras recompilar, la llama se ve esférica en órbita (alto/ancho 1,03) y alargada en la Luna (1,42).
+   - Defecto 2 encontrado: al pasar FLEX-005 a la Luna, la descripción seguía diciendo «ISS · laboratorio Destiny».
+     Corrección: la plataforma publicada solo se muestra en órbita; en otro cuerpo dice «hábitat esquemático».
+   - Entorno Luna: «Escenario exploratorio», «Gravedad: 1,6 m/s²», fuente «NASA Planetary Fact Sheet - Metric», flujo «no reportado».
+   - Escala: «gota ampliada ×5,21 (diámetro inicial publicado 1,92 mm)», calculada con el diámetro del catálogo.
+
+4. Sin verificar
+   - Dispositivo físico (tablet real): solo viewport de Playwright.
+   - Rendimiento en GPU integrada de gama baja.
+   - Comparación lado a lado de dos escenas 3D: PENDIENTE (ver trazabilidad RF-25 en spec/spec.md).

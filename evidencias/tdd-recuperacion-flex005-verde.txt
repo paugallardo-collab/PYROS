@@ -1,0 +1,15 @@
+# Verde · recuperación de FLEX-005 (sinónimos de burnTime en knowledge.ts; decodeBody con respaldo Latin-1 en app.ts)
+# Comando: node --experimental-strip-types --test --test-name-pattern=FLEX-005 test/backend/ia-verificacion.test.ts test/backend/servidor-api.test.ts
+# Fecha: 2026-12-03T02:26:15Z · Node v26.13.1
+
+✔ RF-20 · «¿Cuánto duró FLEX-005?» y sus paráfrasis priorizan MED:FLEX-005:burnTime frente al resumen RES: (544.4898ms)
+✔ Verificación cruzada · FLEX-005 del catálogo coincide con la fila 30CAL03 de la tabla pública de PSI-69 (0.3494ms)
+✔ RF-20 · /api/ia/preguntar entiende «¿Cuánto duró FLEX-005?» enviado en UTF-8 o en Latin-1 (PowerShell 5.1) (195.0344ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 973.8997

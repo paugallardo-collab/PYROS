@@ -1,0 +1,26 @@
+# Rojo E2E (2026-12-03): dist/ construido antes del cambio en Pyro.tsx; activar la voz no leía la burbuja abierta.
+    - ]
+    + Array []
+
+      236 |   // Activar la voz lee en el acto la burbuja abierta; después, cada burbuja que se abra.
+      237 |   await pyro.getByRole('button',{name:'Leer en voz alta'}).click();
+    > 238 |   expect(await page.evaluate(()=>(window as unknown as {__voz:string[]}).__voz)).toEqual([expect.stringContaining('no riesgo')]);
+          |                                                                                  ^
+      239 |   await pyro.getByRole('button',{name:'Cerrar la ayuda de Pyro'}).click();
+      240 |   await pyro.getByRole('button',{name:'Pyro: ver la ayuda de esta pantalla'}).click();
+      241 |   expect(await page.evaluate(()=>(window as unknown as {__voz:string[]}).__voz)).toHaveLength(2);
+        at C:\Users\USER\Desktop\PYROS-v2\test\e2e\laboratorio.spec.ts:238:82
+
+    Error Context: test-results\laboratorio-RF-29-·-Pyro-o-ac93a-pide-y-se-oculta-y-recupera-escritorio\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\laboratorio-RF-29-·-Pyro-o-ac93a-pide-y-se-oculta-y-recupera-escritorio\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\laboratorio-RF-29-·-Pyro-o-ac93a-pide-y-se-oculta-y-recupera-escritorio\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  1 failed
+    [escritorio] › test\e2e\laboratorio.spec.ts:220:1 › RF-29 · Pyro ofrece la ayuda de cada pantalla una vez, habla solo si se le pide y se oculta y recupera 

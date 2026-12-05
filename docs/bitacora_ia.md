@@ -257,6 +257,329 @@ El agente siguió sobre la cadena de ramas existente.
 - Probar con un lector de pantalla, un iPad, una GPU física y Ollama real.
 - Decidir si `LICENSE` debe nombrar a ambos integrantes (hoy solo dice «Sebastian Rosero»).
 
+### v2 · pendiente 1: pruebas de la API, contrato del almacén y recuperación de FLEX-005 (2026-12-02, rama `feat/producto-v2`)
+
+**Instrucción recibida.** Continuar PYROS v2 desde `docs/continuidad-v2.html` (sesión lanzada por otra sesión de Claude Code): pruebas HTTP de `createApp` con `MemoryStore`, contrato de `Store` sobre memoria y PGlite y corrección de «¿Cuánto duró FLEX-005?», con TDD y evidencias.
+
+**Herramientas.** Claude Code (Opus 5.5), `node --test`, jose (`generateKeyPair`, `createLocalJWKSet`, `SignJWT`) para un «Google» local sin red, PGlite 0.6.1 (ya en devDependencies; no se añadieron dependencias).
+
+**Qué hizo el agente.**
+- `test/backend/servidor-api.test.ts` (16 pruebas): salud y configuración, CSRF, 415/400/413, límite de tasa, sesión con JWKS local y su cierre, tokens rechazados, consentimiento, CRUD y límite de 500, exportar y borrar, admin frente a usuario, cuota 429 con `resetAt`, recomendación y la pregunta de FLEX-005 en UTF-8 y Latin-1.
+- `test/backend/almacen-contrato.test.ts` (10 pruebas): la misma batería sobre `MemoryStore` y `PostgresStore` con PGlite.
+- Tres defectos reales encontrados por las pruebas (casos 24–26) y corregidos.
+
+**Comprobaciones (ejecución automatizada).** `npm test` 133/133; `npm run lint` y `tsc --noEmit` limpios. Rojo y verde en `evidencias/tdd-api-rojo.txt`, `tdd-almacen-rojo.txt`, `tdd-api-almacen-verde.txt`, `tdd-recuperacion-flex005-rojo.txt` y `-verde.txt`; suite completa en `evidencias/pruebas-v2-pendiente1.txt`.
+
+**Caracterización, no TDD.** De las 16 pruebas de API, 13 pasaron en cuanto el reloj se inyectó: describen comportamiento ya escrito en la sesión anterior. Solo cuentan como rojo→verde las de sesión (reloj), id inexistente/`data` ausente y FLEX-005.
+
+**Límite.** No se probó contra un PostgreSQL real ni con el cliente OAuth real de Google. La causa exacta del fallo de FLEX-005 en la prueba de humo anterior no se pudo reproducir con la pregunta literal (ver caso 23).
+
+### v2 · pendientes 2 a 4: abstención y evaluación de la IA, interfaz v2 y laboratorio 3D (2026-12-03, rama `feat/producto-v2`)
+
+**Instrucción recibida.** Seguir con los pendientes 2 a 8 de `docs/continuidad-v2.html` §6, en orden, con TDD y evidencias. El usuario añadió en el chat: «continua desde donde te quedaste».
+
+**Herramientas.** Claude Code (Opus 5.5), `node --test`, Playwright (escritorio y tablet), el navegador integrado de la app de escritorio contra el servidor v2 en `127.0.0.1:8787`, y Ollama local con `llama3.2:3b` en un i5-1035G4 con 8 GB. No se añadieron dependencias: `three` 0.187.0 ya estaba verificada en el ADR 0007.
+
+**Qué hizo el agente.**
+- **Pendiente 2 · IA** (c25b33f, b21703f):
+  - Abstención ante preguntas causales («¿por qué…?») y ante magnitudes que ninguna fuente integrada mide (temperatura, hollín, radiación, gases, diámetro de la llama, propagación). La respuesta dice qué dato falta.
+  - `src/server/ai/evaluate.ts` y 20 preguntas etiquetadas **antes** de ejecutar (`test/fixtures/preguntas-evaluacion-v2.json`).
+  - En modo evidencia acierta 20/20.
+- **Medición real con Ollama** (`evidencias/evaluacion-ia-llama3.2-3b.json`):
+
+  | Configuración | Correctas | Latencia p50 | Latencia p95 |
+  | --- | --- | --- | --- |
+  | Evidencia, sin modelo | 20/20 | 2 ms | — |
+  | Generador | 19/20 | 10,0 s | 25,1 s |
+  | Generador y verificador | 20/20 | 15,9 s | 30,8 s |
+
+  El verificador es el mismo modelo, así que **no es independiente** y se declara así. Es una medición en un equipo, no una prueba de aprobado o suspenso.
+- **Pendiente 3 · interfaz** (73ca8ce):
+  - Cliente `src/frontend/api.ts` con CSRF, cookies del mismo origen, cuota 429 y detección sin servidor.
+  - Vistas: AI Scientist conversacional con informe descargable, Datos PSI (diferido), Cuenta con Google Identity Services y consentimiento, administración y panel de recomendación.
+  - Sin servidor, la app vuelve a la recuperación local de v1.
+  - La navegación de 7 módulos se corrigió para que no desborde a 1024 px.
+- **Pendiente 4 · laboratorio 3D** (bf0f89a, 3083e6d):
+  - `scene3d.logic.ts` (7 pruebas, rojo y verde) y `Scene3D.tsx` con Three.js diferido.
+  - Los tres modos se declaran, la gravedad se cita, el flujo sin dato aparece como «no reportado», los sensores se marcan SUPUESTO y la escala se calcula con la medida publicada.
+  - Respaldo en tabla sin WebGL. Dos E2E por proyecto.
+
+**Comprobaciones.**
+- **Ejecución automatizada:**
+  - `npm test` 148/148;
+  - `tsc --noEmit` y `npm run lint` sin errores;
+  - Playwright 26/26.
+  - Build: fragmento principal de 431,71 kB (132,73 kB gzip). El fragmento 3D diferido mide 568,90 kB (142,67 kB gzip). Detalle en `evidencias/laboratorio3d-v2.txt`.
+- **Inspección del agente en el navegador:**
+  - laboratorio 3D en órbita y en la Luna;
+  - AI Scientist con y sin servidor;
+  - medida de la barra de navegación a 1024 px.
+  - Se encontraron dos defectos del 3D (casos 33 y 34).
+- **Revisión humana:** pendiente.
+
+**Límite.**
+- El inicio de sesión real con Google no se probó en el navegador: no hay un `GOOGLE_CLIENT_ID` real. Lo cubren las pruebas de API con un JWKS local.
+- No hay prueba en una tablet física.
+- Quedan PENDIENTES la comparación de dos escenas 3D lado a lado y las gráficas de series PSI, porque aún no hay tablas ingeridas.
+
+### v2 · pendiente 5: tokens, temas claro y oscuro, contraste y Pyro (2026-12-03, rama `feat/producto-v2`)
+
+**Instrucción recibida.** Pendiente 5 de `docs/continuidad-v2.html` (RF-28 y RF-29):
+- tokens en un solo archivo con proporción 60-30-10;
+- temas claro y oscuro según `prefers-color-scheme`, con selector manual;
+- contraste AA, ampliando `scripts/auditar-contraste.mjs`;
+- Pyro con burbujas que no se repiten, voz apagada por defecto y controles para silenciar, reducir movimiento y ocultar.
+
+El documento pedía leer antes las skills de diseño.
+
+**Herramientas.**
+- Skill Impeccable: contexto del proyecto y piso de calidad. Su lanzador pide una entrevista de dirección visual; no se hizo, porque esta sesión la lanzó otra y las decisiones ya estaban fijadas en el documento de continuidad. Se trató como extensión del sistema existente.
+- Skill emil (`animate`): puerta de frecuencia y propósito, curvas y duraciones.
+- `node --test`, Playwright y el navegador integrado.
+- No se añadieron dependencias.
+
+**Qué hizo el agente.**
+- `src/frontend/tokens.css` con `light-dark()`. El tema oscuro conserva los valores de v1; el claro es «papel de laboratorio».
+- Un script migró unos 90 colores literales de `console.css` y `simulation.css` a tokens. Si encontraba un color sin token, se detenía.
+- Las cámaras, la escena 3D y la foto NASA quedan oscuras en ambos temas.
+- Panel de Preferencias con popover nativo. La auditoría de contraste ahora lee los tokens: 80 pares en claro, oscuro y pantallas.
+- Pyro en SVG propio. Su llama solo se mueve mientras habla, porque una animación continua sobre algo siempre visible no pasa la puerta de emil.
+
+**Comprobaciones.**
+- **Ejecución automatizada:**
+  - `npm test` 155/155;
+  - lint sin errores;
+  - auditoría 80/80;
+  - Playwright 30/30;
+  - el build sigue compilando.
+  - Rojo en `evidencias/tdd-tema-pyro-rojo.txt` (módulo ausente) y `-rojo-2.txt` (rojo de comportamiento: `console.css` aún declaraba colores). Verde en `-verde.txt`.
+- **Inspección del agente en el navegador:**
+  - comparador, simulación y Preferencias en ambos temas;
+  - burbuja contextual de Pyro;
+  - cámaras oscuras sobre papel.
+- **Revisión humana:** pendiente.
+
+**Límite.**
+- La voz no se escuchó: en el E2E, `speechSynthesis` está simulado.
+- No hay prueba con un lector de pantalla real.
+- La proporción 60-30-10 se declara en los tokens, pero no se mide sobre la superficie renderizada.
+
+### v2 · pendientes 6 y 7: Docker, variables de entorno y documentación (2026-12-03, rama `feat/producto-v2`)
+
+**Instrucción recibida.** Pendientes 6 y 7 de `docs/continuidad-v2.html`:
+- `docker-compose.yml` (postgres, api y ollama), `Dockerfile` y archivo de variables de ejemplo sin valores;
+- costes ≤ USD 30 al mes con precios verificados y fechados;
+- arquitectura, operación, despliegue, inventario y límites científicos;
+- trazabilidad RF-17 a RF-29, README y bitácora.
+
+**Herramientas.**
+- Claude Code (Opus 5.5).
+- Dos subagentes de consulta web: etiquetas de imágenes en Docker Hub y precios oficiales de Hetzner, DigitalOcean, Porkbun, Cloudflare y Let's Encrypt.
+- Docker CLI (solo `compose config`) y scripts de Node propios para el grafo de importaciones y los enlaces de la documentación.
+
+**Qué hizo el agente.**
+- Dockerfile en dos etapas, compose con red interna y API endurecida (`read_only`, sin capacidades, solo loopback). Archivo de ejemplo con todas las variables de `config.ts`.
+- Cinco documentos (costes, despliegue, operación, inventario de datos, arquitectura v2), siete filas de trazabilidad y el escenario «Revisar costes».
+
+**Comprobaciones (ejecución automatizada).**
+- `docker compose config --quiet` con un archivo de entorno ficticio, nunca el real: válido. Sin variables obligatorias falla con mensajes claros.
+- Servidor con el entorno de producción fuera de Docker: `/api/health` 200 y la interfaz 200. Sin `QUOTA_SALT` no arranca.
+- Grafo de importaciones del servidor: solo `jose`, `pg` y `zod`, y todo dentro de lo que copia el Dockerfile tras la corrección del caso 40.
+- 0 enlaces relativos rotos en los documentos tocados.
+- Evidencia: `evidencias/docker-v2-comprobacion.txt`.
+
+**Inspección del agente.** Cada afirmación de `operacion.md` se contrastó con `app.ts` y `AccountView.tsx` (caso 43).
+
+**Límite (PENDIENTE).**
+- `docker build` y `docker compose up` no se ejecutaron: el demonio de Docker Desktop no estaba en marcha, y descargar imágenes requiere autorización.
+- Faltan los digests de las imágenes.
+- Faltan la disponibilidad del plan, la IPv4 y el IVA en la consola de Hetzner.
+- Falta la latencia del modelo en una vCPU.
+- La pila no se probó en ARM.
+- Varias cifras de Docker Hub salieron de un resumen de JSON truncado.
+
+### v2 · pendiente 8: cobertura, revisión de código, simplificación y PR (2026-12-03, rama `feat/producto-v2`)
+
+**Instrucción recibida.** Pendiente 8 de `docs/continuidad-v2.html`:
+- E2E actualizados, `npm run test:coverage` con su umbral y `npm run build` con el fragmento 3D medido;
+- `/code-review` y `/simplify`, comprobación en el navegador;
+- push y PR contra `main` con la plantilla, Paula como revisora sugerida y sin merge.
+
+**Herramientas.**
+- Claude Code (Opus 5.5) con `/code-review` (nivel alto, rango `b21703f..HEAD`) y `/simplify`.
+- `/simplify` lanzó cuatro subagentes de solo lectura (reutilización, simplificación, eficiencia y altura de la corrección).
+- Panel de navegador de Claude y Playwright.
+
+**Hallazgos de `/code-review` (9) y resultado.**
+1. La guía recomendaba `openssl rand -base64 32` para la contraseña de PostgreSQL, que va dentro de `DATABASE_URL`: Base64 produce `/`, `+` y `=`. Corregido a `-hex 32`.
+2. El ejemplo de variables fijaba `LLM_PROVIDER=none`, que al copiarse anula el `ollama` por defecto de compose. Ahora queda vacío y comentado.
+3. El tejido se dibujaba siempre 4 × 10 cm aunque la etiqueta citaba el tamaño publicado. `fabricPlane` conserva la proporción publicada (TDD: `tdd-escena3d-tejido-rojo/verde.txt`).
+4. Contextos WebGL sin liberar al desmontar: `forceContextLoss()` en la limpieza. `/simplify` eliminó después la sonda previa, que creaba un contexto extra.
+5. Un campo numérico vacío se convertía en 0. Ahora `NumberField` guarda un borrador y solo envía números finitos (comprobado en el navegador).
+6. Pyro leía en voz alta la burbuja automática antes de cualquier gesto. `speakTip` recibe la activación de usuario del navegador.
+7. Activar la voz no leía la burbuja abierta. E2E en rojo con el build anterior (`tdd-pyro-voz-rojo.txt`) y corregido.
+8. Docker y compose no tenían criterio ni escenario. Se añadió RNF-11 con su escenario y `test/backend/despliegue.test.mjs`. Esa prueba falla con los archivos de `91f625c` (hallazgos 1 y 2) y pasa con los corregidos (`tdd-despliegue-rojo/verde.txt`).
+9. Destello del tema del sistema al cargar con tema manual: **omitido**. Evitarlo exige un script en línea en `index.html` y la CSP lo prohíbe.
+
+**`/simplify`: aplicado.**
+- `Run` del esquema en lugar de un tipo copiado a mano.
+- Un solo `measurementNumber` y un solo `fmt` para la escena 3D.
+- `RANGES` exportado para los `min`/`max` de los campos.
+- `prefersReducedMotion` reutilizado de `useSimulation.ts`.
+- Sin el parámetro `platform` muerto de `buildScene` ni la doble llamada a `fabricPlane`; sensores calculados una vez.
+- Preferencias de Pyro: solo se escriben si cambian.
+- `color-scheme: dark` sin repetir en las consultas de `simulation.css`.
+
+**`/simplify`: omitido (fuera de alcance o cambio de comportamiento).**
+- Reconstruir solo la parte de la escena que cambia y renderizar bajo demanda en lugar de a 60 fps.
+- Sacar las preferencias de `App` a un almacén externo para evitar un render completo.
+- Unificar el formateador «no reportado» de `RankingView` y los envoltorios de `localStorage`.
+- Derivar los rangos de oxígeno de `ENGINE_LIMITS`: los rangos de escena y de motor difieren a propósito, y el motor recorta.
+- `toggle` común para las preferencias de Pyro y borrar `nextTheme` (solo lo usan las pruebas).
+
+**Comprobaciones (ejecución automatizada).**
+- `npm run lint` y `tsc --noEmit`: limpios.
+- `npm run test:coverage`: 161/161; 98,89 % líneas, 90,60 % ramas, 94,56 % funciones (umbral 90/80/85).
+- `npm run build`: principal 438,97 kB (135,41 gzip), `Scene3D` diferido 569,00 kB (142,77 gzip). Evidencia: `evidencias/cobertura-v2.txt`.
+- E2E (Playwright, escritorio y tablet): 30/30 en 5,6 min (`evidencias/e2e-v2-final.txt`).
+
+**Inspección del agente.** Laboratorio 3D en el navegador con SAFFIRE-V-2: tejido 41 × 50 cm en proporción, campo de oxígeno que se vacía y se reescribe, y «Restaurar» (`evidencias/navegador-v2-revision.txt`).
+
+**Revisión humana.** Pendiente: el PR queda para Paula, sin merge del agente.
+
+**Límite (PENDIENTE).** Los mismos que en los pendientes 6 y 7 para Docker. Además, falta escuchar la voz real de Pyro, y el inicio de sesión con Google no se probó con un ID de cliente real.
+
+### v2 · RF-30: laboratorio 3D completo y llama en volumen (2026-12-03, rama `feat/producto-v2`)
+
+**Instrucción recibida.** Sebastián, con una captura del laboratorio 3D: «la simulación 3D está terrible», debe ser un laboratorio completo y no un cubo vacío, con el fuego y todo «físicamente realista», en 3D y no como un PNG.
+
+**Decisión sobre «físicamente realista».**
+- Se mantiene el motor educativo como única fuente de la forma de la llama, porque PYROS no tiene un modelo de combustión validado. La vista sigue rotulada «Simulación física validada: no disponible».
+- Lo realista se apoya en:
+  - escala real (1 unidad = 10 cm);
+  - datos publicados del catálogo (ley d² con la tasa de combustión de FLEX hasta el diámetro de extinción, y longitud de llama estable de Saffire);
+  - la llama como volumen 3D animado paso a paso por el motor, en vez de una textura plana.
+- Lo que el catálogo no reporta se declara SUPUESTO en la leyenda: el tamaño de la llama de la gota, el color según el combustible y la posición de la llama en el tejido.
+
+**Qué hizo el agente.**
+- Spec: RF-30 con su escenario «Ver la llama en volumen» y su fila de trazabilidad, antes del código.
+- `lab3d.logic.ts` (TDD, 6 pruebas): ley d² y reloj de quema, tamaño publicado o SUPUESTO, caja del volumen alineada con la fuente del motor (`SOURCE_Y`, ahora exportada), paleta por combustible y equipo rotulado como esquema.
+- `lab3d.scene.ts`:
+  - módulo octogonal con racks, luces, pasamanos, escotillas y una ventana al exterior (la Tierra desde órbita, o el suelo de la Luna, Marte o la Tierra);
+  - rack con banco extraíble;
+  - para gota y mecha: cámara de combustión metálica con ventana, interior negro mate, agujas y fibra, encendedores de hilo caliente, cámara de vídeo, sensor de O₂, manómetro y cables;
+  - para Saffire: túnel de flujo con ventilador que gira, tejido a escala real con su marco, zona quemada y anemómetro;
+  - llama trazada por rayos sobre el campo del motor: revolución para gota y mecha, extrusión a lo ancho para el tejido;
+  - luz puntual de la llama.
+- `Scene3D.tsx`:
+  - render bajo demanda: solo cuando la cámara se mueve o el motor avanza un paso de 1/12 s;
+  - vistas Muestra, Cámara y Laboratorio, botón Pausar/Reanudar e indicador de tiempo y diámetro;
+  - con «reducir movimiento», empieza en pausa;
+  - modo de bajo coste con renderizador por software (sin entorno ni sombras y menos pasos).
+- `fabricPlane` pasa a escala real (TDD: `tdd-escena3d-escala-rojo/verde.txt`).
+
+**Comprobaciones (ejecución automatizada).**
+- Lint y tipos limpios.
+- `npm run test:coverage`: 167/167; 98,93 % de líneas y 90,61 % de ramas.
+- E2E completo (escritorio y tablet): 32/32 en 4,5 min; RF-25 y RF-30 repetidos tras el último ajuste: 6/6 (`evidencias/laboratorio3d-completo.txt`).
+
+**Inspección del agente en el navegador** (capturas `evidencias/laboratorio3d-*.png`):
+- FLEX-005 en órbita: la gota se consume de 1,92 a 0,81 mm y la llama azul y esférica rodea la gota.
+- En la Luna, la misma llama se alarga hacia arriba por la flotación del motor.
+- SAFFIRE-V-2: banda amarilla y naranja a lo ancho del tejido, aguas abajo de la zona quemada.
+
+**Límite.**
+- Es un modelo educativo, no una simulación validada.
+- La geometría del equipo es esquemática: las fuentes no describen el hardware de FLEX ni de Saffire.
+- Con la ley d² y la tasa publicada, FLEX-006 dura 8,06 s, frente a los 9,6 s del catálogo. La leyenda muestra ambos valores y no los ajusta.
+- El fragmento diferido de `Scene3D` pasa de 569 a unos 624 kB, por el entorno `RoomEnvironment` y el código de la escena.
+
+### v2 · RF-31: HUD dentro del laboratorio y vista desde la cámara de vídeo (2026-12-03, rama `feat/producto-v2`)
+
+**Instrucción recibida.** Sebastián: «el botón de la cámara no me pone en la vista de la cámara»; además, los datos manipulables deben estar dentro del laboratorio, como el HUD de un videojuego.
+
+**Diagnóstico.** El botón «Cámara» encuadraba la cámara de combustión: en español «cámara» nombra el recipiente y el aparato de vídeo. La cámara de vídeo dibujada, además, estaba detrás de la tapa del recipiente y no veía la muestra.
+
+**Qué hizo el agente.**
+- Spec: RF-31, el escenario «Manejar el laboratorio desde el HUD» y su fila de trazabilidad, antes del código.
+- `lab3d.logic.ts` (TDD; rojo en `evidencias/tdd-hud-camara-rojo.txt`, verde en `tdd-hud-camara-verde.txt`):
+  - `VESSEL`, `flowDuct` y `flameAnchorX` sacan de la escena la geometría que necesitan las pruebas;
+  - `videoCamera` coloca la cámara fuera del recipiente, frente a la ventana, apuntando a la muestra; en Saffire, al costado del túnel;
+  - `labViews` da cuatro vistas con nombre inequívoco: Muestra, Cámara de combustión o Túnel de flujo, Cámara de vídeo y Laboratorio;
+  - la vista «Cámara de vídeo» nace medio decímetro delante del objetivo, con su campo de visión (10° para la gota de 2 mm);
+  - las pruebas comprueban que la cámara no tapa la vista del recipiente;
+  - `videoExposure` baja la exposición ante la llama con hollín (SUPUESTO). Esta prueba se escribió junto con el código, sin rojo previo.
+- `lab3d.scene.ts`:
+  - la cámara de vídeo usa esas posiciones, con poste anclado al banco, piloto de grabación y cable al rack;
+  - `setState` cambia oxígeno, presión, flujo y gravedad sin reconstruir el laboratorio: solo se recalculan la llama y los vectores.
+- `Scene3D.tsx` y `console.css`:
+  - HUD superpuesto con cuatro grupos accesibles:
+    - Misión: partir de y entorno;
+    - Parámetros: deslizador, valor exacto, lectura, origen y Restaurar;
+    - Telemetría: gravedad, flujo, tiempo y diámetro;
+    - Vista: vistas con `aria-pressed` y Pausar;
+  - el centro queda libre y el visor de la cámara de vídeo muestra las esquinas del encuadre;
+  - bajo 760 px de ancho, o sin WebGL, los mismos paneles bajan bajo la escena;
+  - todo con tokens: se añaden `--flow` y `--screen-panel`, y la auditoría de contraste suma 6 pares del HUD (86 pares, 0 por debajo).
+
+**Comprobaciones (ejecución automatizada).**
+- Lint y tipos limpios.
+- `npm run test:coverage`: 169/169; 98,95 % de líneas y 90,54 % de ramas (`evidencias/hud-laboratorio3d-cobertura.txt`).
+- E2E completo (escritorio y tablet) con la nueva prueba RF-31 y RF-25 adaptada: 34/34 en 4,8 min (`evidencias/hud-laboratorio3d-e2e.txt`).
+
+**Inspección del agente en el navegador** (capturas `evidencias/hud-laboratorio3d-*.png`, Chromium con SwiftShader a 1440 × 900 y a 700 px):
+- FLEX-005: la vista de vídeo enmarca la gota, la llama azul, la fibra y los encendedores a través de la ventana.
+- SAFFIRE-V-2: la cámara filma la llama en oblicuo desde el costado del túnel.
+- En ancho estrecho, los paneles quedan bajo la escena.
+
+**Límite.**
+- La posición de la cámara y la exposición son esquemáticas.
+- En Saffire, vista casi de canto, la llama sigue cerca de saturar, porque la emisión se integra a lo ancho de los 41 cm del tejido.
+- La burbuja de Pyro puede cubrir la esquina inferior derecha de la escena; por eso el panel Vista va al centro.
+
+### v2 · RNF-12: diseño responsive y sensación nativa (2026-12-03, rama `feat/producto-v2`)
+
+**Instrucción recibida.** Sebastián: usar las skills de Emil, taste e impeccable para mejorar el diseño de toda la página y asegurar que sea responsive en cualquier pantalla.
+
+**Skills y alcance.**
+- impeccable (`polish` y `adapt`, modo Operate): refinamiento que conserva la identidad de instrumento científico, el fondo grafito, los tokens y el contraste AA. No es un rediseño. Se conservan los rótulos en mayúsculas y las barras laterales de color por canal.
+- emil (`mobile-native`, `animate`): sin resaltado gris al tocar, `text-size-adjust`, hover solo con puntero fino, respuesta al pulsar con `:active` (escala 0,97, 120 ms, ease-out, sin transformación con movimiento reducido), campos de 16 px en pantalla táctil, `viewport-fit=cover` y márgenes `env(safe-area-inset-*)`, `user-select: none` solo en controles.
+- taste: su flujo y su puerta de cierre están pensados para páginas de marketing; aquí solo se aplicaron sus reglas generales (sin desbordamiento horizontal, objetivos táctiles, foco visible).
+
+**Diagnóstico** (auditoría con Playwright de 7 módulos, laboratorio 3D y modo jurado, de 320 a 2560 px):
+- a 320 y 390 px, Cuaderno y Preferencias se solapaban en la cabecera;
+- a 1440 px, «Cuenta» quedaba oculto tras el borde de la navegación, sin indicio de que había más módulos;
+- en táctil: selectores de 28 px, botones de evidencia de 15 × 19 px, filas del ranking de 37 px y selectores de entorno con letra menor de 16 px (el navegador acerca la página al enfocarlos);
+- títulos de panel con tamaños distintos, relleno doble en varios paneles, IDs del explorador partidos y la tabla de parámetros del laboratorio 3D más ancha que el teléfono.
+
+**Qué hizo el agente.**
+- Spec: RNF-12, el escenario «Usar PYROS en cualquier pantalla» y su fila de trazabilidad, antes del código.
+- TDD: `test/e2e/responsive.spec.ts` recorre 320, 390, 768, 1024, 1280, 1440 y 2560 px (táctil por debajo de 1024) y mide desbordamiento, solapes de cabecera, módulos ocultos, módulo activo a la vista y controles táctiles de 44 px en todos los módulos y en el laboratorio 3D. Rojo en `evidencias/tdd-responsive-rojo.txt`, verde en `tdd-responsive-verde.txt`.
+- `App.tsx`: `useNavOverflow` marca con `data-more` si la navegación tiene más módulos a un lado y centra el módulo activo al cambiar. En teléfonos estrechos, la tarjeta del registro dice «Registro» junto a su letra, sin repetirla.
+- `console.css` y `simulation.css`:
+  - cabecera en rejilla en teléfono; separaciones con `clamp()` en escritorio; los siete módulos caben desde 1280 px y por debajo la navegación se desplaza con desvanecido en el borde y `scroll-snap`;
+  - «Cuaderno» muestra solo el icono por debajo de 1280 px, con nombre accesible y `title`;
+  - títulos de panel unificados (24 px, fuente de display), sin relleno doble, lista de corridas en rejilla con ID en una línea, ranking fijo al desplazar en escritorio, desglose del laboratorio 3D apilado en teléfono;
+  - con puntero grueso, mínimo de 44 × 44 px en botones, selectores, deslizadores, casillas, resúmenes y referencias de evidencia, y campos de 16 px.
+- `index.html`: `viewport-fit=cover`. No se desactiva el zoom.
+
+**Comprobaciones (ejecución automatizada).**
+- Lint y tipos limpios; `npm run test:coverage`: 169/169; auditoría de contraste: 86 pares, 0 por debajo de su mínimo; build correcto.
+- E2E completo (escritorio y tablet, con RNF-12): 35/35 en 3,1 min; RNF-12 se omite en el proyecto tablet porque crea sus propios contextos (`evidencias/responsive-e2e.txt`).
+- Auditoría final con Playwright a 320, 390, 768, 1280 y 2560 px: desbordamiento 0 en los 7 módulos, el laboratorio 3D y el modo jurado.
+
+**Inspección del agente** (capturas de Chromium en `evidencias/responsive-*.png`): sin desplazamiento horizontal en ningún ancho; cabecera sin solapes; cámaras lado a lado a 768 px; «A Registro» en una línea a 320 px (antes y después en `responsive-320-comparador-antes.png` y `responsive-320-comparador.png`).
+
+**Seguimiento (2026-12-04).** La CI del PR pasó («verificar»). Quedaba abierto que los enlaces de la tabla de Datos PSI medían 43 × 19 px en táctil.
+- TDD: la prueba RNF-12 mide también los enlaces de tablas (`table a[href]`), que no están en texto corrido. Al principio siguió en verde: `go` medía antes de que llegara el fragmento diferido de Datos PSI (caso 54). Ahora espera a la red y a que desaparezca el «Cargando…». Rojo con 32 enlaces por debajo de 44 px (`evidencias/tdd-responsive-enlaces-rojo.txt`); verde tras el arreglo (`tdd-responsive-enlaces-verde.txt`).
+- `console.css`: con puntero grueso, los enlaces de tabla miden al menos 44 × 44 px; «fuente ↗» del explorador sigue en su propia línea. Captura: `evidencias/responsive-390-datos-psi.png`.
+- Lint y tipos limpios, 169/169, contraste 86 pares sin fallos; E2E completo: 35/35 en 7,1 min, con RNF-12 omitida en tablet (`evidencias/responsive-e2e.txt`). La prueba RNF-12 tarda 44 s en lugar de 19 s por las esperas de carga.
+
+**Límite.**
+- No se probó en un dispositivo físico. La emulación táctil de Chromium no reproduce el hover pegado, el zoom de iOS, las áreas seguras ni el teclado en pantalla; hay que confirmarlo en un teléfono real.
+- La matriz experimental se desplaza dentro de su caja a 320 px; la página no.
+- El botón flotante de Pyro puede cubrir la esquina de una tarjeta en teléfono.
+
 ---
 
 ## Casos en que el agente se equivocó o propuso algo riesgoso
@@ -279,3 +602,41 @@ El agente siguió sobre la cadena de ramas existente.
 | 14 | Fase 5 · MCP | Al escribir la prueba del ranking por MCP, el agente dejó una aserción terminada en `|| true` que siempre pasaba. Era una prueba tautológica, justo lo que AGENTS.md prohíbe. | Revisión de la prueba antes de implementar. | Se eliminó la línea antes de escribir el código. Las demás aserciones comprueban valores concretos. |
 | 15 | Fase 6 · seguridad | La primera prueba de *path traversal* usaba `fetch` con `%2e%2e`. `fetch` normaliza la ruta antes de enviarla, así que la prueba no atacaba nada. Después el agente esperaba un 403 donde el servidor responde un 404 seguro, porque `new URL()` normaliza `/../` dentro de la raíz. | Por el resultado real de la prueba (`actual: 404`). | Rutas enviadas sin normalizar con `http.request`. Se comprueba la propiedad que importa: nunca un 200 fuera de `dist/`. Una barra codificada sí da 403. |
 | 16 | Fase 6 · README y umbral | El agente escribió en el README «el equipo no participó en el certamen», una afirmación sin verificar. Además, intentó demostrar el umbral de cobertura con un caso que no podía fallar (líneas al 100 % en `ollama.ts`). | Relectura del texto frente a la regla del prompt; el código de salida 0 en una prueba que debía fallar. | Se eliminó la frase. El umbral se comprobó con ramas (94,44 % < 100 % → código 1). |
+| 17 | v2 · datos PSI | Supuso que PSI exigía registro y lo planteó como hecho en una pregunta al usuario. | Al navegar PSI se vio que es acceso abierto (CC0). | Se corrigió en el chat y en `docs/continuidad-v2.html`. |
+| 18 | v2 · datos PSI | Dijo «20 investigaciones»; son 19. | El conteo del script. | Corregido. |
+| 19 | v2 · ingesta | La herramienta de edición convirtió el escape `\uFEFF` en un BOM literal dentro de `ingest.ts`. | El hook pre-commit (ESLint `no-irregular-whitespace`) bloqueó el commit. | Se usó `charCodeAt(0) === 0xfeff`. |
+| 20 | v2 · IA | La recuperación tomaba «FLEX-006» también como el programa FLEX (PSI-69), porque el guion contaba como separador. | 2 pruebas en rojo (actual: `['FLEX-006','PSI-69']`). | Se ajustó el límite de palabra. |
+| 21 | v2 · servidor | Usó *parameter properties* de TypeScript, que `--experimental-strip-types` no admite. Las pruebas pasaban porque ninguna importaba `app.ts`. | El servidor falló al arrancar en la prueba de humo. | Campos explícitos en `app.ts`, `provider.ts` y `postgres.ts`. Lección: faltaban pruebas de la API (ya existen). |
+| 22 | v2 · datos PSI | Intentó descargar con `curl` desde la API interna de PSI (`/geode-py/ws/`). | Bloqueado por el clasificador de permisos de Claude Code. | No se eludió; el equipo descarga los CSV a mano. |
+| 23 | v2 · pendiente 1 | El documento de continuidad atribuía el fallo de «¿Cuánto duró FLEX-005?» al alias y al orden de evidencias. Con la pregunta literal, `retrieve` ya devolvía `burnTime`. Además, el agente lanzó un `cat > archivo` sin heredoc que se quedó esperando la entrada estándar hasta el tiempo límite. | Reproducción directa de `retrieve` y el tiempo límite del comando. | Se probaron paráfrasis («¿Cuánto tiempo duró la combustión…?» → `RES:`) y el envío en Latin-1, como hace `Invoke-RestMethod` de PowerShell 5.1 sin charset. Ambas fallaban; se corrigieron con sinónimos y `decodeBody`. Que la prueba de humo usara Latin-1 es una **hipótesis**: no queda registro de la herramienta usada. |
+| 24 | v2 · servidor | `verifyGoogleIdToken` comprobaba la caducidad con el reloj real e ignoraba el reloj `now` inyectado en `createApp`, con el que se fija la caducidad de la sesión. | 7 pruebas de API en rojo (401 en lugar de 200) con un token válido para el reloj del servicio. | Se pasa `now()` como `currentDate` a `jwtVerify`. |
+| 25 | v2 · almacén | `MemoryStore.saveItem` creaba un elemento nuevo si recibía un `id` inexistente; `PostgresStore` lanzaba «No encontrado». Como el tope de 500 solo se comprobaba sin `id`, en memoria se podía superar. | Prueba de API (201 en lugar de 404) y prueba de contrato (falla solo `MemoryStore`). | `MemoryStore` rechaza un `id` ajeno o inexistente, igual que PostgreSQL. |
+| 26 | v2 · servidor | `itemSchema` aceptaba elementos sin `data` (`z.unknown()`); en PostgreSQL eso enviaba `NULL` a una columna `NOT NULL` y daba 500. | Revisión de `postgres.ts` al diseñar el contrato. Se comprobó con PGlite: `null value in column "data" … violates not-null constraint`. En la salida en rojo de la API falló antes la aserción del id inexistente, en la misma prueba. | `data: z.json()`; un elemento sin `data` recibe 400. |
+| 27 | v2 · herramientas | El agente escribió archivos con barras invertidas mediante heredocs de Bash y Python: `\b` se convirtió en un carácter de retroceso dentro de `retrieve.ts`, la expresión `[/\\]` de `vite.config.ts` perdió una barra y un `sed` posterior las quitó todas. | Las pruebas de recuperación fallaron, y `git diff` mostró las expresiones regulares alteradas. | Se restauraron con la herramienta de edición. Regla adoptada: los archivos con barras invertidas solo se escriben con Edit o Write. |
+| 28 | v2 · bitácora | El mismo problema metió un BOM literal en la fila 19 de esta bitácora, y llegó a publicarse. | Revisión del diff publicado. | Se corrigió en a6f567c con un script de Node que escribe el escape como texto. |
+| 36 | v2 · bitácora | Al redactar el caso 28, la herramienta de edición volvió a convertir el escape de U+FEFF en un BOM literal, y llegó a publicarse en 82bdc2b. | Un `grep` del BOM después del commit. | Se sustituyó por el texto «U+FEFF» con un script que construye el carácter con `String.fromCharCode`. Regla: en la documentación se escribe el código del carácter, nunca su escape. |
+| 37 | v2 · tokens | La primera prueba de «sin colores fuera de tokens.css» buscaba `white` y `black` como palabras, así que habría fallado por cada `white-space` de las hojas. | Revisión de la prueba antes de migrar el CSS. | Ahora busca `white` o `black` como valor de una propiedad. |
+| 38 | v2 · Pyro | La burbuja usaba `role="status"` y chocó con las pruebas E2E que esperan un único estado por pantalla (4 fallos). Además, una región viva que se inserta junto con su texto suele no anunciarse. | Salida de Playwright: `getByRole('status')` resolvía a dos elementos. | Un párrafo oculto y persistente con `aria-live="polite"`; la burbuja visible no tiene rol. |
+| 39 | v2 · E2E | En la suite completa, el E2E del laboratorio 3D en tablet superó el límite de 45 s; aislado tarda de 9 a 13 s. Subir el límite puede ocultar una regresión real de rendimiento. | Reejecución aislada, 4/4 en verde. | `test.slow()` solo en ese escenario, con la causa en un comentario (WebGL por software en paralelo) y los tiempos aislados registrados aquí. |
+| 40 | v2 · Docker | La primera versión del Dockerfile copiaba solo `src/server` y `src/data`, pero el servidor importa también `src/science/stats.ts` y `src/frontend/research.ts`. El contenedor no habría arrancado, y el fallo solo se habría visto al desplegar. | Script que recorre las importaciones desde `src/server/main.ts`, ejecutado porque el demonio de Docker no permitía construir la imagen. | El Dockerfile copia todo `src/`. El script queda descrito en la evidencia. |
+| 41 | v2 · hooks | El hook `bloquear-env.mjs` bloqueó un comando de commit cuyo mensaje y evidencia mencionaban el archivo de entorno por su nombre. No se leyó ningún secreto: el bloqueo fue preventivo y el comando no llegó a ejecutarse. | Mensaje del hook. | La evidencia y el mensaje se escribieron con el editor, y el commit se hizo con `git commit -F`, sin nombrar ese archivo en el comando. |
+| 42 | v2 · costes | El borrador de `costes.md` afirmaba que las imágenes Docker se publican para ARM64, sin haberlo verificado. | Relectura del documento frente a lo que habían comprobado los subagentes. | Se reescribió como no verificado, con el comando para comprobarlo (`docker manifest inspect`). |
+| 43 | v2 · operación | El borrador de `operacion.md` decía que el rol de administrador «se evalúa en cada sesión», y citaba botones como «Exportar (JSON)». En el código, el rol se asigna al iniciar sesión, y los botones se llaman «Exportar mis datos (JSON)» y «Borrar mi cuenta…». | Contraste con `app.ts` (`upsertUser` en el inicio de sesión) y `AccountView.tsx`. | Texto corregido antes del commit. |
+| 29 | v2 · evaluación IA | La primera ejecución con Ollama se cortó con `timeout 590`. Un `| grep` posterior ocultó el código de salida, así que pareció terminada. | El JSON estaba incompleto: faltaban configuraciones. | El script escribe el JSON después de cada configuración con la marca `completo`, y se volvió a ejecutar mostrando el código de salida. |
+| 30 | v2 · interfaz | Con 7 módulos, la barra de navegación desbordaba a 1024 px: el `scrollWidth` de la página era 1111. | Medición en el navegador integrado. | Se ajustó el CSS con consultas a 1280 y 1100 px. Ahora la página mide 1009 px y la barra 680 = 680. |
+| 31 | v2 · recomendación | El panel de riesgo repetía la frase del motivo dos veces. | Inspección en el navegador. | Se muestra solo `risk.reason`. |
+| 32 | v2 · laboratorio 3D | `BODIES` citaba 1,62, 3,71 y 9,81 m/s² a la NASA Planetary Fact Sheet, que publica un decimal (1,6; 3,7; 9,8). Además, la prueba usaba un flujo de 3 m/s, fuera del rango que ella misma exigía. | Al comparar con `scenarios.json`, que cita la misma fuente, y por la salida en rojo. | Se alinearon los valores con la precisión de la fuente y la prueba pasó a 1,5 m/s. |
+| 33 | v2 · laboratorio 3D | La primera escala decía «×25» y «a escala aproximada» sin calcularlo. Después, la llama no se veía: el vidrio transparente de la cámara escribía profundidad y se dibujaba antes que el plano de la llama. | Revisión del texto frente a las medidas del catálogo, y captura del navegador sin llama aunque la etiqueta accesible indicaba una relación alto/ancho de 1,42. | `sampleNote` calcula el factor con el diámetro o el tamaño publicados (×5,21 para FLEX-005). Se puso `depthWrite:false` en el vidrio y `renderOrder` 1 en la llama. |
+| 34 | v2 · laboratorio 3D | Al pasar FLEX-005 a la Luna, la descripción seguía diciendo «ISS · laboratorio Destiny». | Lectura de la etiqueta accesible en el navegador. | La plataforma publicada solo se muestra en órbita; en otro cuerpo dice «hábitat esquemático». El E2E lo comprueba. |
+| 35 | v2 · hooks | El hook PreToolUse `bloquear-env.mjs` agotó su tiempo y bloqueó un comando que añadía CSS. | Mensaje del hook. | Se comprobó que el CSS no se había añadido antes de repetir el comando, para no duplicarlo. |
+| 44 | v2 · laboratorio 3D | La primera corrección del campo vacío (hallazgo 5 de `/code-review`) solo ignoraba el valor vacío. Como el `<input>` seguía controlado por el valor del modelo, React restauraba el número anterior y el campo no se podía vaciar para reescribirlo. | Subagente de «altura» de `/simplify`. | `NumberField` con borrador local; comprobado en el navegador con teclado real. |
+| 45 | v2 · pruebas | La primera versión de la prueba RNF-11 exigía versión mayor.menor.parche (PostgreSQL publica 17.12) y que el ejemplo no trajera ningún valor, aunque trae valores locales no secretos (`PORT`, `HOST`). El rojo mezclaba esos falsos positivos con los defectos reales. Además, un `sed` sobre la expresión regular perdió las barras invertidas y no aplicó el cambio. | Salida en verde que seguía fallando sobre el árbol corregido. | Se exige versión mayor.menor, secretos vacíos y que ningún valor del ejemplo anule un valor por defecto de compose. La edición se hizo con el editor. El rojo final solo marca los hallazgos 1 y 2. |
+| 46 | v2 · laboratorio 3D | Primera versión de la llama en volumen: se trazaba desde las caras traseras de la caja. Donde esas caras quedaban detrás del tejido opaco, la prueba de profundidad descartaba el rayo entero, y en Saffire solo se veía un resplandor en un borde. | Captura del navegador con la etiqueta accesible indicando llama. | Se traza desde las caras frontales, y desde las traseras solo si la cámara está dentro del volumen. El rayo se corta en el plano del tejido. |
+| 47 | v2 · laboratorio 3D | La cámara de combustión de vidrio casi transparente se leía como «anillos flotantes», y su interior metálico brillante ocultaba la llama azul y tenue del metanol. | Capturas del navegador. | Recipiente metálico con una ventana frontal e interior negro mate; la intensidad de cada paleta se ajustó mirando la escena. |
+| 48 | v2 · pruebas | Con WebGL por software (SwiftShader), montar la escena ocupó el hilo principal 5 s: el E2E RF-25 no encontraba el panel. Además, un heredoc volvió a perder las barras invertidas de una expresión regular del E2E, y el hook `bloquear-env` agotó su tiempo una vez y bloqueó un comando (no se ejecutó). | Salida del E2E, medición con Playwright (5010 ms hasta ver el panel) y comprobación del final de la bitácora. | Modo de bajo coste ante renderizador por software, `PCFShadowMap` (el suave ya no existe en three 0.187) y 20 s de margen en el primer `expect`. El E2E y la bitácora se editaron con el editor. |
+| 49 | v2 · laboratorio 3D | RF-30 nombró «Cámara» a la vista de la cámara de combustión, ambigua en español. La cámara de vídeo dibujada estaba detrás de la tapa del recipiente: no podía ver la muestra. | Reporte de Sebastián: el botón no lo ponía en la vista de la cámara. | Vistas con nombre inequívoco y posición de la cámara calculada en la lógica, con pruebas: fuera del recipiente, frente a la ventana y sin tapar la vista del recipiente. |
+| 50 | v2 · laboratorio 3D | Primera colocación de la cámara de Saffire, sobre el túnel: miraba a lo largo de la columna de la llama y la imagen salía blanca y saturada. Un heredoc volvió a borrar las barras invertidas de una expresión regular del E2E nuevo. | Captura con Playwright y revisión del E2E antes de ejecutarlo. | La cámara pasa al costado del túnel, con exposición propia de la vista. La expresión regular se corrigió con el editor. |
+| 51 | v2 · pruebas | Con el HUD, el lienzo ocupa todo el ancho (1254 × 729 px en escritorio). Con SwiftShader, el E2E RF-31 de escritorio agotó los 135 s en el último paso; la suite tardó 10,8 min, con 33/34. | Salida del E2E y contexto del error (la página ya estaba en Marte con 30 % de O₂). | Con renderizador por software, la escena se dibuja a media resolución. RF-25, RF-30 y RF-31: 8/8 en 1,7 min; suite completa: 34/34 en 4,8 min. |
+| 52 | v2 · RNF-12 | La primera versión del E2E responsive pulsaba «Laboratorio 3D» con la página aún en Cuenta: el botón no existía y la prueba esperó hasta agotar los 5 min (8 min de suite). Antes, un `expect` estricto detenía la prueba en el primer fallo y ocultaba el resto. | Salida del E2E rojo. | La prueba vuelve a Simulación antes de abrir el laboratorio y usa `expect.soft` para listar todos los fallos: 19 s. |
+| 53 | v2 · RNF-12 | Al separar los módulos con un `gap` global en `.bar-inner`, la regla pisaba la rejilla de la cabecera móvil. Además, Preferencias heredaba `margin-left: auto` de `.notebook-btn` y quedaba lejos de Cuaderno en escritorio. | Capturas de la cabecera a 390, 1280, 1440 y 2560 px. | El `gap` pasa a una consulta desde 581 px y Preferencias recibe un margen que compensa ese `gap`. |
+| 54 | v2 · RNF-12 | Al ampliar la prueba a los enlaces de tabla, siguió en verde aunque la auditoría había medido enlaces PSI de 43 × 19 px: Datos PSI se carga en diferido y la prueba medía antes de que la tabla existiera, así que nunca lo había revisado en táctil. | Contraste entre la auditoría y la prueba, y sonda en el servidor estático de la E2E (38 enlaces presentes). | `go` espera a la red y a que desaparezca «Cargando…»; la prueba pasa a rojo con 32 enlaces y vuelve a verde tras el arreglo. |

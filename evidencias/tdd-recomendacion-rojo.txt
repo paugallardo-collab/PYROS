@@ -1,0 +1,1 @@
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\USER\Desktop\PYROS-v2\src\server\ai\recommend.ts' imported from C:\Users\USER\Desktop\PYROS-v2\test\backend\recomendacion-informe.test.ts

@@ -1,0 +1,15 @@
+✔ RF-28 · los tokens viven en un solo archivo y el tema oscuro conserva la identidad grafito de v1 (15.6911ms)
+✔ RF-28 · ninguna hoja de estilos de la app declara colores fuera de tokens.css (23.4973ms)
+✔ RF-28 · contraste AA en ambos temas y en las pantallas de instrumento (6.8582ms)
+✔ RF-28 · preferencia de tema: sistema por defecto, datos corruptos se ignoran y el selector recorre los tres estados (1.0476ms)
+✔ RF-29 · Pyro ofrece una burbuja por contexto y no la repite una vez vista (1.9668ms)
+✔ RF-29 · preferencias de Pyro: voz apagada por defecto y lectura validada del navegador (3.4941ms)
+✔ RF-29 · la voz usa la síntesis del navegador solo si el usuario la activa (1.4119ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 772.346

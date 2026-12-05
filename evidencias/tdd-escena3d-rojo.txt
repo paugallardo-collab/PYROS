@@ -1,0 +1,91 @@
+# Rojo · lógica del laboratorio 3D (RF-25): el módulo aún no existe (rojo por ausencia)
+# Comando: node --experimental-strip-types --test test/sim-engine/escena3d.test.ts
+# Fecha: 2026-12-03T22:20:19Z · Node v26.13.1
+
+node:internal/modules/esm/resolve:241
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\USER\Desktop\PYROS-v2\src\sim-engine\scene3d.logic.ts' imported from C:\Users\USER\Desktop\PYROS-v2\test\sim-engine\escena3d.test.ts
+    at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+    at moduleResolve (node:internal/modules/esm/resolve:846:10)
+    at defaultResolve (node:internal/modules/esm/resolve:973:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:708:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:728:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:766:56)
+    at #resolve (node:internal/modules/esm/loader:690:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:610:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:277:33)
+    at ModuleJob.link (node:internal/modules/esm/module_job:389:17) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///C:/Users/USER/Desktop/PYROS-v2/src/sim-engine/scene3d.logic.ts'
+}
+
+Node.js v26.13.1
+✖ test\sim-engine\escena3d.test.ts (898.4937ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 932.8874
+
+✖ failing tests:
+
+test at test\sim-engine\escena3d.test.ts:1:1
+✖ test\sim-engine\escena3d.test.ts (898.4937ms)
+  'test failed'
+# Rojo 2 · con scene3d.logic.ts escrito fallan 2 pruebas: la plantilla LUNA-AIRE usa 1,6 m/s² (la fuente publica un decimal) y BODIES citaba 1,62 de la misma fuente; el flujo de prueba 3 m/s estaba fuera del rango de edición.
+
+✔ RF-25 · los tres modos se nombran tal como exige la especificación (2.8606ms)
+✔ RF-25 · una corrida publicada se ve en modo datos, en órbita, con valores normalizados y su fuente (0.6139ms)
+✖ RF-25 · las plantillas de escenario son exploratorias y la gravedad del cuerpo sale de la plantilla con su fuente (1.9193ms)
+✔ RF-25 · editar un parámetro de una corrida la convierte en escenario exploratorio y valida rangos (1.1604ms)
+✔ RF-25 · los vectores de gravedad y flujo llevan magnitud con unidades y crecen de forma monótona (86.5112ms)
+✔ RF-25 · los sensores se ubican como esquema rotulado SUPUESTO porque las fuentes no reportan su posición (0.4299ms)
+✖ RF-25 · las condiciones para el motor educativo se recortan a su contrato y sin flujo se usa 0 declarado (0.327ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 579.2496
+
+✖ failing tests:
+
+test at test\sim-engine\escena3d.test.ts:34:1
+✖ RF-25 · las plantillas de escenario son exploratorias y la gravedad del cuerpo sale de la plantilla con su fuente (1.9193ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1.6 !== 1.62
+  
+      at TestContext.<anonymous> (file:///C:/Users/USER/Desktop/PYROS-v2/test/sim-engine/escena3d.test.ts:38:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1.6,
+    expected: 1.62,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\sim-engine\escena3d.test.ts:77:1
+✖ RF-25 · las condiciones para el motor educativo se recortan a su contrato y sin flujo se usa 0 declarado (0.327ms)
+  RangeError [Error]: El valor de flujo debe estar entre 0–2 m/s.
+      at editScene (file:///C:/Users/USER/Desktop/PYROS-v2/src/sim-engine/scene3d.logic.ts:73:85)
+      at TestContext.<anonymous> (file:///C:/Users/USER/Desktop/PYROS-v2/test/sim-engine/escena3d.test.ts:80:35)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

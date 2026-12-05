@@ -1,0 +1,14 @@
+# RF-30 (2026-12-03): laboratorio 3D completo con llama en volumen
+## npm run test:coverage
+# tests 167
+# pass 167
+# fail 0
+#   lab3d.logic.ts       | 100.00 |    88.37 |  100.00 | 
+#   scene3d.logic.ts     | 100.00 |    88.52 |  100.00 | 
+# all files              |  98.93 |    90.61 |   94.68 | 
+## npx playwright test (suite completa, escritorio y tablet)
+  32 passed (4.5m)
+exit=0
+## npm run build
+index 438,99 kB (135,43 gzip) · Scene3D diferido 624,84 kB (160,67 gzip)
+## Capturas (navegador del agente, con GPU): laboratorio3d-completo-flex.png, laboratorio3d-llama-gota.png, laboratorio3d-llama-saffire.png

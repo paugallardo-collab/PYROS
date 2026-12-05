@@ -1,0 +1,30 @@
+# Playwright · escritorio y tablet · build de producción servido sin API (scripts/servir.mjs) · 2026-12-03T22:20:37Z
+# Comando: npx playwright test (tras npm run build)
+
+Running 22 tests using 1 worker
+
+  ok  1 [escritorio] › test\e2e\laboratorio.spec.ts:5:1 › guarda dos pares distintos, recarga y recupera el anterior desde IndexedDB (5.6s)
+  ok  2 [escritorio] › test\e2e\laboratorio.spec.ts:26:1 › el jurado predice, revela cámaras sincronizadas, pausa y reinicia sin WebGL (8.9s)
+  ok  3 [escritorio] › test\e2e\laboratorio.spec.ts:49:1 › sin oxígeno ambas cámaras muestran «Sin llama» y al restaurarlo vuelve la medida (4.2s)
+  ok  4 [escritorio] › test\e2e\laboratorio.spec.ts:59:1 › accesibilidad del laboratorio: unidades leídas, atajos visibles y movimiento reducido (5.6s)
+  ok  5 [escritorio] › test\e2e\laboratorio.spec.ts:75:1 › el jurado ve las predicciones agrupadas (4.0s)
+  ok  6 [escritorio] › test\e2e\laboratorio.spec.ts:79:1 › consulta evidencia local y explica una medición ausente (4.3s)
+  ok  7 [escritorio] › test\e2e\laboratorio.spec.ts:89:1 › RF-10/RF-12 · el ranking explica cada variable, excluye faltantes y no extrapola a la Luna (4.5s)
+  ok  8 [escritorio] › test\e2e\laboratorio.spec.ts:108:1 › RF-11 · cada módulo muestra su etiqueta de origen (2.3s)
+  ok  9 [escritorio] › test\e2e\laboratorio.spec.ts:114:1 › RF-09/RF-13 · filtra, compara tres corridas, guarda la sesión con cita, recarga, recupera y exporta (8.3s)
+  ok 10 [escritorio] › test\e2e\laboratorio.spec.ts:141:1 › RF-13 · un escenario editado se guarda en el cuaderno y aparece en el explorador (2.5s)
+  ok 11 [escritorio] › test\e2e\laboratorio.spec.ts:149:1 › v2 · sin servidor: AI Scientist usa la recuperación local, Datos PSI muestra la cobertura y Cuenta avisa sin fallar (4.0s)
+  ok 12 [tablet] › test\e2e\laboratorio.spec.ts:5:1 › guarda dos pares distintos, recarga y recupera el anterior desde IndexedDB (6.3s)
+  ok 13 [tablet] › test\e2e\laboratorio.spec.ts:26:1 › el jurado predice, revela cámaras sincronizadas, pausa y reinicia sin WebGL (5.3s)
+  ok 14 [tablet] › test\e2e\laboratorio.spec.ts:49:1 › sin oxígeno ambas cámaras muestran «Sin llama» y al restaurarlo vuelve la medida (2.9s)
+  ok 15 [tablet] › test\e2e\laboratorio.spec.ts:59:1 › accesibilidad del laboratorio: unidades leídas, atajos visibles y movimiento reducido (2.7s)
+  ok 16 [tablet] › test\e2e\laboratorio.spec.ts:75:1 › el jurado ve las predicciones agrupadas (1.1s)
+  ok 17 [tablet] › test\e2e\laboratorio.spec.ts:79:1 › consulta evidencia local y explica una medición ausente (1.9s)
+  ok 18 [tablet] › test\e2e\laboratorio.spec.ts:89:1 › RF-10/RF-12 · el ranking explica cada variable, excluye faltantes y no extrapola a la Luna (2.5s)
+  ok 19 [tablet] › test\e2e\laboratorio.spec.ts:108:1 › RF-11 · cada módulo muestra su etiqueta de origen (1.7s)
+  ok 20 [tablet] › test\e2e\laboratorio.spec.ts:114:1 › RF-09/RF-13 · filtra, compara tres corridas, guarda la sesión con cita, recarga, recupera y exporta (5.6s)
+  ok 21 [tablet] › test\e2e\laboratorio.spec.ts:141:1 › RF-13 · un escenario editado se guarda en el cuaderno y aparece en el explorador (1.7s)
+  ok 22 [tablet] › test\e2e\laboratorio.spec.ts:149:1 › v2 · sin servidor: AI Scientist usa la recuperación local, Datos PSI muestra la cobertura y Cuenta avisa sin fallar (2.8s)
+
+  22 passed (1.7m)
+

@@ -1,0 +1,16 @@
+# Comprobación en navegador tras /code-review y /simplify (2026-12-03)
+Entorno: panel de navegador de Claude (Chromium), servicio `node --experimental-strip-types src/server/main.ts` con STATIC_DIR=dist
+en http://127.0.0.1:8787, build recién generado. Inspección del agente; no es una prueba en dispositivo físico.
+
+1. Simulación → Laboratorio 3D → «Partir de» SAFFIRE-V-2.
+   - Hay canvas WebGL. Etiqueta accesible: «… cámara experimental con muestra reducida ×0,2 (publicada 41 × 50 cm).
+     Llama del motor educativo, relación alto/ancho 0.95.»
+   - Captura: el tejido se dibuja con proporción 0,82 : 1 (41 × 50 cm), ya no 4 × 10 cm.
+2. Campo «Oxígeno (%)»: Ctrl+A y Retroceso deja el campo vacío ("") y la tabla sigue en «26,2 %» (no salta a 0 ni
+   recupera el valor anterior). Al escribir «30»: campo "30", tabla «30 %», modo «Escenario exploratorio».
+3. «Restaurar SAFFIRE-V-2»: campo "26.2", modo «Visualización de datos experimentales».
+4. Consola de esta carga: sin errores. Los dos errores listados (404 y «Failed to fetch dynamically imported module
+   Scene3D-CgJx5VI9.js») son de una carga anterior al rebuild, con el nombre de fragmento antiguo.
+
+No verificado aquí: la voz real de Pyro (E2E la cubre con speechSynthesis simulado) ni el destello de tema al cargar
+(hallazgo omitido: la CSP prohíbe el script en línea que lo evitaría).

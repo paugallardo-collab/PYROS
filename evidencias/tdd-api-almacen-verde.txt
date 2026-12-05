@@ -1,0 +1,38 @@
+# Verde · API HTTP y contrato de Store tras las correcciones
+# Correcciones: reloj del servicio en verifyGoogleIdToken (auth.ts/app.ts); MemoryStore.saveItem rechaza id inexistente; itemSchema exige data JSON (z.json())
+# Comando: node --experimental-strip-types --test test/backend/servidor-api.test.ts test/backend/almacen-contrato.test.ts
+# Fecha: 2026-12-03T02:24:39Z · Node v26.13.1
+
+✔ Contrato Store · MemoryStore · salud, usuarios y upsert por google_sub (9.5856ms)
+✔ Contrato Store · MemoryStore · sesiones con caducidad y borrado (0.5816ms)
+✔ Contrato Store · MemoryStore · elementos: crear, actualizar, filtrar, aislar y borrar (15.8271ms)
+✔ Contrato Store · MemoryStore · borrar la cuenta elimina sesiones y elementos en cascada (1.0212ms)
+✔ Contrato Store · MemoryStore · cuota, ajustes y uso diario (1.3356ms)
+✔ Contrato Store · PostgresStore (PGlite) · salud, usuarios y upsert por google_sub (2826.3675ms)
+✔ Contrato Store · PostgresStore (PGlite) · sesiones con caducidad y borrado (2849.162ms)
+✔ Contrato Store · PostgresStore (PGlite) · elementos: crear, actualizar, filtrar, aislar y borrar (1995.7579ms)
+✔ Contrato Store · PostgresStore (PGlite) · borrar la cuenta elimina sesiones y elementos en cascada (2490.7081ms)
+✔ Contrato Store · PostgresStore (PGlite) · cuota, ajustes y uso diario (2629.1345ms)
+✔ RNF-09 · /api/health informa almacén, IA en modo evidencia y versión, con encabezados de seguridad (100.1872ms)
+✔ RF-26 · /api/config expone el cliente de Google y la cuota anónima sin el sujeto con hash de IP (30.1654ms)
+✔ RNF-08 · CSRF: un POST sin x-pyros-csrf o con Origin ajeno o ausente devuelve 403 (210.8421ms)
+✔ RNF-08 · cuerpo: 415 si no es JSON, 400 si el JSON es inválido o no cumple el esquema, 413 si supera el límite (33.2261ms)
+✔ RNF-08 · límite de tasa: la solicitud 121 en el mismo minuto recibe 429 (281.3354ms)
+✔ RF-26 · inicio de sesión con Google: cookie HttpOnly SameSite=Strict, /api/yo y cierre de sesión (30.6217ms)
+✔ RF-26 · se rechazan tokens con otra audiencia, otro emisor, caducados o con correo sin verificar (22.6973ms)
+✔ RF-26 · sin GOOGLE_CLIENT_ID el inicio de sesión responde 503 (12.5347ms)
+✔ RF-27 · guardar elementos exige sesión y consentimiento; CRUD por usuario (52.6659ms)
+✔ RF-27 · un id inexistente no crea un elemento nuevo y un elemento sin data se rechaza (15.5492ms)
+✔ RF-27 · máximo 500 elementos por usuario: el 501 devuelve 409, pero se puede actualizar uno existente (33.9962ms)
+✔ RF-27 · exportar devuelve un adjunto con los datos y borrar la cuenta elimina usuario, sesión y elementos (15.6587ms)
+✔ RF-27 · /api/admin/* responde 401 sin sesión, 403 a un usuario y 200 a un correo de ADMIN_EMAILS (29.549ms)
+✔ RF-27 · cuota diaria de IA: al agotarse devuelve 429 con resetAt y la cuota de usuario es aparte (22.981ms)
+✔ RF-23 · /api/escenarios/recomendacion devuelve ranking, recomendación y riesgo «no disponible» (20.2808ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13457.8701

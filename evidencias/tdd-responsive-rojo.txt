@@ -1,0 +1,477 @@
+
+Running 1 test using 1 worker
+
+  x  1 [escritorio] › test\e2e\responsive.spec.ts:50:1 › RNF-12 · sin desplazamiento horizontal, cabecera sin solapes y controles táctiles de 44 px de 320 a 2560 px (4.0m)
+
+
+  1) [escritorio] › test\e2e\responsive.spec.ts:50:1 › RNF-12 · sin desplazamiento horizontal, cabecera sin solapes y controles táctiles de 44 px de 320 a 2560 px 
+
+    Error: 320 px · Comparador: cabecera
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "notebook-btn × notebook-btn prefs-btn",
+    + ]
+
+      57 |       const l = await layout(page);
+      58 |       expect.soft(l.overflow, `${width} px · ${m}: desplazamiento horizontal`).toBeLessThanOrEqual(0);
+    > 59 |       expect.soft(l.overlaps, `${width} px · ${m}: cabecera`).toEqual([]);
+         |                                                               ^
+      60 |       if (width >= 1280) expect.soft(l.hidden, `${width} px: módulos fuera de la navegación`).toEqual([]);
+      61 |     }
+      62 |     // En pantallas menores la navegación se desplaza y deja a la vista el módulo activo.
+        at C:\Users\USER\Desktop\PYROS-v2\test\e2e\responsive.spec.ts:59:63
+
+    Error: 320 px · Explorador: cabecera
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "notebook-btn × notebook-btn prefs-btn",
+    + ]
+
+      57 |       const l = await layout(page);
+      58 |       expect.soft(l.overflow, `${width} px · ${m}: desplazamiento horizontal`).toBeLessThanOrEqual(0);
+    > 59 |       expect.soft(l.overlaps, `${width} px · ${m}: cabecera`).toEqual([]);
+         |                                                               ^
+      60 |       if (width >= 1280) expect.soft(l.hidden, `${width} px: módulos fuera de la navegación`).toEqual([]);
+      61 |     }
+      62 |     // En pantallas menores la navegación se desplaza y deja a la vista el módulo activo.
+        at C:\Users\USER\Desktop\PYROS-v2\test\e2e\responsive.spec.ts:59:63
+
+    Error: 320 px · Escenarios: cabecera
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "notebook-btn × notebook-btn prefs-btn",
+    + ]
+
+      57 |       const l = await layout(page);
+      58 |       expect.soft(l.overflow, `${width} px · ${m}: desplazamiento horizontal`).toBeLessThanOrEqual(0);
+    > 59 |       expect.soft(l.overlaps, `${width} px · ${m}: cabecera`).toEqual([]);
+         |                                                               ^
+      60 |       if (width >= 1280) expect.soft(l.hidden, `${width} px: módulos fuera de la navegación`).toEqual([]);
+      61 |     }
+      62 |     // En pantallas menores la navegación se desplaza y deja a la vista el módulo activo.
+        at C:\Users\USER\Desktop\PYROS-v2\test\e2e\responsive.spec.ts:59:63
+
+    Error: 320 px · Simulación: cabecera
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "notebook-btn × notebook-btn prefs-btn",
+    + ]
+
+      57 |       const l = await layout(page);
+      58 |       expect.soft(l.overflow, `${width} px · ${m}: desplazamiento horizontal`).toBeLessThanOrEqual(0);
+    > 59 |       expect.soft(l.overlaps, `${width} px · ${m}: cabecera`).toEqual([]);
+         |                                                               ^
+      60 |       if (width >= 1280) expect.soft(l.hidden, `${width} px: módulos fuera de la navegación`).toEqual([]);
+      61 |     }
+      62 |     // En pantallas menores la navegación se desplaza y deja a la vista el módulo activo.
+        at C:\Users\USER\Desktop\PYROS-v2\test\e2e\responsive.spec.ts:59:63
+
+    Error: 320 px · AI Scientist: cabecera
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "notebook-btn × notebook-btn prefs-btn",
+    + ]
+
+      57 |       const l = await layout(page);
+      58 |       expect.soft(l.overflow, `${width} px · ${m}: desplazamiento horizontal`).toBeLessThanOrEqual(0);
+    > 59 |       expect.soft(l.overlaps, `${width} px · ${m}: cabecera`).toEqual([]);
+         |                                                               ^
+      60 |       if (width >= 1280) expect.soft(l.hidden, `${width} px: módulos fuera de la navegación`).toEqual([]);
+      61 |     }
+      62 |     // En pantallas menores la navegación se desplaza y deja a la vista el módulo activo.
+        at C:\Users\USER\Desktop\PYROS-v2\test\e2e\responsive.spec.ts:59:63
+
+    Error: 320 px · Datos PSI: cabecera
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "notebook-btn × notebook-btn prefs-btn",
+    + ]
+
+      57 |       const l = await layout(page);
+      58 |       expect.soft(l.overflow, `${width} px · ${m}: desplazamiento horizontal`).toBeLessThanOrEqual(0);
+    > 59 |       expect.soft(l.overlaps, `${width} px · ${m}: cabecera`).toEqual([]);
+         |                                                               ^
+      60 |       if (width >= 1280) expect.soft(l.hidden, `${width} px: módulos fuera de la navegación`).toEqual([]);
+      61 |     }
+      62 |     // En pantallas menores la navegación se desplaza y deja a la vista el módulo activo.
+        at C:\Users\USER\Desktop\PYROS-v2\test\e2e\responsive.spec.ts:59:63
+
+    Error: 320 px · Cuenta: cabecera
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "notebook-btn × notebook-btn prefs-btn",
+    + ]
+
+      57 |       const l = await layout(page);
+      58 |       expect.soft(l.overflow, `${width} px · ${m}: desplazamiento horizontal`).toBeLessThanOrEqual(0);
+    > 59 |       expect.soft(l.overlaps, `${width} px · ${m}: cabecera`).toEqual([]);
+         |                                                               ^
+      60 |       if (width >= 1280) expect.soft(l.hidden, `${width} px: módulos fuera de la navegación`).toEqual([]);
+      61 |     }
+      62 |     // En pantallas menores la navegación se desplaza y deja a la vista el módulo activo.
+        at C:\Users\USER\Desktop\PYROS-v2\test\e2e\responsive.spec.ts:59:63
+
+    Error: 390 px · Comparador: cabecera
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "notebook-btn × notebook-btn prefs-btn",
+    + ]
+
+      57 |       const l = await layout(page);
+      58 |       expect.soft(l.overflow, `${width} px · ${m}: desplazamiento horizontal`).toBeLessThanOrEqual(0);
+    > 59 |       expect.soft(l.overlaps, `${width} px · ${m}: cabecera`).toEqual([]);
+         |                                                               ^
+      60 |       if (width >= 1280) expect.soft(l.hidden, `${width} px: módulos fuera de la navegación`).toEqual([]);
+      61 |     }
+      62 |     // En pantallas menores la navegación se desplaza y deja a la vista el módulo activo.
+        at C:\Users\USER\Desktop\PYROS-v2\test\e2e\responsive.spec.ts:59:63
+
+    Error: 390 px · Explorador: cabecera
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "notebook-btn × notebook-btn prefs-btn",
+    + ]
+
+      57 |       const l = await layout(page);
+      58 |       expect.soft(l.overflow, `${width} px · ${m}: desplazamiento horizontal`).toBeLessThanOrEqual(0);
+    > 59 |       expect.soft(l.overlaps, `${width} px · ${m}: cabecera`).toEqual([]);
+         |                                                               ^
+      60 |       if (width >= 1280) expect.soft(l.hidden, `${width} px: módulos fuera de la navegación`).toEqual([]);
+      61 |     }
+      62 |     // En pantallas menores la navegación se desplaza y deja a la vista el módulo activo.
+        at C:\Users\USER\Desktop\PYROS-v2\test\e2e\responsive.spec.ts:59:63
+
+    Error: 390 px · Escenarios: cabecera
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "notebook-btn × notebook-btn prefs-btn",
+    + ]
+
+      57 |       const l = await layout(page);
+      58 |       expect.soft(l.overflow, `${width} px · ${m}: desplazamiento horizontal`).toBeLessThanOrEqual(0);
+    > 59 |       expect.soft(l.overlaps, `${width} px · ${m}: cabecera`).toEqual([]);
+         |                                                               ^
+      60 |       if (width >= 1280) expect.soft(l.hidden, `${width} px: módulos fuera de la navegación`).toEqual([]);
+      61 |     }
+      62 |     // En pantallas menores la navegación se desplaza y deja a la vista el módulo activo.
+        at C:\Users\USER\Desktop\PYROS-v2\test\e2e\responsive.spec.ts:59:63
+
+    Error: 390 px · Simulación: cabecera
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "notebook-btn × notebook-btn prefs-btn",
+    + ]
+
+      57 |       const l = await layout(page);
+      58 |       expect.soft(l.overflow, `${width} px · ${m}: desplazamiento horizontal`).toBeLessThanOrEqual(0);
+    > 59 |       expect.soft(l.overlaps, `${width} px · ${m}: cabecera`).toEqual([]);
+         |                                                               ^
+      60 |       if (width >= 1280) expect.soft(l.hidden, `${width} px: módulos fuera de la navegación`).toEqual([]);
+      61 |     }
+      62 |     // En pantallas menores la navegación se desplaza y deja a la vista el módulo activo.
+        at C:\Users\USER\Desktop\PYROS-v2\test\e2e\responsive.spec.ts:59:63
+
+    Error: 390 px · AI Scientist: cabecera
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "notebook-btn × notebook-btn prefs-btn",
+    + ]
+
+      57 |       const l = await layout(page);
+      58 |       expect.soft(l.overflow, `${width} px · ${m}: desplazamiento horizontal`).toBeLessThanOrEqual(0);
+    > 59 |       expect.soft(l.overlaps, `${width} px · ${m}: cabecera`).toEqual([]);
+         |                                                               ^
+      60 |       if (width >= 1280) expect.soft(l.hidden, `${width} px: módulos fuera de la navegación`).toEqual([]);
+      61 |     }
+      62 |     // En pantallas menores la navegación se desplaza y deja a la vista el módulo activo.
+        at C:\Users\USER\Desktop\PYROS-v2\test\e2e\responsive.spec.ts:59:63
+
+    Error: 390 px · Datos PSI: cabecera
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "notebook-btn × notebook-btn prefs-btn",
+    + ]
+
+      57 |       const l = await layout(page);
+      58 |       expect.soft(l.overflow, `${width} px · ${m}: desplazamiento horizontal`).toBeLessThanOrEqual(0);
+    > 59 |       expect.soft(l.overlaps, `${width} px · ${m}: cabecera`).toEqual([]);
+         |                                                               ^
+      60 |       if (width >= 1280) expect.soft(l.hidden, `${width} px: módulos fuera de la navegación`).toEqual([]);
+      61 |     }
+      62 |     // En pantallas menores la navegación se desplaza y deja a la vista el módulo activo.
+        at C:\Users\USER\Desktop\PYROS-v2\test\e2e\responsive.spec.ts:59:63
+
+    Error: 390 px · Cuenta: cabecera
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "notebook-btn × notebook-btn prefs-btn",
+    + ]
+
+      57 |       const l = await layout(page);
+      58 |       expect.soft(l.overflow, `${width} px · ${m}: desplazamiento horizontal`).toBeLessThanOrEqual(0);
+    > 59 |       expect.soft(l.overlaps, `${width} px · ${m}: cabecera`).toEqual([]);
+         |                                                               ^
+      60 |       if (width >= 1280) expect.soft(l.hidden, `${width} px: módulos fuera de la navegación`).toEqual([]);
+      61 |     }
+      62 |     // En pantallas menores la navegación se desplaza y deja a la vista el módulo activo.
+        at C:\Users\USER\Desktop\PYROS-v2\test\e2e\responsive.spec.ts:59:63
+
+    Error: 1440 px: módulos fuera de la navegación
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Cuenta",
+    + ]
+
+      58 |       expect.soft(l.overflow, `${width} px · ${m}: desplazamiento horizontal`).toBeLessThanOrEqual(0);
+      59 |       expect.soft(l.overlaps, `${width} px · ${m}: cabecera`).toEqual([]);
+    > 60 |       if (width >= 1280) expect.soft(l.hidden, `${width} px: módulos fuera de la navegación`).toEqual([]);
+         |                                                                                               ^
+      61 |     }
+      62 |     // En pantallas menores la navegación se desplaza y deja a la vista el módulo activo.
+      63 |     await go(page, 'Cuenta');
+        at C:\Users\USER\Desktop\PYROS-v2\test\e2e\responsive.spec.ts:60:95
+
+    Error: 1440 px: módulos fuera de la navegación
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Cuenta",
+    + ]
+
+      58 |       expect.soft(l.overflow, `${width} px · ${m}: desplazamiento horizontal`).toBeLessThanOrEqual(0);
+      59 |       expect.soft(l.overlaps, `${width} px · ${m}: cabecera`).toEqual([]);
+    > 60 |       if (width >= 1280) expect.soft(l.hidden, `${width} px: módulos fuera de la navegación`).toEqual([]);
+         |                                                                                               ^
+      61 |     }
+      62 |     // En pantallas menores la navegación se desplaza y deja a la vista el módulo activo.
+      63 |     await go(page, 'Cuenta');
+        at C:\Users\USER\Desktop\PYROS-v2\test\e2e\responsive.spec.ts:60:95
+
+    Error: 1440 px: módulos fuera de la navegación
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Cuenta",
+    + ]
+
+      58 |       expect.soft(l.overflow, `${width} px · ${m}: desplazamiento horizontal`).toBeLessThanOrEqual(0);
+      59 |       expect.soft(l.overlaps, `${width} px · ${m}: cabecera`).toEqual([]);
+    > 60 |       if (width >= 1280) expect.soft(l.hidden, `${width} px: módulos fuera de la navegación`).toEqual([]);
+         |                                                                                               ^
+      61 |     }
+      62 |     // En pantallas menores la navegación se desplaza y deja a la vista el módulo activo.
+      63 |     await go(page, 'Cuenta');
+        at C:\Users\USER\Desktop\PYROS-v2\test\e2e\responsive.spec.ts:60:95
+
+    Error: 1440 px: módulos fuera de la navegación
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Cuenta",
+    + ]
+
+      58 |       expect.soft(l.overflow, `${width} px · ${m}: desplazamiento horizontal`).toBeLessThanOrEqual(0);
+      59 |       expect.soft(l.overlaps, `${width} px · ${m}: cabecera`).toEqual([]);
+    > 60 |       if (width >= 1280) expect.soft(l.hidden, `${width} px: módulos fuera de la navegación`).toEqual([]);
+         |                                                                                               ^
+      61 |     }
+      62 |     // En pantallas menores la navegación se desplaza y deja a la vista el módulo activo.
+      63 |     await go(page, 'Cuenta');
+        at C:\Users\USER\Desktop\PYROS-v2\test\e2e\responsive.spec.ts:60:95
+
+    Error: 1440 px: módulos fuera de la navegación
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Cuenta",
+    + ]
+
+      58 |       expect.soft(l.overflow, `${width} px · ${m}: desplazamiento horizontal`).toBeLessThanOrEqual(0);
+      59 |       expect.soft(l.overlaps, `${width} px · ${m}: cabecera`).toEqual([]);
+    > 60 |       if (width >= 1280) expect.soft(l.hidden, `${width} px: módulos fuera de la navegación`).toEqual([]);
+         |                                                                                               ^
+      61 |     }
+      62 |     // En pantallas menores la navegación se desplaza y deja a la vista el módulo activo.
+      63 |     await go(page, 'Cuenta');
+        at C:\Users\USER\Desktop\PYROS-v2\test\e2e\responsive.spec.ts:60:95
+
+    Error: 1440 px: módulos fuera de la navegación
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Cuenta",
+    + ]
+
+      58 |       expect.soft(l.overflow, `${width} px · ${m}: desplazamiento horizontal`).toBeLessThanOrEqual(0);
+      59 |       expect.soft(l.overlaps, `${width} px · ${m}: cabecera`).toEqual([]);
+    > 60 |       if (width >= 1280) expect.soft(l.hidden, `${width} px: módulos fuera de la navegación`).toEqual([]);
+         |                                                                                               ^
+      61 |     }
+      62 |     // En pantallas menores la navegación se desplaza y deja a la vista el módulo activo.
+      63 |     await go(page, 'Cuenta');
+        at C:\Users\USER\Desktop\PYROS-v2\test\e2e\responsive.spec.ts:60:95
+
+    Error: 1440 px: módulos fuera de la navegación
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Comparador",
+    + ]
+
+      58 |       expect.soft(l.overflow, `${width} px · ${m}: desplazamiento horizontal`).toBeLessThanOrEqual(0);
+      59 |       expect.soft(l.overlaps, `${width} px · ${m}: cabecera`).toEqual([]);
+    > 60 |       if (width >= 1280) expect.soft(l.hidden, `${width} px: módulos fuera de la navegación`).toEqual([]);
+         |                                                                                               ^
+      61 |     }
+      62 |     // En pantallas menores la navegación se desplaza y deja a la vista el módulo activo.
+      63 |     await go(page, 'Cuenta');
+        at C:\Users\USER\Desktop\PYROS-v2\test\e2e\responsive.spec.ts:60:95
+
+    Test timeout of 240000ms exceeded.
+
+    Error: locator.click: Test ended.
+    Call log:
+      - waiting for getByRole('button', { name: 'Laboratorio 3D' })
+
+
+      75 |     report.push(...t.small.map(s => `${m}: ${s}`), ...t.zoom.map(z => `${m}: campo de menos de 16 px «${z}»`));
+      76 |   }
+    > 77 |   await phone.getByRole('button', {name: 'Laboratorio 3D'}).click();
+         |                                                             ^
+      78 |   await expect(phone.locator('.lab3d .modes')).toBeVisible({timeout: 20_000});
+      79 |   const t3 = await smallTargets(phone);
+      80 |   report.push(...t3.small.map(s => `Laboratorio 3D: ${s}`), ...t3.zoom.map(z => `Laboratorio 3D: campo de menos de 16 px «${z}»`));
+        at C:\Users\USER\Desktop\PYROS-v2\test\e2e\responsive.spec.ts:77:61
+
+    Error Context: test-results\responsive-RNF-12-·-sin-de-0a32a-s-de-44-px-de-320-a-2560-px-escritorio\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\responsive-RNF-12-·-sin-de-0a32a-s-de-44-px-de-320-a-2560-px-escritorio\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\responsive-RNF-12-·-sin-de-0a32a-s-de-44-px-de-320-a-2560-px-escritorio\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [escritorio] › test\e2e\responsive.spec.ts:50:1 › RNF-12 · sin desplazamiento horizontal, cabecera sin solapes y controles táctiles de 44 px de 320 a 2560 px 

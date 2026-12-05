@@ -1,0 +1,21 @@
+# Nada de secretos ni artefactos locales en el contexto de la imagen.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+node_modules
+dist
+build
+coverage
+playwright-report
+test-results
+blob-report
+.git
+.github
+.githooks
+.claude
+.impeccable
+evidencias
+docs
+test

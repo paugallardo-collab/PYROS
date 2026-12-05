@@ -1,0 +1,2 @@
+    throw new ERR_MODULE_NOT_FOUND(
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\USER\Desktop\PYROS-v2\src\science\stats.ts' imported from C:\Users\USER\Desktop\PYROS-v2\test\backend\ciencia.test.ts

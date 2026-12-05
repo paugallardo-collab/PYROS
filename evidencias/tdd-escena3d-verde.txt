@@ -1,0 +1,19 @@
+# Verde · lógica del laboratorio 3D (RF-25) · BODIES alineado con la fuente citada
+# Comando: node --experimental-strip-types --test test/sim-engine/escena3d.test.ts
+# Fecha: 2026-12-03T22:22:32Z · Node v26.13.1
+
+✔ RF-25 · los tres modos se nombran tal como exige la especificación (2.2165ms)
+✔ RF-25 · una corrida publicada se ve en modo datos, en órbita, con valores normalizados y su fuente (0.66ms)
+✔ RF-25 · las plantillas de escenario son exploratorias y la gravedad del cuerpo sale de la plantilla con su fuente (0.3942ms)
+✔ RF-25 · editar un parámetro de una corrida la convierte en escenario exploratorio y valida rangos (1.0253ms)
+✔ RF-25 · los vectores de gravedad y flujo llevan magnitud con unidades y crecen de forma monótona (18.6639ms)
+✔ RF-25 · los sensores se ubican como esquema rotulado SUPUESTO porque las fuentes no reportan su posición (0.3725ms)
+✔ RF-25 · las condiciones para el motor educativo se recortan a su contrato y sin flujo se usa 0 declarado (0.2959ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 411.8287

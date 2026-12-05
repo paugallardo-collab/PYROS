@@ -1,0 +1,140 @@
+✔ RF-28 · los tokens viven en un solo archivo y el tema oscuro conserva la identidad grafito de v1 (8.5375ms)
+✖ RF-28 · ninguna hoja de estilos de la app declara colores fuera de tokens.css (11.7013ms)
+✔ RF-28 · contraste AA en ambos temas y en las pantallas de instrumento (25.1164ms)
+✔ RF-28 · preferencia de tema: sistema por defecto, datos corruptos se ignoran y el selector recorre los tres estados (1.0794ms)
+✔ RF-29 · Pyro ofrece una burbuja por contexto y no la repite una vez vista (1.1763ms)
+✔ RF-29 · preferencias de Pyro: voz apagada por defecto y lectura validada del navegador (1.6128ms)
+✔ RF-29 · la voz usa la síntesis del navegador solo si el usuario la activa (0.7315ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 371.6295
+
+✖ failing tests:
+
+test at test\frontend\tema-pyro.test.ts:21:1
+✖ RF-28 · ninguna hoja de estilos de la app declara colores fuera de tokens.css (11.7013ms)
+  AssertionError [ERR_ASSERTION]: ../../src/frontend/console.css
+  + actual - expected
+  
+  + [
+  +   '#101215',
+  +   '#191c20',
+  +   '#1f2227',
+  +   '#363a40',
+  +   '#b3b8be',
+  +   '#f5f4ee',
+  +   '#ff9464',
+  +   '#ff834c',
+  +   '#80cced',
+  +   '#9bd8b5',
+  +   'white',
+  +   '#141619',
+  +   '#363638',
+  +   '#121416',
+  +   '#1b1b1e',
+  +   '#151619',
+  +   '#101113',
+  +   '#e9d7c5',
+  +   '#c2c4c8',
+  +   '#07090a',
+  +   '#141518',
+  +   '#07090a',
+  +   'rgba(',
+  +   '#cbd0d3',
+  +   '#61666b',
+  +   '#24140d',
+  +   '#ff9f72',
+  +   '#22252a',
+  +   '#3e4249',
+  +   '#2a211e',
+  +   '#ffb18e',
+  +   '#78503c',
+  +   '#33373e',
+  +   '#382b23',
+  +   '#757980',
+  +   '#b3bbc3',
+  +   '#111316',
+  +   '#34383f',
+  +   '#30343a',
+  +   '#17191d',
+  +   'white',
+  +   '#e5e6e7',
+  +   '#a4aab2',
+  +   '#b7bec5',
+  +   'white',
+  +   '#ffb186',
+  +   '#30353b',
+  +   '#c5cad0',
+  +   '#51575e',
+  +   '#0008',
+  +   '#05070bdd',
+  +   '#c7cbd1',
+  +   '#111316',
+  +   '#434850',
+  +   '#22252a',
+  +   'white',
+  +   '#d1d5da',
+  +   '#c4c7cb',
+  +   '#151619',
+  +   'white',
+  +   '#9bd8b5',
+  +   '#ffb48f',
+  +   '#80cced',
+  +   '#d7b8ff',
+  +   '#f0d27a',
+  +   '#a5e0f4',
+  +   'white',
+  +   '#2a2e34',
+  +   '#f0d27a',
+  +   '#f0d27a',
+  +   '#a5e0f4',
+  +   '#d1d5da',
+  +   '#f3d27a',
+  +   '#f3d27a',
+  +   '#5c1f17',
+  +   '#a3402f',
+  +   '#ffd9cf',
+  +   '#ffb3a3',
+  +   '#a3402f',
+  +   'white',
+  +   '#3c6a52',
+  +   '#f3d27a',
+  +   '#6d5d2e',
+  +   '#0b0d10',
+  +   '#ffd166'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///C:/Users/USER/Desktop/PYROS-v2/test/frontend/tema-pyro.test.ts:24:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [
+      '#101215',   '#191c20', '#1f2227', '#363a40', '#b3b8be',
+      '#f5f4ee',   '#ff9464', '#ff834c', '#80cced', '#9bd8b5',
+      'white',     '#141619', '#363638', '#121416', '#1b1b1e',
+      '#151619',   '#101113', '#e9d7c5', '#c2c4c8', '#07090a',
+      '#141518',   '#07090a', 'rgba(',   '#cbd0d3', '#61666b',
+      '#24140d',   '#ff9f72', '#22252a', '#3e4249', '#2a211e',
+      '#ffb18e',   '#78503c', '#33373e', '#382b23', '#757980',
+      '#b3bbc3',   '#111316', '#34383f', '#30343a', '#17191d',
+      'white',     '#e5e6e7', '#a4aab2', '#b7bec5', 'white',
+      '#ffb186',   '#30353b', '#c5cad0', '#51575e', '#0008',
+      '#05070bdd', '#c7cbd1', '#111316', '#434850', '#22252a',
+      'white',     '#d1d5da', '#c4c7cb', '#151619', 'white',
+      '#9bd8b5',   '#ffb48f', '#80cced', '#d7b8ff', '#f0d27a',
+      '#a5e0f4',   'white',   '#2a2e34', '#f0d27a', '#f0d27a',
+      '#a5e0f4',   '#d1d5da', '#f3d27a', '#f3d27a', '#5c1f17',
+      '#a3402f',   '#ffd9cf', '#ffb3a3', '#a3402f', 'white',
+      '#3c6a52',   '#f3d27a', '#6d5d2e', '#0b0d10', '#ffd166'
+    ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

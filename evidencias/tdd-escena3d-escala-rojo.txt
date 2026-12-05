@@ -1,0 +1,11 @@
+# Rojo (2026-12-03): fabricPlane pasa de proporción normalizada a escala real (RF-30).
+ok 1 - RF-25 · los tres modos se nombran tal como exige la especificación
+ok 2 - RF-25 · una corrida publicada se ve en modo datos, en órbita, con valores normalizados y su fuente
+ok 3 - RF-25 · las plantillas de escenario son exploratorias y la gravedad del cuerpo sale de la plantilla con su fuente
+ok 4 - RF-25 · editar un parámetro de una corrida la convierte en escenario exploratorio y valida rangos
+ok 5 - RF-25 · los vectores de gravedad y flujo llevan magnitud con unidades y crecen de forma monótona
+ok 6 - RF-25 · los sensores se ubican como esquema rotulado SUPUESTO porque las fuentes no reportan su posición
+not ok 7 - RF-25 · el tejido se dibuja a escala real (1 unidad = 10 cm) o con un tamaño genérico declarado
+ok 8 - RF-25 · las condiciones para el motor educativo se recortan a su contrato y sin flujo se usa 0 declarado
+# pass 7
+# fail 1

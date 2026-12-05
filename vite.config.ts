@@ -2,6 +2,9 @@ import {ESLint} from 'eslint';
 import {defineConfig} from 'vite';
 
 export default defineConfig({
+  // En desarrollo, /api se reenvía al servidor de PYROS (npm run server). Arráncalo con
+  // PUBLIC_ORIGIN=http://127.0.0.1:5173 para que la comprobación de Origin (CSRF) acepte el origen de Vite.
+  server: {proxy: {'/api': 'http://127.0.0.1:8787'}},
   plugins: [{
     name: 'pyros-lint-al-editar',
     apply: 'serve',

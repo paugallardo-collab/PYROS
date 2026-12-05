@@ -4,6 +4,8 @@ import type { Catalog, ScenarioSet } from '../data/schema';
 import { EvidenceTag } from './EvidenceTag';
 import { scenarioParamKind, type ScenarioKey } from './viewmodels/ranking.logic';
 import { useRanking } from './viewmodels/useRanking';
+import { RecommendationPanel } from './RecommendationPanel';
+import type { ServerVM } from './viewmodels/useServer';
 
 const labels: Record<RankingVariable, string> = {oxygen: 'Oxígeno', pressure: 'Presión', flow: 'Flujo', gravity: 'Gravedad'};
 const steps: Record<ScenarioKey, number> = {oxygen: 0.5, pressure: 0.1, flow: 0.01, gravity: 0.1};
@@ -27,7 +29,7 @@ function Breakdown({result}: {result: RankedRun}) {
 }
 
 /** Vista de escenarios de misión y ranking explicable (RF-10, RF-11, RF-12). */
-export function RankingView({catalog, set}: {catalog: Catalog; set: ScenarioSet}) {
+export function RankingView({catalog, set, server = null}: {catalog: Catalog; set: ScenarioSet; server?: ServerVM | null}) {
   const vm = useRanking(catalog, set);
   const [open, setOpen] = useState<string | null>(null);
   const [note, setNote] = useState('');
@@ -81,5 +83,6 @@ export function RankingView({catalog, set}: {catalog: Catalog; set: ScenarioSet}
         </>}
       </section>
     </div>
+    <RecommendationPanel server={server} scenario={vm.scenario} weights={vm.weights}/>
   </main>;
 }

@@ -146,3 +146,161 @@ test('RF-13 · un escenario editado se guarda en el cuaderno y aparece en el exp
   await page.getByRole('button',{name:'Explorador',exact:true}).click();
   await expect(page.locator('.session-list li',{hasText:'Cabina tipo ISS'})).toContainText('escenario');
 });
+test('v2 · sin servidor: AI Scientist usa la recuperación local, Datos PSI muestra la cobertura y Cuenta avisa sin fallar',async({page})=>{
+  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('/');
+  await page.getByRole('navigation',{name:'Módulos'}).getByRole('button',{name:'AI Scientist'}).click();
+  await expect(page.getByText(/Modo sin servidor: recuperación local de v1/)).toBeVisible();
+  await page.getByRole('button',{name:'¿Qué presión se registró?'}).click();
+  await expect(page.locator('.response')).toContainText('760');
+  await page.getByRole('navigation',{name:'Módulos'}).getByRole('button',{name:'Datos PSI'}).click();
+  await expect(page.getByRole('heading',{name:'Datos PSI',level:1})).toBeVisible();
+  await expect(page.getByText(/12 programas y 19 investigaciones/)).toBeVisible();
+  await expect(page.getByRole('heading',{name:/^FLEX /})).toBeVisible();
+  await page.getByRole('navigation',{name:'Módulos'}).getByRole('button',{name:'Cuenta'}).click();
+  await expect(page.getByText(/funciona sin servidor: las cuentas no están disponibles/)).toBeVisible();
+  await page.getByRole('navigation',{name:'Módulos'}).getByRole('button',{name:'Escenarios'}).click();
+  await expect(page.getByText(/Esta copia funciona sin servidor/)).toBeVisible();
+  await expect(page.getByText(/Estimación de riesgo no disponible/)).toBeVisible();
+  expect(errors).toEqual([]);
+});
+test('RF-25 · el laboratorio 3D declara su modo, cambia a la Luna como escenario exploratorio y cita la gravedad',async({page})=>{
+  test.slow(); // WebGL por software (SwiftShader) en paralelo puede superar 45 s bajo carga
+  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('/');await page.getByRole('button',{name:'Simulación',exact:true}).click();
+  await page.getByRole('button',{name:'Laboratorio 3D'}).click();
+  const lab=page.locator('.lab3d');
+  // Con WebGL por software, montar la escena (compilar sombreadores) ocupa el hilo principal varios segundos.
+  await expect(lab.locator('.modes')).toContainText('Visualización de datos experimentales',{timeout:20_000});
+  await expect(lab.locator('.modes')).toContainText('Simulación física validada: no disponible');
+  await expect(lab.locator('.scene3d-canvas canvas')).toHaveCount(1);
+  await expect(lab.getByRole('img',{name:/Órbita baja \(ISS\).*gota a escala real de 1,92 mm/})).toBeVisible();
+  await lab.getByLabel('Entorno').selectOption('luna');
+  await expect(lab.locator('.modes')).toContainText('Escenario exploratorio');
+  await expect(lab.getByRole('group',{name:'Telemetría'})).toContainText('Gravedad: 1,6 m/s²');
+  await expect(lab.getByRole('row',{name:/Gravedad/})).toContainText('NASA Planetary Fact Sheet - Metric');
+  await expect(lab.getByRole('img',{name:/Luna, hábitat esquemático/})).toBeVisible();
+  await expect(lab.getByRole('row',{name:/Flujo de aire/})).toContainText('no reportado');
+  await lab.getByRole('button',{name:'Restaurar FLEX-005'}).click();
+  await expect(lab.locator('.modes')).toContainText('Visualización de datos experimentales');
+  expect(errors).toEqual([]);
+});
+test('RF-30 · el laboratorio 3D dibuja un laboratorio completo con la llama en volumen, la ley d² publicada y equipo rotulado',async({page})=>{
+  test.slow(); // WebGL por software (SwiftShader)
+  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('/');await page.getByRole('button',{name:'Simulación',exact:true}).click();
+  await page.getByRole('button',{name:'Laboratorio 3D'}).click();
+  const lab=page.locator('.lab3d');
+  await expect(lab.getByRole('img',{name:/laboratorio completo.*cámara de combustión.*Llama en volumen del motor educativo/})).toBeVisible({timeout:20_000});
+  await expect(lab.locator('.scene3d-hud')).toHaveText(/t = \d+,\d s · d = \d,\d\d mm/);
+  await expect(lab.locator('.legend3d')).toContainText('ley d² con la tasa publicada de 0,48 mm²/s');
+  await expect(lab.locator('.legend3d')).toContainText('el catálogo publica 6,34 s');
+  await expect(lab.locator('.legend3d')).toContainText('el catálogo no reporta el tamaño de la llama');
+  await lab.getByText(/Equipo y sensores \(\d+\)/).click();
+  await expect(lab.getByText(/Cámara de combustión con ventanas\./)).toBeVisible();
+  await lab.getByRole('button',{name:'Pausar'}).click();
+  await expect(lab.getByRole('button',{name:'Reanudar'})).toHaveAttribute('aria-pressed','true');
+  const frozen=await lab.locator('.scene3d-hud').textContent();
+  await page.waitForTimeout(400);
+  await expect(lab.locator('.scene3d-hud')).toHaveText(frozen ?? '');
+  await lab.getByRole('button',{name:'Muestra'}).click();
+  await lab.getByLabel('Partir de').selectOption('run:SAFFIRE-V-2');
+  await expect(lab.getByRole('img',{name:/túnel de flujo con muestra a escala real de 41 × 50 cm/})).toBeVisible();
+  await expect(lab.locator('.legend3d')).toContainText('longitud de llama estable publicada: 10 cm');
+  await expect(lab.locator('.legend3d')).toContainText('no reporta la velocidad de propagación');
+  expect(errors).toEqual([]);
+});
+test('RF-31 · los controles del laboratorio 3D están en un HUD dentro de la escena y «Cámara de vídeo» mira por el objetivo',async({page})=>{
+  test.slow(); // WebGL por software (SwiftShader)
+  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('/');await page.getByRole('button',{name:'Simulación',exact:true}).click();
+  await page.getByRole('button',{name:'Laboratorio 3D'}).click();
+  const lab=page.locator('.lab3d');
+  await expect(lab.getByRole('img',{name:/laboratorio completo/})).toBeVisible({timeout:20_000});
+  // Los cuatro paneles del HUD quedan dentro del rectángulo de la escena.
+  const stage=await lab.locator('.scene3d-stage').boundingBox();
+  for (const name of ['Misión','Parámetros','Telemetría','Vista']) {
+    const box=await lab.getByRole('group',{name}).boundingBox();
+    expect(box && stage && box.x>=stage.x && box.y>=stage.y && box.x+box.width<=stage.x+stage.width+1 && box.y+box.height<=stage.y+stage.height+1,name).toBe(true);
+  }
+  const video=lab.getByRole('button',{name:'Cámara de vídeo'});
+  await video.click();
+  await expect(video).toHaveAttribute('aria-pressed','true');
+  await expect(lab.locator('.hud-visor')).toContainText('REC · CAM 1');
+  await expect(lab.getByRole('button',{name:'Cámara de combustión'})).toHaveAttribute('aria-pressed','false');
+  // Deslizador por teclado y valor exacto: la llama cambia sin salir del laboratorio ni de la vista.
+  const slider=lab.getByRole('slider',{name:'Oxígeno (%)'});
+  await slider.focus();await page.keyboard.press('ArrowRight');
+  await expect(slider).toHaveAttribute('aria-valuetext','21,5 %');
+  await expect(lab.locator('.modes')).toContainText('Escenario exploratorio');
+  await lab.getByLabel('Oxígeno (%), valor exacto').fill('30');
+  await expect(lab.getByRole('group',{name:'Parámetros'}).locator('output').first()).toHaveText('30 %');
+  await expect(video).toHaveAttribute('aria-pressed','true');
+  await expect(lab.getByRole('row',{name:/Oxígeno/})).toContainText('30 %');
+  await lab.getByLabel('Entorno').selectOption('marte');
+  await expect(lab.getByRole('group',{name:'Telemetría'})).toContainText('Gravedad: 3,7');
+  await expect(lab.locator('.scene3d-hud')).toHaveText(/t = \d+,\d s/);
+  expect(errors).toEqual([]);
+});
+test('RF-25 · sin WebGL el laboratorio 3D muestra la tabla de parámetros y el aviso de respaldo',async({page})=>{
+  await page.addInitScript(()=>{
+    const original=HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext=function(kind:string,...args:unknown[]){
+      if(kind.includes('webgl')) return null;
+      return Reflect.apply(original,this,[kind,...args]);
+    } as typeof original;
+  });
+  await page.goto('/');await page.getByRole('button',{name:'Simulación',exact:true}).click();
+  await page.getByRole('button',{name:'Laboratorio 3D'}).click();
+  await expect(page.getByRole('status').filter({hasText:'no ofrece WebGL'})).toBeVisible();
+  await expect(page.locator('.lab3d canvas')).toHaveCount(0);
+  await expect(page.getByRole('row',{name:/Oxígeno/})).toContainText('DATO PUBLICADO');
+  await expect(page.getByRole('group',{name:'Parámetros'})).toBeVisible();
+});
+test('RF-28 · el tema sigue al sistema, se fija a mano desde Preferencias y se conserva al recargar',async({page})=>{
+  await page.emulateMedia({colorScheme:'dark'});
+  await page.goto('/');
+  const bg=()=>page.evaluate(()=>getComputedStyle(document.body).backgroundColor);
+  expect(await bg()).toBe('rgb(16, 18, 21)');
+  await page.emulateMedia({colorScheme:'light'});
+  expect(await bg()).toBe('rgb(243, 241, 235)');
+  await page.getByRole('button',{name:'Preferencias: tema y Pyro'}).click();
+  const prefs=page.getByRole('dialog',{name:'Preferencias'});
+  await prefs.getByLabel('Oscuro').check();
+  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
+  expect(await bg()).toBe('rgb(16, 18, 21)');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
+  await page.getByRole('button',{name:'Preferencias: tema y Pyro'}).click();
+  await prefs.getByLabel('Según el sistema').check();
+  await expect(page.locator('html')).not.toHaveAttribute('data-theme',/./);
+  expect(await bg()).toBe('rgb(243, 241, 235)');
+});
+test('RF-29 · Pyro ofrece la ayuda de cada pantalla una vez, habla solo si se le pide y se oculta y recupera',async({page})=>{
+  await page.addInitScript(()=>{
+    const w=window as unknown as {__voz:string[]};w.__voz=[];
+    Object.defineProperty(window,'speechSynthesis',{value:{speak:(u:{text:string})=>w.__voz.push(u.text),cancel:()=>{}},configurable:true});
+  });
+  await page.goto('/');
+  const pyro=page.getByRole('complementary',{name:'Pyro, ayudante'});
+  await expect(pyro.locator('.pyro-bubble')).toContainText('Elige una corrida en A y otra en B');
+  await pyro.getByRole('button',{name:'Entendido'}).click();
+  await expect(pyro.locator('.pyro-bubble')).toHaveCount(0);
+  await page.reload();
+  await expect(pyro.getByRole('button',{name:'Pyro: ver la ayuda de esta pantalla'})).toBeVisible();
+  await expect(pyro.locator('.pyro-bubble')).toHaveCount(0);
+  await page.getByRole('navigation',{name:'Módulos'}).getByRole('button',{name:'Escenarios'}).click();
+  await expect(pyro.locator('.pyro-bubble')).toContainText('no riesgo');
+  expect(await page.evaluate(()=>(window as unknown as {__voz:string[]}).__voz)).toEqual([]);
+  // Activar la voz lee en el acto la burbuja abierta; después, cada burbuja que se abra.
+  await pyro.getByRole('button',{name:'Leer en voz alta'}).click();
+  expect(await page.evaluate(()=>(window as unknown as {__voz:string[]}).__voz)).toEqual([expect.stringContaining('no riesgo')]);
+  await pyro.getByRole('button',{name:'Cerrar la ayuda de Pyro'}).click();
+  await pyro.getByRole('button',{name:'Pyro: ver la ayuda de esta pantalla'}).click();
+  expect(await page.evaluate(()=>(window as unknown as {__voz:string[]}).__voz)).toHaveLength(2);
+  await pyro.getByRole('button',{name:'Ocultar a Pyro'}).click();
+  await expect(pyro).toHaveCount(0);
+  await page.getByRole('button',{name:'Preferencias: tema y Pyro'}).click();
+  await page.getByRole('dialog',{name:'Preferencias'}).getByLabel('Mostrar a Pyro').check();
+  await expect(pyro.getByRole('button',{name:/Pyro/})).toBeVisible();
+});

@@ -1,0 +1,16 @@
+✔ RF-30 · la gota de FLEX se consume con la ley d² y los datos publicados hasta su diámetro de extinción (3.0663ms)
+✔ RF-30 · el reloj de combustión recorre la quema, mantiene la extinción un momento y vuelve a encender (0.6194ms)
+✔ RF-30 · el tamaño de la llama es publicado en Saffire y SUPUESTO en la gota y la mecha (23.8479ms)
+✔ RF-30 · el volumen se escala para que la zona luminosa del motor mida lo indicado y la fuente quede sobre la muestra (0.3111ms)
+✔ RF-30 · el color de la llama depende del combustible y crece con la emisión del motor (0.9906ms)
+✔ RF-30 · el laboratorio incluye cámara, soporte, encendedor, cámaras y sensores, todo rotulado como esquema (0.7344ms)
+✔ RF-31 · la cámara de vídeo está fuera del recipiente, frente a la ventana, y apunta a la muestra (0.7716ms)
+✔ RF-31 · «Cámara de vídeo» sale del objetivo de la cámara dibujada y se distingue de la vista del recipiente (0.6898ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 474.4539

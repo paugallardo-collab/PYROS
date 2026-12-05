@@ -1,0 +1,16 @@
+✔ RF-21 · los números se extraen ignorando identificadores, DOI y fechas de ensayo (2.2929ms)
+✔ RF-21 · una afirmación con un número que no está en la fuente citada se rechaza con motivo (0.9621ms)
+✔ RF-21 · una cita a una evidencia no recuperada, lenguaje de riesgo o extrapolación a la Luna se rechazan (0.2446ms)
+✔ RF-20 · la recuperación encuentra la corrida y la variable y declara lo que falta (519.9249ms)
+✔ RF-20 · la memoria de la sesión resuelve «¿y su presión?» con la corrida anterior (75.028ms)
+✔ RF-20 · sin modelo responde en modo evidencia con citas y etiqueta de origen (1.2216ms)
+✔ RF-21 · el generador honesto pasa y el verificador independiente sube la confianza (4.165ms)
+✔ RF-21 · un generador que inventa un valor queda retenido aunque su propio voto diga que es correcto (1.4305ms)
+✔ RF-21 · con el verificador del mismo modelo la confianza nunca es alta (1.4893ms)
+✔ RF-21 · un proveedor caído o con JSON inválido degrada a modo evidencia, sin inventar (3.3884ms)
+✔ RF-22 · las preguntas de riesgo o de Luna/Marte se abstienen y dicen qué dato falta (5.3284ms)
+✔ RF-18/RF-20 · la estadística de una tabla PSI ingerida se cita como cálculo reproducible (1.0051ms)
+✔ Verificación cruzada · FLEX-005 del catálogo coincide con la fila 30CAL03 de la tabla pública de PSI-69 (0.2323ms)
+ℹ tests 13
+ℹ pass 13
+ℹ fail 0

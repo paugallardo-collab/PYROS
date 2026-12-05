@@ -1,6 +1,9 @@
 import { Component, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './frontend/App';
+import { applyStoredTheme } from './frontend/viewmodels/usePreferences';
+
+applyStoredTheme();
 
 class LabBoundary extends Component<{children:ReactNode}, {failed:boolean}> {
   state = {failed:false};

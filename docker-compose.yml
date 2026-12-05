@@ -1,0 +1,66 @@
+# PYROS v2 · PostgreSQL, API (con la interfaz compilada) y Ollama en una red interna.
+# Uso: copia .env.example a .env, rellena los valores y ejecuta `docker compose up -d --build`.
+# Después descarga el modelo una vez: `docker compose exec ollama ollama pull llama3.2:3b`.
+# Solo la API publica un puerto, y solo en loopback: el acceso público pasa por un proxy inverso con TLS
+# (docs/despliegue.md). Imágenes verificadas en Docker Hub el 2026-12-03; fija sus digests antes de desplegar.
+name: pyros
+
+services:
+  postgres:
+    image: postgres:17.12-alpine3.24
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pyros
+      POSTGRES_USER: pyros
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD en .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pyros -d pyros"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [interna]
+
+  ollama:
+    image: ollama/ollama:0.40.20
+    restart: unless-stopped
+    volumes:
+      - ollama:/root/.ollama
+    networks: [interna]
+
+  api:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ollama:
+        condition: service_started
+    environment:
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?Define PUBLIC_ORIGIN en .env}
+      DATABASE_URL: postgres://pyros:${POSTGRES_PASSWORD}@postgres:5432/pyros
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-}
+      QUOTA_SALT: ${QUOTA_SALT:?Define QUOTA_SALT en .env (16+ caracteres aleatorios)}
+      LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
+      LLM_URL: ${LLM_URL:-http://ollama:11434}
+      LLM_MODEL: ${LLM_MODEL:-llama3.2:3b}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      VERIFIER_PROVIDER: ${VERIFIER_PROVIDER:-none}
+      VERIFIER_URL: ${VERIFIER_URL:-}
+      VERIFIER_MODEL: ${VERIFIER_MODEL:-}
+    ports:
+      - "127.0.0.1:8787:8787"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [interna]
+
+volumes:
+  pgdata:
+  ollama:
+
+networks:
+  interna:

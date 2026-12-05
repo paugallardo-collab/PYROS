@@ -1,0 +1,78 @@
+/* Tokens de diseño de PYROS (RF-28). Fuente única de color: console.css y simulation.css solo usan var(--…).
+ * Cada token es light-dark(claro, oscuro). Sin preferencia, manda prefers-color-scheme; el selector de tema fija
+ * data-theme en <html>. El oscuro conserva la identidad grafito de v1.
+ * Proporción 60-30-10:
+ *   60 · neutros grafito o papel (página, paneles, líneas y texto);
+ *   30 · secundarios fríos (canal B, enlaces, foco, estado correcto y etiquetas);
+ *   10 · acento cálido para PYROS, el canal A, la acción principal y los estados de atención.
+ * Las pantallas de instrumento (cámaras, escena 3D y foto NASA) son oscuras en ambos temas: muestran emisión de
+ * luz sobre negro, como el monitor de un ensayo. Contraste: node scripts/auditar-contraste.mjs. */
+:root{
+  color-scheme:light dark;
+  /* 60 · neutros */
+  --page:light-dark(#f3f1eb,#101215);
+  --bar:light-dark(#e9e6de,#141619);
+  --panel:light-dark(#fbfaf6,#191c20);
+  --panel-alt:light-dark(#f0ede6,#1f2227);
+  --sunken:light-dark(#ffffff,#111316);
+  --raised:light-dark(#e8e4dc,#22252a);
+  --hover:light-dark(#dcd7cd,#33373e);
+  --thead:light-dark(#ece8e0,#17191d);
+  --line-soft:light-dark(#e0dcd3,#2a2e34);
+  --line:light-dark(#cbc6bb,#363a40);
+  --line-strong:light-dark(#8f897d,#5d636b);
+  --ink:light-dark(#16181b,#f5f4ee);
+  --ink-2:light-dark(#2e3136,#d1d5da);
+  --sub:light-dark(#4f545b,#b3b8be);
+  --muted:light-dark(#5a5f66,#a4aab2);
+  --ink-warm:light-dark(#8a4520,#e9d7c5);
+  /* 30 · secundarios fríos */
+  --b:light-dark(#18668c,#80cced);
+  --link:light-dark(#165d7e,#a5e0f4);
+  --focus:light-dark(#18668c,#80cced);
+  --green:light-dark(#216c47,#9bd8b5);
+  --violet:light-dark(#6a3fb0,#d7b8ff);
+  --warn:light-dark(#755600,#f0d27a);
+  /* 10 · acento cálido */
+  --a:light-dark(#ad4018,#ff9464);
+  --accent:light-dark(#b8481a,#ff834c);
+  --accent-hover:light-dark(#9c3c14,#ff9f72);
+  --on-accent:light-dark(#ffffff,#24140d);
+  --accent-ink:light-dark(#953811,#ffb48f);
+  --accent-soft:light-dark(#f8e9df,#2a211e);
+  --accent-soft-hover:light-dark(#f1dacb,#382b23);
+  --accent-line:light-dark(#d09576,#78503c);
+  --danger-bg:light-dark(#f7dcd5,#5c1f17);
+  --danger-line:light-dark(#b0392a,#a3402f);
+  --danger-ink:light-dark(#a02a19,#ffb3a3);
+  --on-danger:light-dark(#6d170b,#ffd9cf);
+  /* Sombras y velos */
+  --shadow:light-dark(#2a1f1424,#00000088);
+  --backdrop:light-dark(#1a1712aa,#05070bdd);
+  --select:light-dark(#b8481a33,#ff834c4d);
+  /* Fijos: pantallas de instrumento y marca */
+  --screen:#080d12;
+  --screen-3d:#0b0d10;
+  --screen-glass:#090b0dc7;
+  --screen-fade:#141518;
+  --screen-ink:#cbd0d3;
+  --screen-sub:#a1aab5;
+  --screen-grid:#7e8a97;
+  --screen-reticle:#61666b;
+  --gravity:#ffd166;
+  --flow:#80cced;
+  --screen-panel:#080d12db;
+  --logo:#ff7941;
+  /* Pyro: traje blanco, casco de vidrio frío y llama con los colores de la marca */
+  --pyro-suit:light-dark(#ffffff,#e6e9ec);
+  --pyro-glass:light-dark(#cfe6f240,#80cced26);
+  --pyro-ring:light-dark(#4f7385,#9fb7c6);
+  --pyro-core:#ffd166;
+  --pyro-eye:#24140d;
+  --pyro-shine:#ffffffb3;
+  /* Movimiento: curvas fuertes (salida para entradas, entrada-salida para movimiento en pantalla) */
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --ease-in-out:cubic-bezier(0.77,0,0.175,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}

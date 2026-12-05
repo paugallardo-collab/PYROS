@@ -35,15 +35,37 @@ Abre **http://127.0.0.1:4173/** y pulsa **Modo jurado**. La primera instalación
 
 ![Dos cámaras sincronizadas en la vista horizontal de tablet. Cada canal muestra la forma calculada y su relación alto/ancho.](evidencias/tablet-jurado.png)
 
-## Los cinco módulos
+## PYROS v2: servicio, cuentas e IA propia
+
+La v2 añade un servicio HTTP propio sobre la misma app. Si no está en marcha, PYROS funciona como antes (demo estática). Con él:
+
+- **AI Scientist** conversa con memoria y cita evidencia. Un modelo local opcional (Ollama) redacta y una verificación automática revisa citas, números y unidades. Si no hay respaldo, la respuesta es «no hay evidencia suficiente».
+- **Datos PSI** muestra la cobertura de los 12 programas y las 19 investigaciones del reto.
+- **Cuenta** permite guardar en el servidor con Google, con consentimiento, exportar en JSON y borrar la cuenta. Explorar no exige cuenta.
+- **Laboratorio 3D** dentro de **Simulación**: Tierra, órbita, Luna y Marte, con el modo de cada vista declarado.
+- **Tema claro y oscuro** y **Pyro**, una llama astronauta que ayuda en cada pantalla una sola vez.
+
+```sh
+npm ci
+npm run build
+STATIC_DIR=dist npm run server   # http://127.0.0.1:8787 · memoria, IA en modo evidencia
+```
+
+- **Producción:** `docker compose up -d --build` con PostgreSQL y Ollama. Ver [despliegue](docs/despliegue.md), [operación](docs/operacion.md) y [costes](docs/costes.md) (≈ 11 € al mes + IVA en la opción recomendada).
+- **Variables:** se documentan en `.env.example`, sin valores reales.
+- **Datos:** [inventario y límites científicos](docs/inventario-datos.md).
+
+## Los siete módulos
 
 | Módulo | Qué permite | Requisitos |
 | --- | --- | --- |
 | **Comparador** | Contrastar dos corridas: condiciones, observaciones, unidades, límites y fuente de cada valor. | RF-01, RF-02 |
 | **Explorador** | Filtrar por texto, investigación, combustible, tipo, eje de seguridad y rangos de O₂, presión y flujo; comparar de 2 a 6 corridas; guardar sesiones con nota y citas, y exportarlas en JSON. | RF-08, RF-09, RF-13 |
 | **Escenarios** | Elegir una plantilla de misión (ISS, Luna, Marte, Tierra) cuyos parámetros tienen fuente o se marcan SUPUESTO, editarla y ordenar las corridas por similitud con pesos editables y desglose por variable. | RF-10, RF-11, RF-12 |
-| **Simulación** | Dos cámaras sincronizadas con un modelo educativo en un Web Worker, con WebGL 2 (o Canvas 2D como respaldo) y modo jurado. | RF-03, RF-04, RF-07, RNF-06 |
-| **AI Scientist** | Preguntas sobre el par activo con citas, o abstención con «no hay evidencia suficiente». Ollama es opcional y solo reordena citas. | RF-05, RF-14 |
+| **Simulación** | Dos cámaras sincronizadas con un modelo educativo en un Web Worker, con WebGL 2 (o Canvas 2D como respaldo) y modo jurado. **Laboratorio 3D** con modo declarado y respaldo sin WebGL. | RF-03, RF-04, RF-07, RF-25, RNF-06 |
+| **AI Scientist** | Sin servidor: preguntas sobre el par activo con citas, o abstención con «no hay evidencia suficiente». Con el servidor v2: conversación con memoria, verificación y un informe descargable (Markdown y HTML). | RF-05, RF-14, RF-20, RF-21, RF-24 |
+| **Datos PSI** | Cobertura de los 12 programas y las 19 investigaciones PSI del reto, con lo que falta por ingerir. | RF-17, RF-18 |
+| **Cuenta** | Uso sin cuenta. Inicio de sesión con Google para guardar en el servidor, con consentimiento, exportación y borrado. Administración de cuotas. | RF-26, RF-27 |
 
 ## Investigar una comparación
 
@@ -71,7 +93,8 @@ Abre **http://127.0.0.1:4173/** y pulsa **Modo jurado**. La primera instalación
 | Consultar el catálogo, los escenarios y el ranking con un cliente MCP real (4 herramientas de solo lectura) | `npm run mcp:demo` |
 | Evaluar el asistente con 18 preguntas etiquetadas | `node --experimental-strip-types scripts/evaluar-recuperacion.ts` |
 | Barrido del motor y coste de cálculo frente a render | `node --experimental-strip-types scripts/barrido-motor.ts` y `node scripts/medir-render.mjs` |
-| Auditar el contraste de la paleta | `node scripts/auditar-contraste.mjs` |
+| Auditar el contraste de ambos temas (80 pares) | `node scripts/auditar-contraste.mjs` |
+| Evaluar la IA v2 con Ollama local (20 preguntas etiquetadas) | `node --experimental-strip-types scripts/evaluar-ia.ts` |
 | Probar el hook con un defecto controlado y su corrección | `node scripts/verificar-hook.mjs` |
 | Repetir el ensayo de rendimiento del motor | `node scripts/medir-motor.mjs` con Chromium instalado |
 | Generar la carpeta distribuible | Ejecuta `npm run build` y después `npm run demo:pack` para crear `build/pyros-v1.0/` |
@@ -92,7 +115,7 @@ La investigación midió el tiempo de espera de una tarea de la interfaz durante
 ## Documentación y créditos
 
 - **Límites conocidos.** El simulador prescribe la flotación en función de g, así que la forma entre entornos sale por construcción; el flujo lateral casi no deforma la llama; la extinción es un corte en 16 % O₂ con fuente pendiente. [Auditoría del motor](docs/auditoria-motor.md). Ningún valor del catálogo ha sido verificado todavía a mano por el equipo frente a los PDF. [Registro de fuentes](docs/registro-fuentes.md)
-- **Privacidad e IA.** La app no usa cuentas ni envía datos a terceros. El cuaderno vive en IndexedDB del navegador. Ollama, si se activa, corre en `127.0.0.1`. El servidor de la demo envía una CSP estricta. [Seguridad](docs/seguridad.md)
+- **Privacidad e IA.** Sin el servidor v2, la app no usa cuentas ni envía datos a terceros. Con él, las cuentas son opcionales (Google), exigen consentimiento y se pueden exportar y borrar, y la IA corre en un servidor propio, sin API comercial obligatoria. El cuaderno vive en IndexedDB del navegador. Ollama, si se activa, corre en `127.0.0.1`. El servidor de la demo envía una CSP estricta. [Seguridad](docs/seguridad.md)
 - **Diseño y proceso.** [Especificación con requisitos](spec/spec.md) · [Escenarios BDD](spec/scenarios.feature) · [Arquitectura](docs/arquitectura.md) · [Contratos de datos](docs/api.md) · [Modelo de datos](docs/modelo-datos.md) · [ADR](docs/adr/) · [Sistema visual](DESIGN.md) · [Bitácora de IA](docs/bitacora_ia.md) · [Retrospectiva](docs/retrospectiva.md).
 - **Verificación.** [Configuración de CI](.github/workflows/ci.yml) · [Servidor MCP y cliente](docs/mcp.md) · [Consulta MCP registrada](evidencias/consulta-mcp.json) · [Salida del hook](evidencias/prueba-hook.txt).
 - **Ciencia y materiales gráficos.** Mediciones de FLEX y Saffire, fotografía de dos velas de NASA Glenn y fotografía de portada del experimento Flame Design. [Procedencia científica](docs/fuentes-nasa.md) · [Imagen Flame Design de NASA](https://www.nasa.gov/image-article/studying-flames-microgravity/).

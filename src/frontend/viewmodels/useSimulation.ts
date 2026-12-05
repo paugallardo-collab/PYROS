@@ -3,7 +3,7 @@ import { DEFAULT_CONDITIONS, gravity, samplePair, STEPS_PER_SECOND, type Conditi
 import { parseSnapshot, SNAPSHOT_KEY } from './simulation.logic';
 
 type Numeric = keyof Omit<Conditions, 'fuel'>;
-const prefersReducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const prefersReducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Pide fotogramas al Web Worker (o al motor en el hilo principal si el worker falla) con un reloj común. */
 function useFrames(c: Conditions, a: Environment, b: Environment, running: boolean, speed: number, clock: RefObject<number>, epoch: number) {

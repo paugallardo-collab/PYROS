@@ -1,0 +1,13 @@
+✔ RF-17 · el inventario cubre los 12 programas del reto y cada investigación pertenece a su programa (1.5553ms)
+✔ RF-17 · el esquema rechaza una investigación huérfana o un programa sin investigaciones (4.5065ms)
+✔ RF-17 · los tamaños declarados se convierten en base binaria, como los muestra PSI (0.297ms)
+✔ RF-17 · sin archivos ingeridos ningún programa figura como integrado (0.6024ms)
+✔ RF-17 · integrar solo la tabla de FLEX deja el programa como parcial, no como completo (0.3596ms)
+✔ RF-18 · la cabecera conserva nombre y unidad original en sus tres formas (0.4281ms)
+✔ RF-18 · la tabla de FLEX se analiza con unidades, tipos y la celda vacía como null (1.4175ms)
+✔ RF-18 · BOM, CRLF, comillas y filas irregulares se registran sin inventar valores (0.4594ms)
+✔ RF-18 · el formato se detecta por la firma del archivo, no solo por la extensión (0.545ms)
+✔ RF-18 · la ingesta registra SHA-256, tamaño, procesador y la discrepancia de filas esperadas (2.546ms)
+ℹ tests 10
+ℹ pass 10
+ℹ fail 0

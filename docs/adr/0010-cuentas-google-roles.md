@@ -1,0 +1,24 @@
+# ADR 0010 · Cuentas opcionales con Google, sesión propia y dos roles
+
+- **Estado:** aceptado (2026-12-02).
+- **Contexto:** el prompt v2 pide:
+  - que la app se use sin cuenta;
+  - que el inicio de sesión con Google sirva solo para persistir datos entre dispositivos;
+  - exportar y borrar datos;
+  - roles mínimos (usuario y administrador);
+  - una cuota de IA que configure un administrador.
+- **Decisión:**
+  - **Inicio de sesión.** Google Identity Services en el cliente devuelve un *ID token*. El servidor lo verifica con `jose` contra las claves públicas de Google (JWKS), comprobando `iss`, `aud` (= `GOOGLE_CLIENT_ID`), `exp` y `email_verified`. No se usan *access tokens* ni se piden permisos de Google más allá de `openid email profile`.
+  - **Sesión.** Un token aleatorio de 32 bytes en una cookie `HttpOnly; SameSite=Strict; Path=/`, con `Secure` en producción. En la base de datos solo se guarda su SHA-256. Caduca a los 30 días.
+  - **CSRF.** Las solicitudes que modifican datos exigen el encabezado `X-PYROS-CSRF: 1` y un `Origin` igual al configurado.
+  - **Roles.**
+    - `admin`: un correo que aparezca en `ADMIN_EMAILS` (variable de entorno). No hay interfaz para nombrar administradores.
+    - `user`: el resto.
+    - La investigación, la verificación y las recomendaciones **no** dependen del rol.
+  - **Consentimiento.** Antes de guardar nada en el servidor, la persona acepta un aviso que dice qué se guarda. Queda registrado con fecha.
+  - **Exportar y borrar.** `GET /api/me/export` devuelve JSON con todos sus datos. `DELETE /api/me` borra la cuenta y sus datos en cascada.
+  - **Sin cuenta.** Los datos se guardan en IndexedDB, como hasta ahora. La IA aplica una cuota por IP. La IP solo se guarda como hash diario con sal (`QUOTA_SALT`), nunca en claro.
+- **Consecuencias:**
+  - Sin `GOOGLE_CLIENT_ID`, el botón de inicio de sesión aparece desactivado con el motivo y todo lo demás funciona.
+  - El equipo debe crear el cliente OAuth en Google Cloud Console. El agente no crea cuentas.
+  - Las pruebas verifican tokens firmados con un JWKS local, sin llamar a Google.

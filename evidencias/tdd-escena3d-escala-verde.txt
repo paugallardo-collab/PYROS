@@ -1,0 +1,3 @@
+# Verde (2026-12-03): fabricPlane a escala real.
+# pass 14
+# fail 0

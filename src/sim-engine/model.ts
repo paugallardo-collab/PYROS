@@ -5,6 +5,8 @@
 export const NX = 76;
 export const NY = 128;
 export const STEPS_PER_SECOND = 12;
+/** Fila de la fuente en la sección (0 = arriba). La escena 3D coloca la muestra en esta fila. */
+export const SOURCE_Y = 94;
 export const gravity = {earth: 9.81, space: 0, moon: 1.62, mars: 3.7} as const;
 /** Umbral EDUCATIVO de O₂ (% molar) por debajo del cual la fuente no sostiene llama.
  * No está calibrado para una vela. Orden de magnitud tomado de concentraciones límite
@@ -58,7 +60,7 @@ export function sampleField(c: Conditions, g: number, tick: number): Field {
   const diffusivity = 12 * (c.temperature / 293) ** 1.5 * (101.3 / c.pressure);
   const buoyancy = Math.sqrt(g / gravity.earth);
   const fuelFlux = c.fuel === 'gas' ? 0.85 : 1;
-  const sourceY = 94;
+  const sourceY = SOURCE_Y;
   // Start with a finite ignition kernel. Each later virtual parcel spreads
   // with variance 2Dt and loses scalar concentration with age.
   const ageCount = Math.min(50, 5 + tick);

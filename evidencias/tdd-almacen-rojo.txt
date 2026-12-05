@@ -1,0 +1,38 @@
+# Rojo · contrato de Store con memory.ts de HEAD (093c6ee), antes de la corrección
+# Comando: node --experimental-strip-types --test test/backend/almacen-contrato.test.ts
+# Fecha: 2026-12-03T02:24:18Z · Node v26.13.1 · PGlite 0.6.1
+
+✔ Contrato Store · MemoryStore · salud, usuarios y upsert por google_sub (11.5413ms)
+✔ Contrato Store · MemoryStore · sesiones con caducidad y borrado (1.0853ms)
+✖ Contrato Store · MemoryStore · elementos: crear, actualizar, filtrar, aislar y borrar (16.3177ms)
+✔ Contrato Store · MemoryStore · borrar la cuenta elimina sesiones y elementos en cascada (0.8014ms)
+✔ Contrato Store · MemoryStore · cuota, ajustes y uso diario (1.0948ms)
+✔ Contrato Store · PostgresStore (PGlite) · salud, usuarios y upsert por google_sub (2502.974ms)
+✔ Contrato Store · PostgresStore (PGlite) · sesiones con caducidad y borrado (3322.7514ms)
+✔ Contrato Store · PostgresStore (PGlite) · elementos: crear, actualizar, filtrar, aislar y borrar (2935.745ms)
+✔ Contrato Store · PostgresStore (PGlite) · borrar la cuenta elimina sesiones y elementos en cascada (3053.3403ms)
+✔ Contrato Store · PostgresStore (PGlite) · cuota, ajustes y uso diario (3422.0794ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16011.0763
+
+✖ failing tests:
+
+test at test\backend\almacen-contrato.test.ts:64:3
+✖ Contrato Store · MemoryStore · elementos: crear, actualizar, filtrar, aislar y borrar (16.3177ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///C:/Users/USER/Desktop/PYROS-v2/test/backend/almacen-contrato.test.ts:81:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /No encontrado/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

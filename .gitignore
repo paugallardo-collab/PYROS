@@ -38,6 +38,7 @@ venv/
 
 # --- Datos locales (documentos descargados, volúmenes) ---
 data/raw/
+data/psi/raw/
 pgdata/
 
 # --- Agente: configuración local personal ---

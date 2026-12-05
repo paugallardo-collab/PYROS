@@ -1,0 +1,6 @@
+# Rojo RF-30 (2026-12-03): la lógica del laboratorio 3D completo aún no existe.
+    throw new ERR_MODULE_NOT_FOUND(
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\USER\Desktop\PYROS-v2\src\sim-engine\lab3d.logic.ts' imported from C:\Users\USER\Desktop\PYROS-v2\test\sim-engine\laboratorio3d.test.ts
+  code: 'ERR_MODULE_NOT_FOUND',
+ℹ pass 0
+ℹ fail 1

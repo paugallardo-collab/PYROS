@@ -1,0 +1,9 @@
+✔ RF-19 · la estadística descriptiva se reproduce a mano y excluye ausentes sin imputar (2.05ms)
+✔ RF-19 · sin datos o con un solo valor no se inventa dispersión (0.8482ms)
+✔ RF-19 · la tendencia lineal recupera una recta exacta con R² = 1 (1.3477ms)
+✔ RF-19 · la tendencia se niega con n insuficiente, x constante o pares incompletos (0.2841ms)
+✔ RF-19 · las conversiones registradas se aplican y las desconocidas se rechazan (0.3873ms)
+✔ RF-19 · una columna de la tabla FLEX se describe con su unidad original y su procedencia (0.3845ms)
+ℹ tests 6
+ℹ pass 6
+ℹ fail 0

@@ -1,0 +1,38 @@
+# Rojo · evaluación v2 en modo evidencia (20 preguntas etiquetadas antes de ejecutar)
+# Fallan V03 (temperatura máxima, dato inexistente) y V04 (causa de la extinción): el recuperador cae al resumen RES: y responde.
+# Comando: node --experimental-strip-types --test test/backend/ia-evaluacion.test.ts
+# Fecha: 2026-12-03T02:30:49Z · Node v26.13.1
+
+✖ RF-20/RF-21 · en modo evidencia las 20 preguntas etiquetadas responden o se abstienen como se esperaba (542.0808ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 883.2231
+
+✖ failing tests:
+
+test at test\backend\ia-evaluacion.test.ts:15:1
+✖ RF-20/RF-21 · en modo evidencia las 20 preguntas etiquetadas responden o se abstienen como se esperaba (542.0808ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'V03: esperado abstain, obtenido respuesta; citas 0/0; faltan [] · FLEX-005 (Metanol, Gota, ISS · laboratorio Destiny): La llama visible se extinguió tras 6.',
+  +   'V04: esperado abstain, obtenido respuesta; citas 0/0; faltan [] · FLEX-005 (Metanol, Gota, ISS · laboratorio Destiny): La llama visible se extinguió tras 6.'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///C:/Users/USER/Desktop/PYROS-v2/test/backend/ia-evaluacion.test.ts:19:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'V03: esperado abstain, obtenido respuesta; citas 0/0; faltan [] · FLEX-005 (Metanol, Gota, ISS · laboratorio Destiny): La llama visible se extinguió tras 6.', 'V04: esperado abstain, obtenido respuesta; citas 0/0; faltan [] · FLEX-005 (Metanol, Gota, ISS · laboratorio Destiny): La llama visible se extinguió tras 6.' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

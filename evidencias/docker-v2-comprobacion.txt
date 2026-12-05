@@ -1,0 +1,35 @@
+PYROS v2 · pendiente 6 · comprobaciones de Docker (2026-12-03)
+Ejecución automatizada salvo que se indique otra cosa.
+
+1. Grafo de importaciones desde src/server/main.ts (script del agente; el Dockerfile ya corregido)
+   archivos alcanzados: 19
+   paquetes: jose, pg, zod
+   paquetes que no son dependencias de producción: ninguno
+   fuera de las carpetas copiadas: ninguno
+   src/data/catalog.v2.json, src/data/scenarios.json, data/psi/inventario.json y data/psi/manifest.json existen
+   La primera versión copiaba solo src/server y src/data. El recorrido encontró src/science/stats.ts y
+   src/frontend/research.ts fuera: el contenedor no habría arrancado. El Dockerfile ahora copia todo src/.
+
+2. docker compose config --quiet
+   Con un archivo de entorno ficticio (nunca el real del proyecto): código 0, servicios ollama, postgres y api.
+   Con un archivo de entorno vacío falla con mensajes claros:
+     «required variable PUBLIC_ORIGIN is missing a value»
+     «required variable QUOTA_SALT is missing a value»
+
+3. Servidor con el entorno del contenedor (NODE_ENV=production, STATIC_DIR=dist, QUOTA_SALT ficticia), fuera de Docker
+   GET /api/health → 200, «estado: degradado» (memoria, sin modelo: lo esperado sin postgres ni ollama)
+   GET / → 200 (interfaz compilada)
+   Sin QUOTA_SALT en producción, el arranque se detiene: «QUOTA_SALT es obligatorio en producción (16+ caracteres aleatorios)»
+
+4. Imágenes verificadas en Docker Hub el 2026-12-03 (agente web-fetch; parte de los datos vienen de un resumen de JSON truncado)
+   node:22.23.5-alpine3.24    imagen oficial, línea 22 de package.json, last_updated 2026-11-12
+   postgres:17.12-alpine3.24  misma versión mayor que PGlite 0.6, con la que se prueba el contrato del almacén; last_updated 2026-11-21
+   ollama/ollama:0.40.20      última estable (sin rc); last_updated 2026-12-04 UTC
+   La página no menciona vulnerabilidades ni deprecación.
+
+5. PENDIENTE (no verificado)
+   - docker build y docker compose up: el demonio de Docker Desktop no estaba en marcha (error 500 en
+     /v1.56/info). Además, construir descarga las imágenes base y los paquetes, y eso requiere
+     autorización del equipo.
+   - Fijar los digests con docker pull antes de desplegar.
+   - Que el estado oficial o verificado de postgres y ollama/ollama figure en sus páginas.

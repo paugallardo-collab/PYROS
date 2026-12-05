@@ -1,0 +1,19 @@
+# Verde · cliente de la API y lógica del chat v2
+# Comando: node --experimental-strip-types --test test/frontend/api-cliente.test.ts
+# Fecha: 2026-12-03T02:36:14Z · Node v26.13.1
+
+✔ RNF-08 · el cliente envía CSRF y JSON solo en métodos que modifican, con cookies del mismo origen (168.9165ms)
+✔ RF-27 · un 429 de cuota se convierte en ApiError con el estado de cuota; otros errores conservan el mensaje del servidor (9.9401ms)
+✔ RF-26 · el cliente no acepta identificadores de elementos con forma inesperada (1.5962ms)
+✔ Sin servidor · probeServer devuelve offline ante 404 estático, HTML, error de red o JSON sin versión (10.2473ms)
+✔ RF-20 · el historial que se envía alterna usuario/asistente, conserva las entidades y se limita a 12 mensajes (2.6319ms)
+✔ RF-27 · el texto de cuota dice cuántas quedan y, si se agotó, cuándo se reinicia (hora UTC) (0.9193ms)
+✔ RF-24 · el nombre del informe es seguro y lleva la fecha (14.5496ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 926.7419
